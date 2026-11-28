@@ -152,6 +152,7 @@
   - type: Item
     size: Small
     heldPrefix: heart
+  - type: XenoHeart
 
 - type: entity
   id: OrganXenoStomach

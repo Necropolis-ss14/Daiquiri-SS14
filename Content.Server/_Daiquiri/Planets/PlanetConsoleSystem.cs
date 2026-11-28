@@ -11,6 +11,7 @@ using Content.Server.Shuttles.Systems;
 using Content.Server.Station.Systems;
 using Content.Shared._Daiquiri.Planets;
 using Content.Server._Lavaland.Procedural.Systems;
+using Content.Shared._Lavaland.Procedural.Components;
 using Content.Shared._Lavaland.Procedural.Prototypes;
 using Content.Shared.Atmos;
 using Content.Shared.Cargo.Components;
@@ -238,13 +239,19 @@ public sealed partial class PlanetConsoleSystem : EntitySystem
     {
         _lavaland.EnsurePreloaderMap();
 
-        if (!_lavaland.SetupLavalandPlanet(mapProto, out var lavaland) || lavaland == null)
+        Entity<LavalandMapComponent>? lavaland = null;
+        var existing = _lavaland.FindLavaland(mapProto);
+
+        if (existing is null)
         {
-            Log.Error($"Failed to set up lavaland planet {mapProto} for {planet.ID}.");
-            return CreateBiomePlanet(planet, name);
+            if (!_lavaland.SetupLavalandPlanet(mapProto, out lavaland) || lavaland == null)
+            {
+                Log.Error($"Failed to set up lavaland planet {mapProto} for {planet.ID}.");
+                return CreateBiomePlanet(planet, name);
+            }
         }
 
-        var mapUid = lavaland.Value.Owner;
+        var mapUid = existing?.Owner ?? lavaland!.Value.Owner;
 
         var destination = EnsureComp<FTLDestinationComponent>(mapUid);
         destination.Enabled = true;

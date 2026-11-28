@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Numerics;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Decals;
 using Content.Server.GameTicking;
+using Content.Server.Gateway.Systems;
 using Content.Server.Parallax;
 using Content.Server.Procedural;
 using Content.Server.Shuttles.Systems;
 using Content.Shared._Lavaland.Procedural.Components;
+using Content.Shared._Lavaland.Procedural.Prototypes;
 using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
 using Content.Shared.Mobs.Components;
@@ -55,6 +58,7 @@ public sealed partial class LavalandSystem : EntitySystem
         SubscribeLocalEvent<LoadingMapsEvent>(OnLoadingMaps);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
         SubscribeLocalEvent<MobStateComponent, EntParentChangedMessage>(OnPlayerParentChange);
+        SubscribeLocalEvent<LavalandPendingComponent, AttemptGatewayOpenEvent>(OnPendingGatewayOpen);
 
         _gridQuery = GetEntityQuery<MapGridComponent>();
         _xformQuery = GetEntityQuery<TransformComponent>();
@@ -70,9 +74,53 @@ public sealed partial class LavalandSystem : EntitySystem
         {
             foreach (var planetEntry in gameMap.Planets)
             {
-                SetupLavalandPlanet(planetEntry, out _);
+                CreatePendingPlanet(planetEntry);
             }
         }
+    }
+
+    private void CreatePendingPlanet(ProtoId<LavalandMapPrototype> proto)
+    {
+        if (!LavalandEnabled)
+            return;
+
+        var mapUid = _map.CreateMap(out var mapId, runMapInit: false);
+        var pending = AddComp<LavalandPendingComponent>(mapUid);
+        pending.Proto = proto;
+        _metaData.SetEntityName(mapUid, "Lavaland");
+        _map.SetPaused(mapId, true);
+
+        SpawnAtPosition("GatewayLavaland", new EntityCoordinates(mapUid, Vector2.Zero));
+    }
+
+    private void OnPendingGatewayOpen(Entity<LavalandPendingComponent> ent, ref AttemptGatewayOpenEvent args)
+    {
+        if (ent.Comp.Generated)
+            return;
+
+        ent.Comp.Generated = true;
+
+        if (FindLavaland(ent.Comp.Proto) is { } existing)
+        {
+            _transform.SetParent(ent.Owner, existing.Owner);
+            return;
+        }
+
+        SetupLavalandPlanet(ent.Comp.Proto, out _, preloader: GetPreloaderEntity(), existingMap: ent.Owner);
+    }
+
+    public Entity<LavalandMapComponent>? FindLavaland(ProtoId<LavalandMapPrototype> mapProto)
+    {
+        var planet = _proto.Index(mapProto).Planet;
+        var query = EntityQueryEnumerator<LavalandMapComponent>();
+
+        while (query.MoveNext(out var uid, out var comp))
+        {
+            if (comp.PrototypeId == planet)
+                return (uid, comp);
+        }
+
+        return null;
     }
 
     private void OnRoundRestart(RoundRestartCleanupEvent ev)

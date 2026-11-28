@@ -21,7 +21,8 @@ public sealed partial class LavalandSystem
         ProtoId<LavalandMapPrototype> mapProto,
         out Entity<LavalandMapComponent>? lavaland,
         int? seed = null,
-        Entity<LavalandPreloaderComponent>? preloader = null)
+        Entity<LavalandPreloaderComponent>? preloader = null,
+        EntityUid? existingMap = null)
     {
         lavaland = null;
 
@@ -44,7 +45,19 @@ public sealed partial class LavalandSystem
         var pool = proto.Ruins != null ? _proto.Index(proto.Ruins.Value) : null;
 
         // Basic setup.
-        var lavalandMap = _map.CreateMap(out var lavalandMapId, runMapInit: false);
+        EntityUid lavalandMap;
+        MapId lavalandMapId;
+
+        if (existingMap is { } map)
+        {
+            lavalandMap = map;
+            lavalandMapId = Transform(map).MapID;
+        }
+        else
+        {
+            lavalandMap = _map.CreateMap(out lavalandMapId, runMapInit: false);
+        }
+
         var mapComp = EnsureComp<LavalandMapComponent>(lavalandMap);
         lavaland = (lavalandMap, mapComp);
 

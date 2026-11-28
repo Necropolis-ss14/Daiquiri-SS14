@@ -5,6 +5,8 @@
   description: job-description-nct
   playTimeTracker: JobNanotrasenCareerTrainer
   requirements:
+    - !type:OverallPlaytimeRequirement
+      time: 20h
     - !type:TraitsRequirement
       traits:
         - Iterator

@@ -86,6 +86,32 @@
     - Alian
   - type: Puller
     needsHands: false
+  - type: Hands
+    hands:
+      hand_right:
+        location: Right
+        whitelist:
+          components:
+          - FaceHugger
+      hand_left:
+        location: Left
+        whitelist:
+          components:
+          - FaceHugger
+    sortedHands:
+    - hand_right
+    - hand_left
+  - type: LanguageKnowledge
+    speaks:
+    - GalacticCommon
+    - Xeno
+    - Xenocongress
+    - Xenomind
+    understands:
+    - GalacticCommon
+    - Xeno
+    - Xenoqueen
+    - Xenomind
   - type: PassiveDamage 
     allowedStates:
     - Alive
