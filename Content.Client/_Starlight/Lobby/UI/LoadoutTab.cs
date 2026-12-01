@@ -500,6 +500,7 @@ public sealed class LoadoutTab : BoxContainer
                 ClipText = true,
                 ToolTip = count > 0 ? $"{name} ({count})" : name,
             };
+            button.Label.RemoveStyleClass(Button.StyleClassButton);
             button.Label.Align = Label.AlignMode.Left;
             var id = group.ID;
             button.OnPressed += _ =>

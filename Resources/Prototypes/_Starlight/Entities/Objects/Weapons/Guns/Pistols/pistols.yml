@@ -410,7 +410,7 @@
 
 - type: entity
   name: Холодное дело
-  parent: [ BaseContrabandTier3, BaseWeaponSniper, BaseSecurityContraband ]
+  parent: [ BaseContrabandTier3, BaseWeaponSniper, BaseGunWieldable, BaseSecurityContraband ]
   id: WeaponPistolColdCase
   description: Устаревшая конструкция пистолета, зато стильно.
   components:
@@ -455,10 +455,10 @@
     soundGunshot:
       path: /Audio/_Starlight/Weapons/Guns/Gunshots/dp.ogg
     minAngle: 0
-    maxAngle: 24
-    angleIncrease: 7
+    maxAngle: 22
     angleDecay: 20
-    movingMinAngle: 7
+    angleIncrease: 6
+    movingMinAngle: 6
   - type: BallisticAmmoProvider
     capacity: 15
     proto: CartridgePistol40SP
@@ -487,6 +487,13 @@
   - type: SentienceTarget
     flavorKind: station-event-random-sentience-flavor-inanimate
     weight: 0.01
+  - type: GunWieldBonus
+    angleIncreaseDivider: 2
+    minAngleDivider: 1.5
+    maxAngleDivider: 1.5
+    minAngle: 0
+    maxAngle: 0
+    angleDecayDivider: 0.6
 
 - type: entity
   name: Болт-пистолет

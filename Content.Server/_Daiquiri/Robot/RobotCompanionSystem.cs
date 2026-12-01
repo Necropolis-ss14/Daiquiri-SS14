@@ -439,7 +439,7 @@ public sealed partial class RobotCompanionSystem : EntitySystem
         if (GetBatteryLevel(robot) < 1f)
             return;
 
-        _storage.OpenStorage(charger, storage);
+        _storage.OpenStorage(charger);
 
         state.Charging = false;
         state.ChargeTarget = null;
@@ -450,8 +450,8 @@ public sealed partial class RobotCompanionSystem : EntitySystem
 
     private void EnterCharger(EntityUid robot, EntityUid charger, EntityStorageComponent storage, RobotState state)
     {
-        _storage.OpenStorage(charger, storage);
-        _storage.CloseStorage(charger, storage);
+        _storage.OpenStorage(charger);
+        _storage.CloseStorage(charger);
 
         if (!_storage.Insert(robot, charger, storage))
         {
