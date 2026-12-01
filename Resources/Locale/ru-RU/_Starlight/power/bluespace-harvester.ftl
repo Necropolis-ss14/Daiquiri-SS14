@@ -12,6 +12,7 @@ bluespace-harvester-output = Выход
 bluespace-harvester-available-points = Доступные очки:
 bluespace-harvester-total-points = Всего очков:
 bluespace-harvester-buy = Купить
+bluespace-harvester-cost = {$cost} очк.
 
 # Portal announcement
 bluespace-harvester-portal-warning = ПРЕДУПРЕЖДЕНИЕ: Обнаружен блюспейс-разлом! Из разлома выходят враждебные сущности. Работа блюспейс-комбайна приостановлена до закрытия разлома.
@@ -23,7 +24,7 @@ bluespace-harvester-pool-basic-materials = Неизвестная стопка �
 bluespace-harvester-pool-rare-materials = Неизвестная стопка редких материалов
 bluespace-harvester-pool-plushie = Неизвестная коллекционная плюшевая игрушка
 bluespace-harvester-pool-experimental-tool = Неизвестный экспериментальный инструмент
-bluespace-harvester-pool-power-cell = Неизвестный энергоячейка
+bluespace-harvester-pool-power-cell = Неизвестная энергоячейка
 bluespace-harvester-pool-artifact = Неизвестный артефакт
 bluespace-harvester-pool-rare-seeds = Неизвестные редкие семена
 bluespace-harvester-pool-circuit-board = Неизвестная печатная плата
