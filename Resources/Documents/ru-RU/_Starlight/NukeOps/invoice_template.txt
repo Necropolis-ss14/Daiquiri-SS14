@@ -1,0 +1,8 @@
+[head=2]Заказ №[/head]
+[bold]Товар:[/bold]
+[bold]Запросил:[/bold]
+
+[head=3]Информация о заказе[/head]
+[bold]Плательщик[/bold]: Бюджет снабжения станции [font="Monospace"]\[SUP\][/font]
+[bold]Утвердил:[/bold]
+[bold]Основание:[/bold]

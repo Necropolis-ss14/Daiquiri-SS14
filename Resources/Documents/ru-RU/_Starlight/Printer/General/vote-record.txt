@@ -1,0 +1,41 @@
+                         [head=3]Консорциум услуг НТ-ЦК[/head]
+
+                [center][color=#1f75bb][italic][bold]   ОФИЦИАЛЬНАЯ ДОКУМЕНТАЦИЯ ЦЕНТКОМА[/bold][/italic][/color][/center]
+─────────────────────────────────────────
+⠀⠀                     [bold]ПРОТОКОЛ ГОЛОСОВАНИЯ[/bold]
+─────────────────────────────────────────
+    Дата и время: [datetime]
+Составитель документа: [signature]
+
+Вопрос, поставленный перед комитетом: [form]
+
+Дополнительный контекст: [form]
+
+Количество голосов [italic]за[/italic]: [form]
+Голосовавшие [italic]за[/italic]:
+• [signature]
+• [signature]
+• [signature]
+• [signature]
+• [signature]
+• [signature]
+Количество голосов [italic]против[/italic]: [form]
+Голосовавшие [italic]против[/italic]:
+• [signature]
+• [signature]
+• [signature]
+• [signature]
+• [signature]
+• [signature]
+Количество [italic]воздержавшихся[/italic] от голосования: [form]
+Голосовавшие за [italic]воздержание[italic]:
+• [signature]
+• [signature]
+• [signature]
+• [signature]
+• [signature]
+• [signature]
+Решение собрания: [form]
+
+────────────────────────────────────────
+⠀                      [italic]Место для печатей и/или подписей[/italic]

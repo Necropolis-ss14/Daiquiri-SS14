@@ -8,7 +8,7 @@
 ▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
     [color=#aaaaaa][bold][italic]НАЧАЛО ФАКСА[/italic][/bold][/color]
 
-[bold]ПРЕДЛОЖЕНИЕ О ВЕРБОВКЕ ОТ СИНДИКАТА[/bold]
+[center][bold]ПРЕДЛОЖЕНИЕ О ВЕРБОВКЕ ОТ СИНДИКАТА[/bold][/center]
 
 Дата и время: [datetime]
 Составитель документа: [signature]
