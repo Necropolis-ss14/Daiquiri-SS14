@@ -25,8 +25,10 @@ public sealed class PlanetConsoleState : BoundUserInterfaceState
 
     public string BlockReason;
 
+    public bool CanReturn;
+
     public PlanetConsoleState(List<string> planets, string printing, float printDuration, float printRemaining,
-        float cooldownRemaining, float cooldownDuration, string blockReason)
+        float cooldownRemaining, float cooldownDuration, string blockReason, bool canReturn)
     {
         Planets = planets;
         Printing = printing;
@@ -35,6 +37,7 @@ public sealed class PlanetConsoleState : BoundUserInterfaceState
         CooldownRemaining = cooldownRemaining;
         CooldownDuration = cooldownDuration;
         BlockReason = blockReason;
+        CanReturn = canReturn;
     }
 }
 
@@ -42,4 +45,9 @@ public sealed class PlanetConsoleState : BoundUserInterfaceState
 public sealed class PlanetConsolePrintMessage : BoundUserInterfaceMessage
 {
     public string Planet = string.Empty;
+}
+
+[Serializable, NetSerializable]
+public sealed class PlanetConsoleReturnMessage : BoundUserInterfaceMessage
+{
 }

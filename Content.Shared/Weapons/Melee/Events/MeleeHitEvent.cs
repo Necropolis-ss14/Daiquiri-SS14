@@ -88,6 +88,9 @@ public record struct GetMeleeDamageEvent(EntityUid Weapon, DamageSpecifier Damag
 [ByRefEvent]
 public record struct GetMeleeAttackRateEvent(EntityUid Weapon, float Rate, float Multipliers, EntityUid User);
 
+[ByRefEvent]
+public record struct GetMeleeRangeEvent(EntityUid Weapon, float Range, EntityUid User);
+
 /// <summary>
 /// Raised on a melee weapon to calculate the heavy damage modifier.
 /// </summary>

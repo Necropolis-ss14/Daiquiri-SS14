@@ -18,6 +18,7 @@ public sealed partial class ItemUpgradesSystem
         SubscribeLocalEvent<ItemUpgradeableComponent, ProjectileShotEvent>(RelayEvent);
         SubscribeLocalEvent<ItemUpgradeableComponent, GetRelayMeleeWeaponEvent>(RelayEvent);
         SubscribeLocalEvent<ItemUpgradeableComponent, GetMeleeDamageEvent>(RelayEvent);
+        SubscribeLocalEvent<ItemUpgradeableComponent, GetMeleeRangeEvent>(RelayEvent);
         SubscribeLocalEvent<ItemUpgradeableComponent, MeleeHitEvent>(RelayEvent);
         SubscribeLocalEvent<ItemUpgradeableComponent, GetMeleeAttackRateEvent>(RelayEvent);
         SubscribeLocalEvent<ItemUpgradeableComponent, GetItemActionsEvent>(RelayGetActionEvent);

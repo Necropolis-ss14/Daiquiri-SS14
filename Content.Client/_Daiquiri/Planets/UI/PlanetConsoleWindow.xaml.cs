@@ -25,6 +25,8 @@ public sealed partial class PlanetConsoleWindow : FancyWindow
 
     public event Action<string>? OnPrint;
 
+    public event Action? OnReturn;
+
     private readonly List<PlanetCard> _cards = new();
     private string _planetList = string.Empty;
     private string _printing = string.Empty;
@@ -50,6 +52,9 @@ public sealed partial class PlanetConsoleWindow : FancyWindow
 
         HintLabel.Text = Loc.GetString("planet-console-hint-cooldown");
         HintLabel.FontColorOverride = SubtitleColor;
+
+        ReturnButton.Visible = false;
+        ReturnButton.OnPressed += _ => OnReturn?.Invoke();
     }
 
     public void UpdateState(PlanetConsoleState state)
@@ -72,6 +77,9 @@ public sealed partial class PlanetConsoleWindow : FancyWindow
         {
             card.SetState(card.PlanetId == _printing, blocked);
         }
+
+        ReturnButton.Visible = state.CanReturn;
+        ReturnButton.Disabled = _printing != string.Empty || _blockReason != string.Empty;
 
         RefreshStatus();
     }

@@ -25,6 +25,46 @@
   components:
   - type: Execution
     doAfterDuration: !Remove
+  - type: ItemUpgradeable
+  - type: ItemSlots
+    slots:
+      flashlight:
+        name: weapon-upgrade-slot-name-flashlight
+        priority: 6
+        insertDelay: 0.4
+        ejectDelay: 0.2
+        ejectOnBreak: true
+        occludesLight: false
+        whitelist:
+          components:
+          - GunUpgradeFlashlight
+      upgrade_slot_main:
+        name: weapon-upgrade-slot-name-main
+        swap: false
+        priority: 5
+        insertDelay: 3.0
+        ejectDelay: 1.8
+        whitelist:
+          tags:
+          - CrusherUpgradeMain
+      upgrade_slot_handle:
+        name: weapon-upgrade-slot-name-handle
+        swap: false
+        priority: 3
+        insertDelay: 2.4
+        ejectDelay: 1.2
+        whitelist:
+          tags:
+          - CrusherUpgradeHandle
+      upgrade_slot_blade:
+        name: weapon-upgrade-slot-name-blade
+        swap: false
+        priority: 4
+        insertDelay: 2.4
+        ejectDelay: 1.2
+        whitelist:
+          tags:
+          - CrusherUpgradeBlade
 
 - type: !PartialOnly entity
   id: WeaponCrusher

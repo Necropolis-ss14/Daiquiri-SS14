@@ -10,6 +10,7 @@ public abstract partial class SharedMeleeUpgradesSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<WeaponUpgradeDamageComponent, GetMeleeDamageEvent>(OnGetMeleeDamage);
+        SubscribeLocalEvent<WeaponUpgradeRangeComponent, GetMeleeRangeEvent>(OnGetRange);
         SubscribeLocalEvent<WeaponUpgradeSpeedComponent, GetMeleeAttackRateEvent>(OnGetAttackRate);
     }
 
@@ -18,6 +19,14 @@ public abstract partial class SharedMeleeUpgradesSystem : EntitySystem
         if (ent.Comp.BonusDamage != null)
             args.Damage += ent.Comp.BonusDamage;
         args.Damage *= ent.Comp.Modifier;
+    }
+
+    private void OnGetRange(Entity<WeaponUpgradeRangeComponent> ent, ref GetMeleeRangeEvent args)
+    {
+        if (ent.Comp.BonusRange != null)
+            args.Range += ent.Comp.BonusRange.Value;
+        if (ent.Comp.RangeMultiplier != null)
+            args.Range *= ent.Comp.RangeMultiplier.Value;
     }
 
     private void OnGetAttackRate(Entity<WeaponUpgradeSpeedComponent> ent, ref GetMeleeAttackRateEvent args)

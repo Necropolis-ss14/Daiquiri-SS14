@@ -11,6 +11,7 @@ planet-console-stat-light = Иллюминация
 planet-console-breathable = Пригодна
 planet-console-unbreathable = Непригодна
 planet-console-print = Начать прыжок
+planet-console-return = Вернуться на станцию
 planet-console-printing = Прокладка курса...
 planet-console-status-idle = Выберите планету для полёта.
 planet-console-status-printing = Прокладка курса: { $planet } — { $time } с

@@ -1,14 +1,16 @@
+using Content.Client._Starlight;
+using Content.Client._Starlight.Computers.RemoteEye;
 using Content.Shared._Daiquiri.Xeno.QueenHiveEye.UI;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
-using Robust.Client.UserInterface.Controls;
+using Robust.Shared.Localization;
 
 namespace Content.Client._Daiquiri.Xeno.QueenHiveEye;
 
 [UsedImplicitly]
 public sealed class XenoQueenHiveBoundUserInterface : BoundUserInterface
 {
-    private XenoQueenHiveWindow? _window;
+    private RemoteEyeConsoleWindow? _window;
 
     public XenoQueenHiveBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
@@ -17,8 +19,15 @@ public sealed class XenoQueenHiveBoundUserInterface : BoundUserInterface
     protected override void Open()
     {
         base.Open();
-        _window = new XenoQueenHiveWindow();
+
+        _window = new RemoteEyeConsoleWindow();
         _window.OnClose += Close;
+        _window.Title = Loc.GetString("xeno-queen-hive-window-title");
+        _window.StationsButton.Visible = false;
+        _window.BeaconsButton.Visible = false;
+        _window.Stations.Visible = false;
+        _window.Beacons.Visible = true;
+
         Update(State);
         _window.OpenCentered();
     }
@@ -33,17 +42,24 @@ public sealed class XenoQueenHiveBoundUserInterface : BoundUserInterface
         if (_window == null)
             return;
 
-        _window.List.DisposeAllChildren();
+        _window.Beacons.DisposeAllChildren();
 
         if (state is not XenoQueenHiveBuiState hiveState)
             return;
 
         foreach (var entry in hiveState.Entries)
         {
-            var button = new Button { Text = entry.Name };
+            var control = new ChoiceControl();
+            control.Set(entry.Name, null);
+
             var target = entry.Entity;
-            button.OnPressed += _ => SendMessage(new XenoQueenHiveChosenBuiMsg { Target = target });
-            _window.List.AddChild(button);
+            control.Button.OnPressed += _ =>
+            {
+                SendMessage(new XenoQueenHiveChosenBuiMsg { Target = target });
+                Close();
+            };
+
+            _window.Beacons.AddChild(control);
         }
     }
 

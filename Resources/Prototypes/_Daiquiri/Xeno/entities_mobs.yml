@@ -369,7 +369,8 @@
     group: Queen
   - type: Sprite
     drawdepth: Mobs
-    sprite: _Daiquiri/Xeno/Mobs/Aliens/QueenEggLayer.rsi
+    sprite: _Daiquiri/Xeno/Mobs/Aliens/alienqueen.rsi
+    scale: 2.8125, 2.8125
     layers:
     - map: ["enum.DamageStateVisualLayers.Base"]
       state: running

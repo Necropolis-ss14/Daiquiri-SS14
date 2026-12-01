@@ -31,6 +31,7 @@ public sealed class PlanetConsoleBoundUserInterface : BoundUserInterface
         }
 
         _window.OnPrint += planet => SendMessage(new PlanetConsolePrintMessage { Planet = planet });
+        _window.OnReturn += () => SendMessage(new PlanetConsoleReturnMessage());
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)

@@ -45,6 +45,9 @@
                          SetWidth="260" SetHeight="18"
                          VerticalAlignment="Center"
                          Visible="False" />
+            <Button Name="ReturnButton" Access="Public"
+                    Text="{Loc 'planet-console-return'}"
+                    MinSize="240 40" VerticalAlignment="Center" />
         </BoxContainer>
     </BoxContainer>
 </controls:FancyWindow>

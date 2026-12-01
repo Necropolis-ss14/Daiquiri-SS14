@@ -11,6 +11,7 @@ planet-console-stat-light = Illumination
 planet-console-breathable = Breathable
 planet-console-unbreathable = Unbreathable
 planet-console-print = Begin jump
+planet-console-return = Return to station
 planet-console-printing = Charting course...
 planet-console-status-idle = Select a planet to fly to.
 planet-console-status-printing = Charting course: { $planet } — { $time } s

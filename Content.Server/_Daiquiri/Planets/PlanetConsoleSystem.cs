@@ -70,6 +70,7 @@ public sealed partial class PlanetConsoleSystem : EntitySystem
 
         SubscribeLocalEvent<PlanetConsoleComponent, BoundUIOpenedEvent>(OnUiOpened);
         SubscribeLocalEvent<PlanetConsoleComponent, PlanetConsolePrintMessage>(OnPrintMessage);
+        SubscribeLocalEvent<PlanetConsoleComponent, PlanetConsoleReturnMessage>(OnReturnMessage);
         SubscribeLocalEvent<PlanetJumpCooldownComponent, FTLCompletedEvent>(OnPlanetJumpCompleted);
         SubscribeLocalEvent<ActorComponent, EntParentChangedMessage>(OnActorParentChanged);
     }
@@ -121,6 +122,53 @@ public sealed partial class PlanetConsoleSystem : EntitySystem
         UpdateUi(ent);
     }
 
+    private void OnReturnMessage(Entity<PlanetConsoleComponent> ent, ref PlanetConsoleReturnMessage args)
+    {
+        if (ent.Comp.Printing != null)
+            return;
+
+        if (GetBlockReason(ent.Owner) is { } blocked)
+        {
+            _popup.PopupEntity(Loc.GetString(blocked), ent.Owner);
+            UpdateUi(ent);
+            return;
+        }
+
+        if (Transform(ent.Owner).GridUid is not { } gridUid
+            || !TryComp<ShuttleComponent>(gridUid, out var shuttle)
+            || HasComp<FTLComponent>(gridUid)
+            || !_shuttle.CanFTL(gridUid, out _))
+        {
+            return;
+        }
+
+        if (Transform(ent.Owner).MapUid is not { } mapUid
+            || !HasComp<PlanetMapComponent>(mapUid)
+            || _station.GetOwningStation(gridUid) is not { } stationUid
+            || !TryComp<StationDataComponent>(stationUid, out var stationData))
+        {
+            return;
+        }
+
+        EntityUid? targetGrid = null;
+        foreach (var member in stationData.Grids)
+        {
+            if (!HasComp<TradeStationComponent>(member))
+                continue;
+
+            targetGrid = member;
+            break;
+        }
+
+        targetGrid ??= _station.GetLargestGrid((stationUid, stationData));
+
+        if (targetGrid is not { } dockGrid)
+            return;
+
+        _shuttle.FTLToDock(gridUid, shuttle, dockGrid);
+        UpdateUi(ent);
+    }
+
     private void FinishPrint(EntityUid uid)
     {
         if (TerminatingOrDeleted(uid) || !TryComp<PlanetConsoleComponent>(uid, out var comp))
@@ -162,6 +210,8 @@ public sealed partial class PlanetConsoleSystem : EntitySystem
     /// </summary>
     private void OnPlanetJumpCompleted(Entity<PlanetJumpCooldownComponent> ent, ref FTLCompletedEvent args)
     {
+        RefreshPlanetConsoles(ent.Owner);
+
         if (!HasComp<PlanetMapComponent>(args.MapUid)
             || !TryComp<LightCycleComponent>(args.MapUid, out var lightCycle))
         {
@@ -171,6 +221,19 @@ public sealed partial class PlanetConsoleSystem : EntitySystem
         // Half the cycle is the brightest point (midday) of the light curve.
         var midday = lightCycle.Duration / 2 - _gameTicker.RoundDuration();
         _lightCycle.SetOffset((args.MapUid, lightCycle), midday);
+    }
+
+    private void RefreshPlanetConsoles(EntityUid gridUid)
+    {
+        var query = EntityQueryEnumerator<PlanetConsoleComponent>();
+
+        while (query.MoveNext(out var uid, out var comp))
+        {
+            if (Transform(uid).GridUid != gridUid)
+                continue;
+
+            UpdateUi((uid, comp));
+        }
     }
 
     private void OnActorParentChanged(Entity<ActorComponent> ent, ref EntParentChangedMessage args)
@@ -387,6 +450,17 @@ public sealed partial class PlanetConsoleSystem : EntitySystem
                 cooldown = (float) GetCooldown(gridUid).TotalSeconds;
         }
 
+        var canReturn = false;
+        if (ent.Comp.Printing == null
+            && blockReason.Length == 0
+            && Transform(ent.Owner).GridUid is { } returnGrid
+            && Transform(ent.Owner).MapUid is { } returnMap
+            && HasComp<PlanetMapComponent>(returnMap)
+            && _station.GetOwningStation(returnGrid) != null)
+        {
+            canReturn = true;
+        }
+
         var state = new PlanetConsoleState(
             GetPlanets(ent.Comp),
             ent.Comp.Printing ?? string.Empty,
@@ -394,7 +468,8 @@ public sealed partial class PlanetConsoleSystem : EntitySystem
             remaining,
             cooldown,
             (float) ent.Comp.Cooldown.TotalSeconds,
-            blockReason);
+            blockReason,
+            canReturn);
 
         _ui.SetUiState(ent.Owner, PlanetConsoleUiKey.Key, state);
     }
