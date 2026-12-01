@@ -6,13 +6,11 @@ using Content.Shared._Starlight.Glass;
 using Robust.Client.UserInterface;
 using Robust.Shared.IoC;
 using Robust.Shared.Log;
-using Robust.Shared.Network;
 
 namespace Content.Client._Daiquiri.Glass;
 
 public sealed partial class GlassPromptSystem : EntitySystem
 {
-    [Dependency] private INetManager _net = default!;
     [Dependency] private IUserInterfaceManager _ui = default!;
     [Dependency] private ContentAudioSystem _audio = default!;
 
@@ -21,7 +19,6 @@ public sealed partial class GlassPromptSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        _net.RegisterNetMessage<GlassPromptShowMessage>();
         SubscribeNetworkEvent<GlassPromptShowEvent>(OnShowPromptEvent);
         _audio.LobbySoundtrackChanged += OnLobbySoundtrack;
     }
@@ -40,12 +37,6 @@ public sealed partial class GlassPromptSystem : EntitySystem
         // Daiquiri
         _newcomerTrackPending = true;
         TryNewcomerTrack();
-    }
-
-    private void OnShowPrompt(GlassPromptShowMessage message)
-    {
-        Logger.InfoS("glassprompt", "Received GlassPromptShowMessage, opening the newcomer overlay.");
-        GlassThemePrompt.Open(_ui);
     }
 
     private void OnLobbySoundtrack(LobbySoundtrackChangedEvent ev)

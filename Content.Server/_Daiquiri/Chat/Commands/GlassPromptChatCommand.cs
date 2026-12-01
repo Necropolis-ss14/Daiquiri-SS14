@@ -1,8 +1,8 @@
-using Content.Shared._Starlight.Glass;
+using Content.Server._Daiquiri.Glass;
 using Content.Shared.Administration;
 using Robust.Shared.Console;
 using Robust.Shared.Enums;
-using Robust.Shared.Network;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Player;
 
 namespace Content.Server._Daiquiri.Chat.Commands;
@@ -13,7 +13,7 @@ namespace Content.Server._Daiquiri.Chat.Commands;
 [AnyCommand]
 internal sealed partial class GlassPromptChatCommand : LocalizedEntityCommands
 {
-    [Dependency] private INetManager _net = default!;
+    [Dependency] private IEntitySystemManager _systems = default!;
 
     public override string Command => "glassprompt";
 
@@ -28,6 +28,6 @@ internal sealed partial class GlassPromptChatCommand : LocalizedEntityCommands
         if (player.Status != SessionStatus.InGame && player.Status != SessionStatus.Connected)
             return;
 
-        _net.ServerSendMessage(new GlassPromptShowMessage(), player.Channel);
+        _systems.GetEntitySystem<GlassPromptServerSystem>().ShowPromptTo(player);
     }
 }
