@@ -234,3 +234,6 @@ achievement-broken-media-name = Сломанные соцсети
 achievement-broken-media-description = Вы хирургически удалили имплант нексуса, вы монстр!
 achievement-breaking-good-name = Во все тяжкие
 achievement-breaking-good-description = Нам нужно готовить.
+
+achievement-new-year-gift-name = Подарок под ёлкой
+achievement-new-year-gift-description = Разверните новогодний подарок.

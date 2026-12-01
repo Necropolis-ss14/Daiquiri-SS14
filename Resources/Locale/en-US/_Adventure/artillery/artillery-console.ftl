@@ -29,6 +29,8 @@ construction-recipe-bluespace-artillery-console-desc = A console for bluespace a
 # Circuit board
 ent-ArtilleryComputerCircuitboard = artillery console circuit board
     .desc = A circuit board of navigation system for bluespace artillery.
+ent-BlueprintBSA = BSA blueprint
+    .desc = A blueprint for assembling bluespace artillery. Allows you to build this fearsome weapon.
 construction-graph-component-artillery-console-circuit-board = artillery console board
 
 # Artillery

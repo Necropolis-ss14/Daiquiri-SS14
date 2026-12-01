@@ -5,6 +5,7 @@ using Content.Shared.Examine;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Item;
 using Content.Shared.Whitelist;
+using Content.Shared._Daiquiri.Lobby;
 using Robust.Server.Audio;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics.Components;
@@ -80,6 +81,8 @@ public sealed partial class RandomGiftSystem : EntitySystem
         QueueDel(uid);
 
         _hands.PickupOrDrop(user, handsEnt);
+
+        RaiseLocalEvent(user, new GiftUnwrappedEvent { User = user, Used = uid });
     }
 
     private void OnGetWrapperVerbs(EntityUid uid, RandomGiftComponent component, ref GetVerbsEvent<AlternativeVerb> args)

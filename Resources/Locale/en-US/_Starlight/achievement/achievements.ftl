@@ -259,3 +259,6 @@ achievement-category-changeling = Changeling
 achievement-category-bloodbound = Blood Bound
 achievement-category-revolutionary = Revolutionary
 achievement-category-nukeops = Nuclear Operative
+
+achievement-new-year-gift-name = Gift Under the Tree
+achievement-new-year-gift-description = Unwrap a New Year gift.

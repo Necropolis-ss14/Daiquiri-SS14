@@ -75,6 +75,8 @@ public sealed class ChessGameState : BoundUserInterfaceState
     public string GameId;
     public string GameUrl;
 
+    public bool LocalBot;
+
     /// <summary>"white", "black" or empty when not in a game.</summary>
     public string Color;
 
@@ -171,12 +173,14 @@ public sealed class ChessGameState : BoundUserInterfaceState
         string challengerName = "",
         string challengeTimeControl = "",
         bool challengeRated = false,
-        string challengeColor = "")
+        string challengeColor = "",
+        bool localBot = false)
     {
         Searching = searching;
         InGame = inGame;
         GameId = gameId;
         GameUrl = gameUrl;
+        LocalBot = localBot;
         Color = color;
         OpponentName = opponentName;
         Board = board;

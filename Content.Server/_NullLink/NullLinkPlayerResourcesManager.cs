@@ -3,6 +3,7 @@ using Content.Shared._NullLink;
 using Content.Shared.NullLink.CCVar;
 using Content.Shared._Starlight;
 using Robust.Shared.Configuration;
+using Robust.Shared.Network;
 using Robust.Shared.Player;
 
 namespace Content.Server._NullLink;
@@ -12,6 +13,7 @@ public sealed partial class NullLinkPlayerResourcesManager : SharedNullLinkPlaye
     [Dependency] private ISharedPlayersRoleManager _sharedPlayers = default!;
     [Dependency] private IActorRouter _actors = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IServerNetManager _netMgr = default!;
 
     private bool _resourcesEnabled = false;
 
@@ -41,6 +43,8 @@ public sealed partial class NullLinkPlayerResourcesManager : SharedNullLinkPlaye
         else
             data.Resources[id] = value;
 
+        SendResourcesToClient(session, data.Resources);
+
         if (!_resourcesEnabled
             || skipNullLink
             || !_actors.Enabled
@@ -67,6 +71,8 @@ public sealed partial class NullLinkPlayerResourcesManager : SharedNullLinkPlaye
 
         data.Resources[id] = value;
 
+        SendResourcesToClient(session, data.Resources);
+
         if (!_resourcesEnabled
             || skipNullLink
             || !_actors.Enabled
@@ -77,5 +83,13 @@ public sealed partial class NullLinkPlayerResourcesManager : SharedNullLinkPlaye
         _sawmill.Debug($"Updated balance OLD: {oldValue} NEW: {data.Resources[id]} DIFF: {diff}");
 
         return true;
+    }
+
+    private void SendResourcesToClient(ICommonSession session, Dictionary<string, double> resources)
+    {
+        _netMgr.ServerSendMessage(new MsgUpdatePlayerResources
+        {
+            Resources = new Dictionary<string, double>(resources),
+        }, session.Channel);
     }
 }

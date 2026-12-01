@@ -1,0 +1,11 @@
+- type: achievement
+  id: new_year_gift
+  name: achievement-new-year-gift-name
+  description: achievement-new-year-gift-description
+  category: milestones
+  hidden: false
+  showProgress: false
+  icon:
+    sprite: _Starlight/Interface/Achievements/icons.rsi
+    state: heliosMedal
+  requirements: []

@@ -20,3 +20,6 @@ lobby-vinyl-requires-achievement = Requires the "{ $achievement }" achievement
 lobby-vinyl-requires-grant = Given out at special events
 
 lobby-vinyl-unlocked-chat = New record unlocked: "{ $vinyl }"
+
+lobby-vinyl-newyear = Snowman
+lobby-vinyl-newyear-hint = Unlocked by a gift found under the New Year tree

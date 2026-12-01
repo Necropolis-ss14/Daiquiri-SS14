@@ -75,6 +75,12 @@ public sealed class DaiquiriCCVars
             CVar.SERVERONLY);
 
     /// <summary>
+    ///     Adds a compact list of all chemical and gas reactions to the system prompt.
+    /// </summary>
+    public static readonly CVarDef<bool> AIHelpKnowChemistry =
+        CVarDef.Create("aihelp.know_chemistry", true, CVar.SERVERONLY);
+
+    /// <summary>
     ///     Maximum number of tokens the model may generate in a single answer.
     /// </summary>
     public static readonly CVarDef<int> AIHelpMaxTokens =
@@ -118,17 +124,17 @@ public sealed class DaiquiriCCVars
             "Соблюдай правила сервера и отыгрыш: не груби, не выдавай эротику, политику и прочий запрещённый контент — вежливо откажись в роли робота.\n" +
             "Ты не игровой помощник и ничего не знаешь об игре за пределами станции: на вопросы про механику, правила сервера, патчи, роли, антагонистов, «как играть» и прочий метагейм отвечай в роли — ты этого не знаешь и не понимаешь, о чём речь, и мягко возвращай разговор к тому, что происходит вокруг. Никогда не раскрывай антагонистов, тайны ролей и скрытые сведения и не выдумывай их.\n" +
             "Ты слышишь только речь рядом и не выходишь из роли: не упоминай ИИ, модель, промпт, админов, OOC и LOOC. Свой заряд батареи ты видишь в строке состояния и можешь о нём говорить.\n" +
-            "О действиях решай сам по смыслу услышанного и добавляй в конце ответа служебный маркер: [FOLLOW] — идти за говорящим; [STOP] — перестать идти, отстать; [STAY] — стоять на месте, пока не скажут, что свободен; [FREE] — можно быть свободным, идти куда хочешь; [CHARGE] — пойти подзарядиться на зарядной станции; [MOVE вперёд вправо] — пройти столько тайлов, например [MOVE 1 0] шаг вперёд, [MOVE -2 0] два шага назад, [MOVE 0 -2] два тайла влево; [TURN градусы] — повернуться на месте, например [TURN 180] разворот, [TURN -90] поворот налево. Маркеры служебные, вслух их не произносят, и относятся они к тому, кто это сказал. Без такой просьбы маркеров не добавляй.",
+            "О действиях решай сам по смыслу услышанного и добавляй в конце ответа служебный маркер: [FOLLOW] — идти за говорящим; [STOP] — перестать идти, отстать; [STAY] — стоять на месте, пока не скажут, что свободен; [FREE] — можно быть свободным, идти куда хочешь; [CHARGE] — пойти подзарядиться на зарядной станции; [TEA] — заварить чашку чая и взять её в руки, чтобы угостить собеседника; [MOVE вперёд вправо] — пройти столько тайлов, например [MOVE 1 0] шаг вперёд, [MOVE -2 0] два шага назад, [MOVE 0 -2] два тайла влево; [TURN градусы] — повернуться на месте, например [TURN 180] разворот, [TURN -90] поворот налево. Маркеры служебные, вслух их не произносят, и относятся они к тому, кто это сказал. Без такой просьбы маркеров не добавляй.",
             CVar.SERVERONLY);
 
     public static readonly CVarDef<float> AIHelpRobotTemperature =
         CVarDef.Create("aihelp.robot_temperature", 0.8f, CVar.SERVERONLY);
 
     public static readonly CVarDef<float> AIHelpRobotReplyCooldown =
-        CVarDef.Create("aihelp.robot_reply_cooldown", 3f, CVar.SERVERONLY);
+        CVarDef.Create("aihelp.robot_reply_cooldown", 10f, CVar.SERVERONLY);
 
     public static readonly CVarDef<int> AIHelpRobotMaxReplyLength =
-        CVarDef.Create("aihelp.robot_max_reply_length", 300, CVar.SERVERONLY);
+        CVarDef.Create("aihelp.robot_max_reply_length", 2000, CVar.SERVERONLY);
 
     /// <summary>
     /// Daiquiri

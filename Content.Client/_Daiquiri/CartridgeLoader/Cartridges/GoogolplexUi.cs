@@ -45,6 +45,9 @@ public sealed partial class GoogolplexUi : UIFragment
             case ChessGameState chessGameState:
                 _fragment.OnChessGameStateReceived(chessGameState);
                 break;
+            case ColdBerriesUiState coldBerriesState:
+                _fragment.OnColdBerriesStateReceived(coldBerriesState);
+                break;
         }
     }
 

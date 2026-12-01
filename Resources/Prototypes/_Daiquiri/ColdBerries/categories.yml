@@ -1,0 +1,23 @@
+- type: coldBerriesCategory
+  id: clothing
+  name: coldberries-category-clothing
+  color: "#CB11AB"
+  order: 0
+
+- type: coldBerriesCategory
+  id: tools
+  name: coldberries-category-tools
+  color: "#7B2FF7"
+  order: 1
+
+- type: coldBerriesCategory
+  id: toys
+  name: coldberries-category-toys
+  color: "#1D9BF0"
+  order: 2
+
+- type: coldBerriesCategory
+  id: misc
+  name: coldberries-category-misc
+  color: "#6B7280"
+  order: 3

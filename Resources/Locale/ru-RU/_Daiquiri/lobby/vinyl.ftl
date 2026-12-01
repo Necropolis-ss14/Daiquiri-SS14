@@ -20,3 +20,6 @@ lobby-vinyl-requires-achievement = Нужна ачивка «{ $achievement }»
 lobby-vinyl-requires-grant = Выдаётся при особых событиях
 
 lobby-vinyl-unlocked-chat = Открыта новая пластинка «{ $vinyl }»
+
+lobby-vinyl-newyear = Снеговик
+lobby-vinyl-newyear-hint = Открывается за подарок, найденный под новогодней ёлкой

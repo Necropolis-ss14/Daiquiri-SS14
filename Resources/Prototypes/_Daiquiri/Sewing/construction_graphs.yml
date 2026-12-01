@@ -1,0 +1,66 @@
+- type: constructionGraph
+  id: HomemadeClothes
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: jumpsuit
+      steps:
+      - material: Cloth
+        amount: 6
+        doAfter: 8
+      - tool: Sewing
+        doAfter: 6
+    - to: jumpskirt
+      steps:
+      - material: Cloth
+        amount: 6
+        doAfter: 8
+      - tool: Sewing
+        doAfter: 6
+  - node: jumpsuit
+    entity: ClothingUniformJumpsuitHomemade
+  - node: jumpskirt
+    entity: ClothingUniformJumpskirtHomemade
+
+- type: constructionGraph
+  id: SewingKitGraph
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: kit
+      steps:
+      - material: Cloth
+        amount: 10
+        doAfter: 5
+      - material: WebSilk
+        amount: 1
+        doAfter: 2
+      - material: WoodPlank
+        amount: 5
+        doAfter: 3
+      - material: Steel
+        amount: 1
+        doAfter: 2
+  - node: kit
+    entity: SewingKit
+
+- type: constructionGraph
+  id: SewingMachine
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: machine
+      steps:
+      - material: Steel
+        amount: 12
+        doAfter: 4
+      - material: Cloth
+        amount: 3
+        doAfter: 2
+      - tool: Anchoring
+        doAfter: 2
+  - node: machine
+    entity: SewingMachine

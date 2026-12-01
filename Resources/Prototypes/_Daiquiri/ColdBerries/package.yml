@@ -1,0 +1,45 @@
+- type: entity
+  id: ColdBerriesPackage
+  name: cold berries parcel
+  description: A parcel from ColdBerries, delivered straight to your mailbox.
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Cargo/mail_large.rsi
+    layers:
+    - state: icon
+      map: [ "enum.DeliveryVisualLayers.Icon" ]
+    - state: postmark
+    - map: [ "enum.DeliveryVisualLayers.JobStamp" ]
+      offset: -0.21875, -0.25
+    - state: locked
+      map: [ "enum.DeliveryVisualLayers.Lock" ]
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.DeliveryVisuals.IsLocked:
+        enum.DeliveryVisualLayers.Lock:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Label
+    examinable: false
+  - type: FingerprintReader
+  - type: Delivery
+    systemDeliverySpawn: true
+    isLocked: true
+    baseSpesoReward: 0
+    baseSpesoPenalty: 0
+    wasPenalized: true
+    rewarded: true
+  - type: ContainerContainer
+    containers:
+      delivery: !type:Container
+  - type: SimpleToolUsage
+    doAfter: 4
+    usageVerb: delivery-slice-verb
+  - type: Item
+    size: Normal
+  - type: Tag
+    tags:
+    - PackageDelivery

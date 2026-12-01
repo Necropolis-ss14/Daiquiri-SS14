@@ -48,3 +48,10 @@
   name: lobby-vinyl-bluespace
   sprite: /Textures/_Daiquiri/Interface/Vinyl/bluespace
   grantOnly: true
+
+- type: lobbyVinyl
+  id: NewYear
+  name: lobby-vinyl-newyear
+  sprite: /Textures/_Daiquiri/Interface/Vinyl/newyear
+  requiredAchievement: new_year_gift
+  unlockHint: lobby-vinyl-newyear-hint

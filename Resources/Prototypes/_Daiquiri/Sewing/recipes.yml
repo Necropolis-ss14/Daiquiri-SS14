@@ -1,0 +1,83 @@
+- type: sewingRecipe
+  id: SewingJumpsuitHomemade
+  result: ClothingUniformJumpsuitHomemade
+  cloth: 6
+  time: 24
+  category: jumpsuits
+
+- type: sewingRecipe
+  id: SewingJumpskirtHomemade
+  result: ClothingUniformJumpskirtHomemade
+  cloth: 6
+  time: 24
+  category: skirts
+
+- type: sewingRecipe
+  id: SewingJumpsuitLoungewear
+  result: ClothingUniformJumpsuitLoungewear
+  cloth: 6
+  time: 22
+  category: jumpsuits
+
+- type: sewingRecipe
+  id: SewingJumpsuitGrey
+  result: ClothingUniformJumpsuitColorGrey
+  cloth: 8
+  time: 20
+  category: jumpsuits
+
+- type: sewingRecipe
+  id: SewingJumpskirtGrey
+  result: ClothingUniformJumpskirtColorGrey
+  cloth: 8
+  time: 20
+  category: skirts
+
+- type: sewingRecipe
+  id: SewingJumpsuitBrown
+  result: ClothingUniformJumpsuitColorBrown
+  cloth: 8
+  time: 20
+  category: jumpsuits
+
+- type: sewingRecipe
+  id: SewingJumpskirtBrown
+  result: ClothingUniformJumpskirtColorBrown
+  cloth: 8
+  time: 20
+  category: skirts
+
+- type: sewingRecipe
+  id: SewingJumpskirtCargo
+  result: ClothingUniformJumpskirtCargo
+  cloth: 10
+  time: 28
+  category: skirts
+
+- type: sewingRecipe
+  id: SewingShoesSlippers
+  result: ClothingShoesSlippers
+  cloth: 3
+  time: 10
+  category: shoes
+
+- type: sewingRecipe
+  id: SewingHoodieGrey
+  result: ClothingOuterHoodieGrey
+  cloth: 10
+  time: 36
+  category: outer
+
+- type: sewingRecipe
+  id: SewingLabCoat
+  result: ClothingOuterCoatLab
+  cloth: 12
+  time: 40
+  category: outer
+
+- type: sewingRecipe
+  id: SewingBeret
+  result: ClothingHeadHatBeret
+  cloth: 4
+  time: 12
+  category: head

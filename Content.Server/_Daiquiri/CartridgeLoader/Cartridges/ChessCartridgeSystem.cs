@@ -68,6 +68,8 @@ public sealed partial class ChessCartridgeSystem : EntitySystem
     private readonly Dictionary<Guid, LichessLinkRecord> _links = new();
     private readonly object _pendingLock = new();
     private readonly object _linksLock = new();
+    private readonly HashSet<string> _reportedGames = new();
+    private readonly object _reportedGamesLock = new();
     private bool _linksLoaded;
     private string _resultWebhookUrl = string.Empty;
     private string _leaderboardWebhookUrl = string.Empty;
@@ -224,7 +226,7 @@ public sealed partial class ChessCartridgeSystem : EntitySystem
     {
         var info = GetLinkInfo(userId);
         var configured = !string.IsNullOrWhiteSpace(_cfg.GetCVar(DaiquiriCCVars.ChessLichessClientId));
-        var expired = info?.ExpiresAt is { } expiresAt && expiresAt <= DateTimeOffset.UtcNow;
+        var expired = false;
 
         var now = DateTimeOffset.UtcNow;
         var blockedUntil = info?.BlockedUntil;
@@ -824,8 +826,20 @@ public sealed partial class ChessCartridgeSystem : EntitySystem
         string? gameUrl = null,
         bool leaderboard = true)
     {
+        if (!string.IsNullOrWhiteSpace(gameUrl))
+        {
+            lock (_reportedGamesLock)
+            {
+                if (!_reportedGames.Add(gameUrl))
+                    return;
+            }
+        }
+
         if (leaderboard)
+        {
             RecordChessStats(white, black, outcome);
+            _ = UpdateLeaderboardWebhookAsync();
+        }
 
         _ = SendGameResultWebhookAsync(white, black, outcome, gameUrl);
     }
@@ -1039,6 +1053,9 @@ public sealed partial class ChessCartridgeSystem : EntitySystem
                 // If this is the only connected player and all legacy links point at one
                 // Lichess account, adopt the newest one. This recovers the old GUID-keyed
                 // record after a guest reconnect without guessing between different accounts.
+                if (TryAdoptSoleLinkLocked(userId, userName))
+                    return;
+
                 TryAdoptLegacyLinkLocked(userId, userName);
                 return;
             }
@@ -1066,6 +1083,35 @@ public sealed partial class ChessCartridgeSystem : EntitySystem
             foreach (var candidate in candidates)
                 _links[candidate.Key] = candidate.Value;
         }
+    }
+
+    private bool TryAdoptSoleLinkLocked(Guid userId, string userName)
+    {
+        if (_playerManager.PlayerCount != 1 || _links.Count != 1)
+            return false;
+
+        var chosen = _links.First();
+        var record = chosen.Value;
+        if (string.IsNullOrWhiteSpace(record.LichessUserId) ||
+            string.IsNullOrWhiteSpace(record.AccessToken))
+            return false;
+
+        var previousName = record.SS14UserName;
+        record.SS14UserName = userName;
+
+        _links.Remove(chosen.Key);
+        _links[userId] = record;
+
+        if (SaveLinksLocked())
+        {
+            Sawmill.Info($"Adopted sole Lichess link {record.Username} for {userName} ({userId}).");
+            return true;
+        }
+
+        record.SS14UserName = previousName;
+        _links.Remove(userId);
+        _links[chosen.Key] = record;
+        return false;
     }
 
     /// <summary>

@@ -39,9 +39,15 @@ public sealed class LoadoutTab : BoxContainer
     private readonly Label _title = new() { StyleClasses = { "TraitsTitleLabel" }, HorizontalExpand = true, ClipText = true };
     private readonly Label _points = new() { StyleClasses = { "TraitsStatLabel" } };
     private readonly BoxContainer _tree = new() { Orientation = LayoutOrientation.Vertical, Margin = new Thickness(0, 0, 4, 0) };
-    private readonly BoxContainer _nameRow = new() { Orientation = LayoutOrientation.Horizontal, SeparationOverride = 8, Visible = false };
-    private readonly Label _nameLabel = new() { VAlign = Label.VAlignMode.Center };
-    private readonly LineEdit _nameEdit = new() { HorizontalExpand = true };
+    private readonly BoxContainer _nameRow = new()
+    {
+        Orientation = LayoutOrientation.Horizontal,
+        SeparationOverride = 8,
+        HorizontalExpand = true,
+        Visible = false,
+    };
+    private readonly Label _nameLabel = new() { VAlign = Label.VAlignMode.Center, ClipText = true, SetWidth = 150 };
+    private readonly LineEdit _nameEdit = new() { HorizontalExpand = true, MinSize = new Vector2(220, 0) };
     private readonly Label _groupTitle = new() { StyleClasses = { "TraitsCategoryNameLabel" }, HorizontalExpand = true, ClipText = true };
     private readonly Label _limits = new() { StyleClasses = { StyleClass.LabelSubText } };
     private readonly LineEdit _search;
@@ -336,7 +342,10 @@ public sealed class LoadoutTab : BoxContainer
         _nameRow.Visible = proto.CanCustomizeName;
         if (proto.CanCustomizeName)
         {
-            _nameLabel.Text = Loc.GetString(proto.NameDataset == null ? "loadout-name-edit-label" : "loadout-name-edit-label-dataset");
+            var description = Loc.GetString(proto.NameDataset == null ? "loadout-name-edit-label" : "loadout-name-edit-label-dataset");
+            _nameLabel.Text = Loc.GetString("loadout-name-edit-caption");
+            _nameLabel.ToolTip = description;
+            _nameEdit.ToolTip = $"{description}\n{Loc.GetString("loadout-name-edit-tooltip", ("max", _maxNameLength))}";
             if (!_nameEdit.HasKeyboardFocus())
                 _nameEdit.Text = loadout.EntityName ?? string.Empty;
         }

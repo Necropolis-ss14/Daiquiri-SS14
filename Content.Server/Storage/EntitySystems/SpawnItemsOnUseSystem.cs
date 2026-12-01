@@ -6,6 +6,7 @@ using Content.Shared.Database;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Verbs;
+using Content.Shared._Daiquiri.Lobby;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Random;
@@ -108,6 +109,7 @@ namespace Content.Server.Storage.EntitySystems
             if (entityToPlaceInHands != null)
                 _hands.PickupOrDrop(user, entityToPlaceInHands.Value);
 
+            RaiseLocalEvent(user, new GiftUnwrappedEvent { User = user, Used = uid });
         }
 
         private void OnGetWrapperVerbs(EntityUid uid, SpawnItemsOnUseComponent component, ref GetVerbsEvent<AlternativeVerb> args)

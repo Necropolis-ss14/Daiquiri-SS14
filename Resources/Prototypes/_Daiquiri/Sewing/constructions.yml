@@ -1,0 +1,34 @@
+- type: construction
+  id: HomemadeClothesJumpsuit
+  graph: HomemadeClothes
+  startNode: start
+  targetNode: jumpsuit
+  category: construction-category-clothing
+  objectType: Item
+
+- type: construction
+  id: HomemadeClothesJumpskirt
+  graph: HomemadeClothes
+  startNode: start
+  targetNode: jumpskirt
+  category: construction-category-clothing
+  objectType: Item
+
+- type: construction
+  id: SewingKitCraft
+  graph: SewingKitGraph
+  startNode: start
+  targetNode: kit
+  category: construction-category-tools
+  objectType: Item
+
+- type: construction
+  id: SewingMachineConstruct
+  graph: SewingMachine
+  startNode: start
+  targetNode: machine
+  category: construction-category-machines
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false

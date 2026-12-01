@@ -270,6 +270,7 @@ public sealed partial class ChessCartridgeSystem
 
         var game = CreateGame(loader, session, token, minutes, increment);
         game.Searching = true;
+        game.LeaderboardEligible = true;
         game.Status = "created";
         game.PreferredColor = NormalizeChallengeColor(color);
         game.Rated = rated;
@@ -1993,7 +1994,8 @@ public sealed partial class ChessCartridgeSystem
                 game.IncomingChallenger,
                 game.IncomingChallengeId.Length == 0 ? string.Empty : $"{game.IncomingMinutes}+{game.IncomingIncrement}",
                 game.IncomingRated,
-                game.IncomingColor));
+                game.IncomingColor,
+                game.LocalBot));
     }
 
     private void SendGameStateOnMainThread(ActiveChessGame? game, string error)

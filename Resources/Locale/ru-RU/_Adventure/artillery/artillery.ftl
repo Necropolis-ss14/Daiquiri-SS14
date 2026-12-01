@@ -29,6 +29,8 @@ construction-recipe-bluespace-artillery-console-desc = Консоль для у�
 # Плата
 ent-ArtilleryComputerCircuitboard = консоль артиллерии (консольная плата)
     .desc = Консольная плата для навигационной системой Блюспейс артиллерии.
+ent-BlueprintBSA = чертёж БСА
+    .desc = Чертёж для сборки блюспейс-артиллерии. Позволяет построить это грозное орудие.
 construction-graph-component-artillery-console-circuit-board = плату консоли артиллерии
 
 # Артиллерия

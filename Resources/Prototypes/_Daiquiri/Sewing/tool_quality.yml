@@ -1,0 +1,6 @@
+- type: tool
+  id: Sewing
+  name: tool-quality-sewing-name
+  toolName: tool-quality-sewing-tool-name
+  spawn: SewingKit
+  icon: { sprite: _Daiquiri/Objects/Tools/sewing_kit.rsi, state: icon }

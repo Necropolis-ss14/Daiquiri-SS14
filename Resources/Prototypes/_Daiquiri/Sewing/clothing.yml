@@ -1,0 +1,66 @@
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitHomemade
+  name: homespun jumpsuit
+  description: Rough cloth sewn by hand, with uneven seams and a patch on the knee. Smells faintly of dye and thread.
+  components:
+  - type: RollUpSleeves
+  - type: Sprite
+    sprite: _Goobstation/Clothing/Uniforms/Jumpsuit/color/color.rsi
+    layers:
+    - state: icon
+      color: "#c8b48a"
+    - state: trinkets-icon
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#c8b48a"
+      - state: trinkets-inhand-left
+      right:
+      - state: inhand-right
+        color: "#c8b48a"
+      - state: trinkets-inhand-right
+  - type: Clothing
+    sprite: _Goobstation/Clothing/Uniforms/Jumpsuit/color/color.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#c8b48a"
+      - state: trinkets-equipped-INNERCLOTHING
+  - type: Construction
+    graph: HomemadeClothes
+    node: jumpsuit
+
+- type: entity
+  parent: ClothingUniformSkirtBase
+  id: ClothingUniformJumpskirtHomemade
+  name: homespun jumpskirt
+  description: Rough cloth sewn by hand into a skirt, with uneven seams and a patched hem. Smells faintly of dye and thread.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Clothing/Uniforms/Jumpskirt/color/color.rsi
+    layers:
+    - state: icon
+      color: "#c8b48a"
+    - state: trinkets-icon
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#c8b48a"
+      - state: trinkets-inhand-left
+      right:
+      - state: inhand-right
+        color: "#c8b48a"
+      - state: trinkets-inhand-right
+  - type: Clothing
+    sprite: _Goobstation/Clothing/Uniforms/Jumpskirt/color/color.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+        color: "#c8b48a"
+      - state: trinkets-equipped-INNERCLOTHING
+  - type: Construction
+    graph: HomemadeClothes
+    node: jumpskirt

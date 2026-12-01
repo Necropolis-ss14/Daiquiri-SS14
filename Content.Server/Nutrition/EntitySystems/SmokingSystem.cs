@@ -6,6 +6,7 @@ using Content.Shared.Chemistry;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing.EntitySystems;
 using Content.Shared.FixedPoint;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Item;
@@ -28,6 +29,7 @@ namespace Content.Server.Nutrition.EntitySystems
         [Dependency] private AtmosphereSystem _atmos = default!;
         [Dependency] private TransformSystem _transformSystem = default!;
         [Dependency] private InventorySystem _inventorySystem = default!;
+        [Dependency] private SharedHandsSystem _hands = default!;
         [Dependency] private ClothingSystem _clothing = default!;
         [Dependency] private SharedAudioSystem _audio = default!;
         [Dependency] private SharedItemSystem _items = default!;
@@ -149,11 +151,17 @@ namespace Content.Server.Nutrition.EntitySystems
                 // This is awful. I hate this so much.
                 // TODO: Please, someone refactor containers and free me from this bullshit.
                 if (!_container.TryGetContainingContainer((uid, null, null), out var containerManager) ||
-                    !(_inventorySystem.TryGetSlotEntity(containerManager.Owner, "mask", out var inMaskSlotUid) && inMaskSlotUid == uid) ||
                     !TryComp(containerManager.Owner, out BloodstreamComponent? bloodstream))
                 {
                     continue;
                 }
+
+                var inMask = _inventorySystem.TryGetSlotEntity(containerManager.Owner, "mask", out var inMaskSlotUid) &&
+                             inMaskSlotUid == uid;
+                var inHand = _hands.IsHolding(containerManager.Owner, uid);
+
+                if (!inMask && !inHand)
+                    continue;
 
                 _reactiveSystem.DoEntityReaction(containerManager.Owner, inhaledSolution, ReactionMethod.Ingestion);
                 _bloodstreamSystem.TryAddToBloodstream((containerManager.Owner, bloodstream), inhaledSolution);

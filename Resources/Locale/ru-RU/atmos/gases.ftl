@@ -16,4 +16,6 @@ gas-nitrous-oxide = Оксид азота
 gas-nitrous-oxide-abbreviation = N₂O
 gas-frezon = Фрезон
 gas-frezon-abbreviation = F
+gas-water = Вода
+gas-water-abbreviation = H₂O
 gas-unknown-abbreviation = X

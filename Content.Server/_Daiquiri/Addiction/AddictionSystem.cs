@@ -267,12 +267,6 @@ public sealed partial class AddictionSystem : EntitySystem
     {
         var blood = GetBloodstream(ent.Owner);
 
-        // Reagents that have just been absorbed can make the character dependent on them.
-        AccumulateIntake(ent, blood);
-
-        if (ent.Comp.Addictions.Count == 0)
-            return;
-
         // Backwards, because curing removes entries from the list.
         for (var i = ent.Comp.Addictions.Count - 1; i >= 0; i--)
         {
@@ -293,7 +287,7 @@ public sealed partial class AddictionSystem : EntitySystem
             }
 
             // The character took their dose: the withdrawal starts over.
-            if (ContainsAnyReagent(blood, addiction.Reagents))
+            if (HasDose(ent, blood, addiction))
             {
                 ent.Comp.LastDose[id] = now;
                 ent.Comp.NextMessage.Remove(id);
@@ -345,6 +339,22 @@ public sealed partial class AddictionSystem : EntitySystem
             // Bad withdrawal can also cause tremor (shaking).
             ProcessTremor(ent, id, addiction, elapsed, now);
         }
+
+        AccumulateIntake(ent, blood);
+    }
+
+    private static bool HasDose(Entity<AddictionComponent> ent, Solution? blood, AddictionPrototype addiction)
+    {
+        if (ContainsAnyReagent(blood, addiction.Reagents))
+            return true;
+
+        foreach (var reagent in addiction.Reagents)
+        {
+            if (ent.Comp.MetabolizedReagents.GetValueOrDefault(reagent.Id) > FixedPoint2.Zero)
+                return true;
+        }
+
+        return false;
     }
 
     /// <summary>

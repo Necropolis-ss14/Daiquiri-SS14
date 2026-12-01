@@ -12,6 +12,9 @@ using Content.Server.Players.RateLimiting;
 using Content.Shared._Daiquiri.AIHelp;
 using Content.Shared._Daiquiri.CCVar;
 using Content.Shared.Administration;
+using Content.Shared.Chemistry.Reaction;
+using Content.Shared.Chemistry.Reagent;
+using Content.Shared.FixedPoint;
 using Content.Shared.GameTicking;
 using Content.Shared.Players.RateLimiting;
 using JetBrains.Annotations;
@@ -21,6 +24,7 @@ using Robust.Shared.Enums;
 using Robust.Shared.Log;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server._Daiquiri.AIHelp;
 
@@ -37,9 +41,12 @@ public sealed partial class AIHelpSystem : SharedAIHelpSystem
     [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private IAdminManager _adminManager = default!;
     [Dependency] private PlayerRateLimitManager _rateLimit = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
 
     private readonly Dictionary<NetUserId, List<AIHelpChatMessage>> _history = new();
     private ISawmill _sawmill = default!;
+
+    private string? _chemistryNotes;
 
     private const int AdminLogLimit = 200;
     private const int AdminLogReplyPreview = 4000;
@@ -493,6 +500,11 @@ public sealed partial class AIHelpSystem : SharedAIHelpSystem
         }, channel);
 
         var systemPrompt = _config.GetCVar(DaiquiriCCVars.AIHelpSystemPrompt);
+
+        if (_config.GetCVar(DaiquiriCCVars.AIHelpKnowChemistry) &&
+            GetChemistryNotes() is { Length: > 0 } chemistry)
+            systemPrompt = $"{systemPrompt}\n{chemistry}";
+
         var watch = Stopwatch.StartNew();
         var result = await CompleteAsync(history, systemPrompt, session.Name, cts.Token);
         watch.Stop();
@@ -538,6 +550,66 @@ public sealed partial class AIHelpSystem : SharedAIHelpSystem
             Text = reply,
             IsError = isError
         }, channel);
+    }
+
+    private string GetChemistryNotes()
+    {
+        if (_chemistryNotes != null)
+            return _chemistryNotes;
+
+        var recipes = new List<string>();
+
+        foreach (var reaction in _prototype.EnumeratePrototypes<ReactionPrototype>()
+                     .OrderBy(r => r.ID, StringComparer.Ordinal))
+        {
+            if (reaction.Products.Count == 0 || reaction.Reactants.Count == 0)
+                continue;
+
+            var products = string.Join(" + ",
+                reaction.Products.OrderBy(p => p.Key.Id, StringComparer.Ordinal)
+                    .Select(p => FormatReagent(p.Key, p.Value)));
+
+            var reactants = string.Join(" + ",
+                reaction.Reactants.OrderBy(r => r.Key.Id, StringComparer.Ordinal)
+                    .Select(r => FormatReagent(r.Key, r.Value.Amount)
+                                 + (r.Value.Catalyst ? "(кат.)" : string.Empty)));
+
+            var line = $"{products} = {reactants}";
+            var notes = new List<string>();
+
+            if (reaction.MinimumTemperature > 0f)
+                notes.Add($"t≥{reaction.MinimumTemperature:0.#}");
+
+            if (!float.IsPositiveInfinity(reaction.MaximumTemperature))
+                notes.Add($"t≤{reaction.MaximumTemperature:0.#}");
+
+            if (reaction.MixingCategories is { Count: > 0 })
+                notes.Add(string.Join("/", reaction.MixingCategories.Select(c => c.Id)));
+
+            if (reaction.Source)
+                notes.Add("разложение");
+
+            if (notes.Count > 0)
+                line += $" [{string.Join(", ", notes)}]";
+
+            recipes.Add(line);
+        }
+
+        _chemistryNotes = recipes.Count == 0
+            ? string.Empty
+            : "Справочник химии станции — все реакции (в скобках количество, t — температура в K): "
+              + string.Join("; ", recipes) + ".";
+
+        if (_chemistryNotes.Length > 0)
+            _sawmill.Debug($"[AIHelp] Справочник химии: {recipes.Count} реакций, {_chemistryNotes.Length} символов.");
+
+        return _chemistryNotes;
+    }
+
+    private string FormatReagent(ProtoId<ReagentPrototype> id, FixedPoint2 amount)
+    {
+        var name = _prototype.TryIndex(id, out var reagent) ? reagent.LocalizedName : id.Id;
+        return amount == 1 ? name : $"{name}({amount})";
     }
 
     private List<AIHelpChatMessage> GetHistory(NetUserId userId)

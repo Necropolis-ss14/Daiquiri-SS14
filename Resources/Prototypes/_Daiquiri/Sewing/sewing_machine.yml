@@ -1,0 +1,21 @@
+- type: entity
+  parent: BaseMachine
+  id: SewingMachine
+  name: sewing machine
+  description: A sturdy mechanical sewing machine. Feed it cloth and thread, and it will turn out clothes.
+  components:
+  - type: Sprite
+    sprite: _Daiquiri/Structures/Machines/sewing_machine.rsi
+    state: base
+  - type: ActivatableUI
+    key: enum.SewingUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.SewingUiKey.Key:
+        type: SewingBoundUserInterface
+  - type: SewingMachine
+  - type: Construction
+    graph: SewingMachine
+    node: machine
+  - type: StaticPrice
+    price: 120

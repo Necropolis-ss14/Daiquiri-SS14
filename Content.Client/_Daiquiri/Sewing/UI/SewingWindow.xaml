@@ -1,0 +1,161 @@
+<ui:SewingWindow xmlns="https://spacestation14.io"
+                 xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                 xmlns:ui="clr-namespace:Content.Client._Daiquiri.Sewing.UI"
+                 Title="{Loc 'sewing-ui-title'}"
+                 MinSize="760 470"
+                 SetSize="960 620"
+                 Resizable="True">
+    <BoxContainer Orientation="Vertical" Margin="6" SeparationOverride="6">
+        <PanelContainer MinHeight="54">
+            <PanelContainer.PanelOverride>
+                <gfx:StyleBoxFlat BackgroundColor="#221A11"
+                                  BorderColor="#C9A24D"
+                                  BorderThickness="1" />
+            </PanelContainer.PanelOverride>
+            <BoxContainer Orientation="Horizontal" Margin="10 5" SeparationOverride="10">
+                <BoxContainer Orientation="Vertical" VerticalAlignment="Center">
+                    <Label Text="{Loc 'sewing-ui-heading'}"
+                           StyleClasses="LabelHeadingBigger"
+                           FontColorOverride="#E8C87A" />
+                    <Label Text="{Loc 'sewing-ui-subheading'}"
+                           StyleClasses="font-small"
+                           FontColorOverride="#A79A85" />
+                </BoxContainer>
+                <Control HorizontalExpand="True" />
+                <PanelContainer VerticalAlignment="Center">
+                    <PanelContainer.PanelOverride>
+                        <gfx:StyleBoxFlat BackgroundColor="#17120C"
+                                          BorderColor="#4A3A26"
+                                          BorderThickness="1" />
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Orientation="Horizontal" Margin="8 3" SeparationOverride="6">
+                        <EntityPrototypeView Name="ClothIcon"
+                                             Scale="1 1"
+                                             SetSize="32 32"
+                                             VerticalAlignment="Center" />
+                        <BoxContainer Orientation="Vertical" VerticalAlignment="Center">
+                            <Label Text="{Loc 'sewing-ui-cloth'}"
+                                   StyleClasses="font-small"
+                                   FontColorOverride="#A79A85" />
+                            <Label Name="ClothCount"
+                                   FontColorOverride="#E8C87A" />
+                        </BoxContainer>
+                    </BoxContainer>
+                </PanelContainer>
+            </BoxContainer>
+        </PanelContainer>
+        <BoxContainer Orientation="Horizontal"
+                      HorizontalExpand="True"
+                      VerticalExpand="True"
+                      SeparationOverride="6">
+            <PanelContainer MinWidth="190" MaxWidth="210" VerticalExpand="True">
+                <BoxContainer Orientation="Vertical" Margin="6" SeparationOverride="5">
+                    <Label Text="{Loc 'sewing-ui-categories'}" StyleClasses="LabelHeading" />
+                    <PanelContainer VerticalExpand="True">
+                        <PanelContainer.PanelOverride>
+                            <gfx:StyleBoxFlat BackgroundColor="#16130F"
+                                              BorderColor="#3A2E20"
+                                              BorderThickness="1" />
+                        </PanelContainer.PanelOverride>
+                        <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                            <BoxContainer Name="CategoryList"
+                                          Orientation="Vertical"
+                                          Margin="4"
+                                          SeparationOverride="4"
+                                          HorizontalExpand="True" />
+                        </ScrollContainer>
+                    </PanelContainer>
+                </BoxContainer>
+            </PanelContainer>
+            <BoxContainer Orientation="Vertical"
+                          HorizontalExpand="True"
+                          VerticalExpand="True"
+                          SeparationOverride="6">
+                <LineEdit Name="SearchBar"
+                          PlaceHolder="{Loc 'sewing-ui-search'}"
+                          HorizontalExpand="True" />
+                <PanelContainer VerticalExpand="True">
+                    <PanelContainer.PanelOverride>
+                        <gfx:StyleBoxFlat BackgroundColor="#16130F"
+                                          BorderColor="#3A2E20"
+                                          BorderThickness="1" />
+                    </PanelContainer.PanelOverride>
+                    <ScrollContainer VerticalExpand="True"
+                                     HorizontalExpand="True"
+                                     HScrollEnabled="False">
+                        <GridContainer Name="RecipeGrid"
+                                       Columns="2"
+                                       Margin="6"
+                                       HorizontalExpand="True" />
+                    </ScrollContainer>
+                </PanelContainer>
+            </BoxContainer>
+            <PanelContainer MinWidth="286" MaxWidth="310" VerticalExpand="True">
+                <PanelContainer.PanelOverride>
+                    <gfx:StyleBoxFlat BackgroundColor="#191510"
+                                      BorderColor="#3A2E20"
+                                      BorderThickness="1" />
+                </PanelContainer.PanelOverride>
+                <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="6">
+                    <PanelContainer MinHeight="112">
+                        <PanelContainer.PanelOverride>
+                            <gfx:StyleBoxFlat BackgroundColor="#0E0C09"
+                                              BorderColor="#C9A24D55"
+                                              BorderThickness="1" />
+                        </PanelContainer.PanelOverride>
+                        <EntityPrototypeView Name="DetailIcon"
+                                             Scale="2 2"
+                                             SetSize="96 96"
+                                             HorizontalAlignment="Center"
+                                             VerticalAlignment="Center" />
+                    </PanelContainer>
+                    <Label Name="DetailName"
+                           StyleClasses="LabelHeading"
+                           HorizontalAlignment="Center"
+                           ClipText="True" />
+                    <RichTextLabel Name="DetailDescription"
+                                   VerticalExpand="True"
+                                   HorizontalExpand="True"
+                                   ModulateSelfOverride="#C9C0B2" />
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="12">
+                        <Label Name="DetailCloth" FontColorOverride="#A79A85" />
+                        <Label Name="DetailTime" FontColorOverride="#A79A85" />
+                    </BoxContainer>
+                    <Button Name="CraftButton"
+                            Text="{Loc 'sewing-ui-craft'}"
+                            StyleClasses="ButtonBig"
+                            MinHeight="44"
+                            HorizontalExpand="True" />
+                    <Label Name="CraftHint"
+                           StyleClasses="font-small"
+                           HorizontalAlignment="Center"
+                           FontColorOverride="#A79A85" />
+                </BoxContainer>
+            </PanelContainer>
+        </BoxContainer>
+        <PanelContainer Name="JobPanel" Visible="False" MinHeight="42">
+            <PanelContainer.PanelOverride>
+                <gfx:StyleBoxFlat BackgroundColor="#1B1710"
+                                  BorderColor="#C9A24D"
+                                  BorderThickness="1" />
+            </PanelContainer.PanelOverride>
+            <BoxContainer Orientation="Vertical" Margin="8 4" SeparationOverride="3">
+                <BoxContainer Orientation="Horizontal">
+                    <Label Name="JobLabel"
+                           HorizontalExpand="True"
+                           ClipText="True"
+                           StyleClasses="font-small"
+                           FontColorOverride="#E8C87A" />
+                    <Label Name="JobPercent"
+                           StyleClasses="font-small"
+                           FontColorOverride="#E8C87A" />
+                </BoxContainer>
+                <ProgressBar Name="JobProgress"
+                             MinHeight="10"
+                             MaxHeight="10"
+                             MinValue="0"
+                             MaxValue="1" />
+            </BoxContainer>
+        </PanelContainer>
+    </BoxContainer>
+</ui:SewingWindow>

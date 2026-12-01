@@ -22,6 +22,7 @@ from five separate upstream projects:
 | 3 | **Goob Station** | <https://github.com/Goob-Station/Goob-Station> | Content (Lavaland, xenomorphs, emotes, sprites, ERT/death squad/CBURN suit sprites and ID card sprites, and more) ported into this fork |
 | 4 | **Adventure Space** (Adventure Space Nova) | <https://github.com/AdventureSpaceTeam/adventure_space_nova> | Bluespace artillery, energy cores, clone factory and related content ported into this fork |
 | 5 | **Trauma Station** | <https://github.com/Trauma-Station/Trauma-Station> | Genetics system (DNA scanner, sequencer, mutations) and related content ported into this fork |
+| 6 | **Trieste Port 14** | <https://github.com/Pixeltheaertist/Trieste-Port-14> | Water gas, harpoon gun/ammo, diving suits and related content ported into this fork |
 
 The original license of each upstream project continues to apply to the files that
 originate from it. Nothing in this repository claims ownership over, or relicenses
@@ -70,6 +71,7 @@ If you reuse only a part of this repository, check the license of that part:
 | `Resources/**/_Daiquiri/Genetics` | Trauma Station | Prototypes: AGPL-3.0-or-later where marked; media: CC BY-SA 3.0 unless stated otherwise |
 | `Resources/**/_Trauma` | Trauma Station | Media: CC BY-SA 3.0 unless stated otherwise (per-asset license in `meta.json` / `attributions.yml`) |
 | `Resources/**/_Daiquiri` | Daiquiri-SS14 (this fork) | Own prototypes: AGPL-3.0-or-later; own media: CC BY-SA 3.0, unless stated otherwise |
+| `Resources/**/_TP`, `Content.*/_TP` | Trieste Port 14 | Code and content follow the upstream Trieste Port 14 license; media: CC BY-SA 3.0 unless stated otherwise |
 | `Resources/Maps/_Daiquiri/Eclipsestation`, `Resources/Maps/_Daiquiri/Relict*` and `Resources/Prototypes/_Daiquiri/Maps` | Server-provided Eclipse Station and Relict map content | Per-file license as stated by the original authors; CC BY-SA 3.0 unless stated otherwise |
 | `Resources/Audio/_Starlight/Effects/Experiment/*.ogg`, `Resources/Audio/_Starlight/Voice/Experiment/*.ogg` | Orsoniks ("Cargo") | Custom "Cargo License" — see [`LICENSE-Sawians.md`](LICENSE-Sawians.md) |
 
@@ -233,6 +235,7 @@ Daiquiri-SS14 — это контент-пак для Space Station 14 от со
 | 3 | **Goob Station** | <https://github.com/Goob-Station/Goob-Station> | Контент (лаваленд, ксеноморфы, эмоции, спрайты ОБР/эскадрона смерти/РХБЗЗ, спрайты ID-карт и прочее), перенесённый в этот форк |
 | 4 | **Adventure Space** (Adventure Space Nova) | <https://github.com/AdventureSpaceTeam/adventure_space_nova> | Блюспейс-артиллерия, энергоядра, фабрика клонов и связанный контент, перенесённые в этот форк |
 | 5 | **Trauma Station** | <https://github.com/Trauma-Station/Trauma-Station> | Генетика (ДНК-сканер, секвенатор, мутации) и связанный контент, перенесённые в этот форк |
+| 6 | **Trieste Port 14** | <https://github.com/Pixeltheaertist/Trieste-Port-14> | Газ «Вода», гарпун с патронами, водолазные костюмы и связанный контент, перенесённые в этот форк |
 
 Исходная лицензия каждого upstream-проекта продолжает действовать для файлов,
 которые из него происходят. Ничто в этом репозитории не претендует на права
@@ -277,6 +280,7 @@ Public License, версии 3.0 или новее** (`AGPL-3.0-or-later`), та
 | `Resources/**/_Daiquiri/Genetics` | Trauma Station | Прототипы: AGPL-3.0-or-later там, где указано; медиа: CC BY-SA 3.0, если не указано иное |
 | `Resources/**/_Trauma` | Trauma Station | Медиа: CC BY-SA 3.0, если не указано иное (лицензия каждого ассета в `meta.json` / `attributions.yml`) |
 | `Resources/**/_Daiquiri` | Daiquiri-SS14 (этот форк) | Свои прототипы: AGPL-3.0-or-later; свои медиа: CC BY-SA 3.0, если не указано иное |
+| `Resources/**/_TP`, `Content.*/_TP` | Trieste Port 14 | Код и контент следуют лицензии upstream Trieste Port 14; медиа — CC BY-SA 3.0, если не указано иное |
 | `Resources/Maps/_Daiquiri/Eclipsestation`, `Resources/Maps/_Daiquiri/Relict*` и `Resources/Prototypes/_Daiquiri/Maps` | Карты Eclipse Station и Relict, предоставленные сервером | Лицензия каждого файла по указанию авторов; CC BY-SA 3.0, если не указано иное |
 | `Resources/Audio/_Starlight/Effects/Experiment/*.ogg`, `Resources/Audio/_Starlight/Voice/Experiment/*.ogg` | Orsoniks («Cargo») | Отдельная «Cargo License» — см. [`LICENSE-Sawians.md`](LICENSE-Sawians.md) |
 

@@ -1,0 +1,28 @@
+- type: entity
+  parent: BaseItem
+  id: SewingKit
+  name: needle and thread
+  description: A small sewing kit. Cloth turns into clothes with enough patience.
+  components:
+  - type: Sprite
+    sprite: _Daiquiri/Objects/Tools/sewing_kit.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: Tool
+    qualities:
+    - Sewing
+  - type: ActivatableUI
+    key: enum.SewingUiKey.Key
+    inHandsOnly: true
+  - type: UserInterface
+    interfaces:
+      enum.SewingUiKey.Key:
+        type: SewingBoundUserInterface
+  - type: SewingMachine
+    speed: 0.75
+  - type: StaticPrice
+    price: 5
+  - type: Construction
+    graph: SewingKitGraph
+    node: kit

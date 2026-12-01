@@ -49,4 +49,7 @@ public sealed partial class LobbyVinylPrototype : IPrototype
     /// </summary>
     [DataField]
     public bool GrantOnly { get; private set; }
+
+    [DataField]
+    public LocId? UnlockHint { get; private set; }
 }

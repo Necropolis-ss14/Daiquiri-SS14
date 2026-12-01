@@ -63,6 +63,9 @@ public static class LobbyVinyls
 
     public static string? UnlockDescription(LobbyVinylPrototype vinyl, IPrototypeManager prototypes)
     {
+        if (vinyl.UnlockHint is { } hint)
+            return Loc.GetString(hint);
+
         if (vinyl.GrantOnly)
             return Loc.GetString("lobby-vinyl-requires-grant");
 

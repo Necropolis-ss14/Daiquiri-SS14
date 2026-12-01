@@ -4,13 +4,16 @@ namespace Content.Server._Daiquiri.Robot;
 public sealed partial class RobotCompanionComponent : Component
 {
     [DataField]
-    public float HearingRange = 5f;
+    public float HearingRange = 3f;
 
     [DataField]
     public bool RespondToSpeech = true;
 
     [DataField]
     public bool AllowFollowOrders = true;
+
+    [DataField]
+    public bool AllowServeTea;
 
     [DataField]
     public float MaxFollowDistance = 30f;

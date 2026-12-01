@@ -11,8 +11,10 @@ using Content.Server.NPC;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.Systems;
 using Content.Shared._Daiquiri.CCVar;
+using Content.Shared.CCVar;
 using Content.Shared.Chat;
 using Content.Shared.GameTicking;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Humanoid;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
@@ -43,6 +45,7 @@ public sealed partial class RobotCompanionSystem : EntitySystem
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private NPCSystem _npc = default!;
     [Dependency] private HTNSystem _htn = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedHumanoidAppearanceSystem _humanoid = default!;
     [Dependency] private PowerCellSystem _powerCell = default!;
     [Dependency] private SharedBatterySystem _battery = default!;
@@ -62,6 +65,8 @@ public sealed partial class RobotCompanionSystem : EntitySystem
 
     private const string ChargeMarker = "[CHARGE]";
 
+    private const string TeaMarker = "[TEA]";
+
     private static readonly Regex MoveMarker =
         new(@"\[MOVE\s+(-?\d+(?:[.,]\d+)?)\s+(-?\d+(?:[.,]\d+)?)\]", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
@@ -69,8 +74,10 @@ public sealed partial class RobotCompanionSystem : EntitySystem
         new(@"\[TURN\s+(-?\d+(?:[.,]\d+)?)\]", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
     private static readonly Regex AnyMarker = new(
-        @"\[(?:FOLLOW|STOP|STAY|FREE|CHARGE|MOVE\s+-?\d+(?:[.,]\d+)?\s+-?\d+(?:[.,]\d+)?|TURN\s+-?\d+(?:[.,]\d+)?)\]",
+        @"\[(?:FOLLOW|STOP|STAY|FREE|CHARGE|TEA|MOVE\s+-?\d+(?:[.,]\d+)?\s+-?\d+(?:[.,]\d+)?|TURN\s+-?\d+(?:[.,]\d+)?)\]",
         RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+    private static readonly string[] AddressedKeywords = { "робо", "robot", "ботик", "железяка" };
 
     private const string StandStillKey = "StandStill";
 
@@ -172,12 +179,18 @@ public sealed partial class RobotCompanionSystem : EntitySystem
         if (HasComp<RobotCompanionComponent>(args.Source))
             return;
 
+        if (!HasComp<ActorComponent>(args.Source))
+            return;
+
         if (TryComp<MobStateComponent>(robot, out var mobState) && _mobState.IsDead(robot, mobState))
             return;
 
         var heard = args.Message.Trim();
 
         if (!heard.Any(char.IsLetterOrDigit))
+            return;
+
+        if (!IsAddressedTo(robot, heard))
             return;
 
         var robotXform = Transform(robot);
@@ -195,11 +208,35 @@ public sealed partial class RobotCompanionSystem : EntitySystem
         if (_timing.CurTime < state.NextReply)
             return;
 
-        state.NextReply = _timing.CurTime +
-                          TimeSpan.FromSeconds(Math.Max(0f, _config.GetCVar(DaiquiriCCVars.AIHelpRobotReplyCooldown)));
         state.Busy = true;
 
         _ = RespondAsync(robot, args.Source, Name(args.Source), heard, ent.Comp, state);
+    }
+
+    private bool IsAddressedTo(EntityUid robot, string message)
+    {
+        if (AnyMarker.IsMatch(message))
+            return true;
+
+        var text = message.ToLowerInvariant();
+
+        var name = Name(robot).Trim();
+        if (name.Length >= 2 && text.Contains(name.ToLowerInvariant(), StringComparison.Ordinal))
+            return true;
+
+        foreach (var part in name.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+        {
+            if (part.Length >= 3 && text.Contains(part.ToLowerInvariant(), StringComparison.Ordinal))
+                return true;
+        }
+
+        foreach (var keyword in AddressedKeywords)
+        {
+            if (text.Contains(keyword, StringComparison.Ordinal))
+                return true;
+        }
+
+        return false;
     }
 
     private void StartFollow(EntityUid robot, EntityUid target, RobotState state)
@@ -556,7 +593,12 @@ public sealed partial class RobotCompanionSystem : EntitySystem
 
             var intent = ParseIntent(result.Text);
 
-            if (comp.AllowFollowOrders && HasComp<ActorComponent>(speaker))
+            if (intent.Action == RobotAction.ServeTea)
+            {
+                if (comp.AllowServeTea)
+                    ServeTea(robot);
+            }
+            else if (comp.AllowFollowOrders && HasComp<ActorComponent>(speaker))
             {
                 if (intent.Action != RobotAction.None || intent.Move != Vector2.Zero || intent.Turn != 0f)
                     AbortCharging(robot, state);
@@ -591,7 +633,7 @@ public sealed partial class RobotCompanionSystem : EntitySystem
             if (string.IsNullOrWhiteSpace(reply))
                 return;
 
-            Say(robot, reply);
+            SayLong(robot, reply);
         }
         catch (Exception e)
         {
@@ -600,6 +642,8 @@ public sealed partial class RobotCompanionSystem : EntitySystem
         finally
         {
             state.Busy = false;
+            state.NextReply = _timing.CurTime +
+                              TimeSpan.FromSeconds(Math.Max(0f, _config.GetCVar(DaiquiriCCVars.AIHelpRobotReplyCooldown)));
         }
     }
 
@@ -627,6 +671,37 @@ public sealed partial class RobotCompanionSystem : EntitySystem
             ChatTransmitRange.Normal,
             hideLog: true,
             checkRadioPrefix: false);
+    }
+
+    private void SayLong(EntityUid robot, string message)
+    {
+        var limit = _config.GetCVar(CCVars.ChatMaxMessageLength);
+        if (limit <= 0)
+            limit = 1000;
+        limit = Math.Max(120, limit - 80);
+
+        var remaining = message.Trim();
+        while (remaining.Length > 0)
+        {
+            if (remaining.Length <= limit)
+            {
+                Say(robot, remaining);
+                return;
+            }
+
+            var cut = remaining.LastIndexOf(' ', limit);
+            if (cut <= 0)
+                cut = limit;
+
+            Say(robot, remaining[..cut].Trim());
+            remaining = remaining[cut..].TrimStart();
+        }
+    }
+
+    private void ServeTea(EntityUid robot)
+    {
+        var tea = Spawn("DrinkTeacup", _xforms.GetMoverCoordinates(robot));
+        _hands.TryPickupAnyHand(robot, tea, animate: false);
     }
 
     private string BuildSystemPrompt(EntityUid robot, RobotCompanionComponent comp)
@@ -685,6 +760,7 @@ public sealed partial class RobotCompanionSystem : EntitySystem
         Consider(StayMarker, RobotAction.Stay);
         Consider(FreeMarker, RobotAction.Free);
         Consider(ChargeMarker, RobotAction.Charge);
+        Consider(TeaMarker, RobotAction.ServeTea);
 
         if (MoveMarker.Matches(text) is { Count: > 0 } moves)
         {
@@ -786,6 +862,7 @@ public sealed partial class RobotCompanionSystem : EntitySystem
         Stay,
         Free,
         Charge,
+        ServeTea,
     }
 
     private sealed class RobotIntent
