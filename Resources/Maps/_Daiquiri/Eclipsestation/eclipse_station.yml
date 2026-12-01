@@ -6425,7 +6425,7 @@ entities:
     - type: Transform
       pos: 1.5,40.5
       parent: 1
-- proto: BlueShieldArmoredTrench
+- proto: ClothingOuterArmorBlueShield
   entities:
   - uid: 358
     components:
@@ -6521,13 +6521,6 @@ entities:
     components:
     - type: Transform
       pos: -72.5,-1.5
-      parent: 1
-- proto: BookStationsAndAgents
-  entities:
-  - uid: 376
-    components:
-    - type: Transform
-      pos: -72.50442,-3.5072038
       parent: 1
 - proto: BoozeDispenser
   entities:
@@ -20985,7 +20978,7 @@ entities:
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
-- proto: ClothingNeckMantleHOSShoulder
+- proto: ClothingNeckMantleHOS
   entities:
   - uid: 2730
     components:
@@ -20998,13 +20991,6 @@ entities:
     components:
     - type: Transform
       pos: -36.456596,9.575775
-      parent: 1
-- proto: ClothingNeckSyndicakePin
-  entities:
-  - uid: 2732
-    components:
-    - type: Transform
-      pos: -51.461597,-22.41744
       parent: 1
 - proto: ClothingOuterApronChef
   entities:
@@ -26471,7 +26457,7 @@ entities:
     - type: Transform
       pos: -21.519915,-15.302283
       parent: 1
-- proto: FoodPelmeniBowl
+- proto: FoodPelmeni
   entities:
   - uid: 3591
     components:
@@ -38733,7 +38719,7 @@ entities:
     - type: Transform
       pos: -3.5,34.5
       parent: 1
-- proto: GunSafePlasmaGun
+- proto: GunSafeLaserCarbine
   entities:
   - uid: 5273
     components:
@@ -39133,7 +39119,7 @@ entities:
     - type: Transform
       pos: 20.5,0.5
       parent: 1
-- proto: LockerBlueshieldFilledHardsuit
+- proto: LockerBlueshieldFilled
   entities:
   - uid: 357
     components:
@@ -40799,7 +40785,7 @@ entities:
     - type: Transform
       pos: 11.559733,20.121544
       parent: 1
-- proto: PassengerIDCard
+- proto: AssistantIDCard
   entities:
   - uid: 5509
     components:
@@ -41037,7 +41023,7 @@ entities:
     - type: Transform
       pos: -18.201296,20.228397
       parent: 1
-- proto: PlushieBartender
+- proto: PlushieLizardJobBartender
   entities:
   - uid: 5550
     components:
@@ -41047,7 +41033,7 @@ entities:
     - type: Transform
       pos: -37.48394,-3.5350504
       parent: 1
-- proto: PlushieCMO
+- proto: PlushieLizardJobChiefmedicalofficer
   entities:
   - uid: 5548
     components:
@@ -41124,7 +41110,7 @@ entities:
     - type: Transform
       pos: 16.586994,4.5361295
       parent: 1
-- proto: PlushieMaid
+- proto: PlushieSharkPink
   entities:
   - uid: 5559
     components:
@@ -41189,7 +41175,7 @@ entities:
     - type: Transform
       pos: -1.3718867,-1.3424201
       parent: 1
-- proto: PlushieSharki_Makcu
+- proto: PlushieSharkBlue
   entities:
   - uid: 1837
     components:
@@ -43390,7 +43376,7 @@ entities:
     - type: Transform
       pos: -23.456142,18.447975
       parent: 1
-- proto: PrintedDocumentOrderMedicalIntervention
+- proto: PrintedDocumentMedicalInterventionOrder
   entities:
   - uid: 5949
     components:
@@ -43402,7 +43388,7 @@ entities:
     - type: Transform
       pos: 30.6699,-6.458949
       parent: 1
-- proto: Printer
+- proto: PrinterDoc
   entities:
   - uid: 5951
     components:
@@ -46609,7 +46595,7 @@ entities:
     - type: Transform
       pos: -1.5,-6.5
       parent: 1
-- proto: SpawnMobGorillaLargo
+- proto: SpawnMobGorilla
   entities:
   - uid: 6470
     components:
@@ -46704,7 +46690,7 @@ entities:
     - type: Transform
       pos: -33.5,-3.5
       parent: 1
-- proto: SpawnPointBlueshield
+- proto: SpawnPointBlueShield
   entities:
   - uid: 6485
     components:
@@ -46730,7 +46716,7 @@ entities:
     - type: Transform
       pos: -20.5,-5.5
       parent: 1
-- proto: SpawnPointBrigmedicAdven
+- proto: SpawnPointBrigmedic
   entities:
   - uid: 6489
     components:
@@ -50636,13 +50622,6 @@ entities:
     - type: Transform
       pos: -2.5,-21.5
       parent: 1
-- proto: VendingMachineBSrobe
-  entities:
-  - uid: 5271
-    components:
-    - type: Transform
-      pos: 18.5,-1.5
-      parent: 1
 - proto: VendingMachineCargoDrobe
   entities:
   - uid: 7057
@@ -50878,7 +50857,7 @@ entities:
     - type: Transform
       pos: 13.5,9.5
       parent: 1
-- proto: VendingMachineMedicalBrig
+- proto: VendingMachineMedical
   entities:
   - uid: 6847
     components:
@@ -59358,7 +59337,7 @@ entities:
     - type: Transform
       pos: -50.45829,-24.527864
       parent: 1
-- proto: WeaponSyringeGun
+- proto: LauncherSyringe
   entities:
   - uid: 8648
     components:

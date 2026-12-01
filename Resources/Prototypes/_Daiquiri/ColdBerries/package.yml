@@ -9,6 +9,9 @@
     layers:
     - state: icon
       map: [ "enum.DeliveryVisualLayers.Icon" ]
+    - state: trash
+      map: [ "enum.DeliveryVisualLayers.Trash" ]
+      visible: false
     - state: postmark
     - map: [ "enum.DeliveryVisualLayers.JobStamp" ]
       offset: -0.21875, -0.25
@@ -20,6 +23,10 @@
     visuals:
       enum.DeliveryVisuals.IsLocked:
         enum.DeliveryVisualLayers.Lock:
+          True: { visible: true }
+          False: { visible: false }
+      enum.DeliveryVisuals.IsTrash:
+        enum.DeliveryVisualLayers.Trash:
           True: { visible: true }
           False: { visible: false }
   - type: Label

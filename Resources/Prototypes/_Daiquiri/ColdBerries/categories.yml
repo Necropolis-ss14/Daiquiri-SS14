@@ -21,3 +21,9 @@
   name: coldberries-category-misc
   color: "#6B7280"
   order: 3
+
+- type: coldBerriesCategory
+  id: drinks
+  name: coldberries-category-drinks
+  color: "#C9A227"
+  order: 4

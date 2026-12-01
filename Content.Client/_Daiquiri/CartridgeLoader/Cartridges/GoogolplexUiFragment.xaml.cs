@@ -4830,6 +4830,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         {
             Text = text,
             MinHeight = 26,
+            HorizontalExpand = true,
         };
 
         button.Label.FontOverride = _smallPixelFont;

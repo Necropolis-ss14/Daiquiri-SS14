@@ -27,3 +27,5 @@ coldberries-location-teleporter = почтовый телепортер
 coldberries-location-mailbox = почтовый ящик
 coldberries-location-floor = у ног покупателя
 coldberries-admin-purchase = {$character} ({$account}) купил(а) «{$item}» за {$price} кр. через ColdBerries. Доставка: {$location}.
+
+coldberries-category-drinks = Напитки

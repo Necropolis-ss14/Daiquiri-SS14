@@ -10,3 +10,6 @@ xeno-reagent-xeno-neuro-acid-clean-name = Purified Neurotoxin Acid
 xeno-reagent-xeno-neuro-acid-clean-desc = Slightly caustic
 xeno-reagent-xeno-neuro-acid-clean-physical-desc = This is clearly drinkable.
 id-card-access-level-alien = Xenomorphs
+
+ent-ToyFacehugger = toy facehugger
+    .desc = A toy often used to play pranks on other crew members by putting it in their beds. It latches onto faces and muffles speech.

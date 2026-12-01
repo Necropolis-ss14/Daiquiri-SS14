@@ -27,3 +27,5 @@ coldberries-location-teleporter = mail teleporter
 coldberries-location-mailbox = mailbox
 coldberries-location-floor = at the buyer's feet
 coldberries-admin-purchase = {$character} ({$account}) bought "{$item}" for {$price} cr. via ColdBerries. Delivery: {$location}.
+
+coldberries-category-drinks = Drinks

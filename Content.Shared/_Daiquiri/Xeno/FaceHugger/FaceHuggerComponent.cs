@@ -14,4 +14,7 @@ public sealed partial class FaceHuggerComponent : Component
 
     [DataField]
     public EntProtoId? SpawnPrototype = "MobAlienSlider";
+
+    [DataField]
+    public bool Infectious = true;
 }

@@ -7,6 +7,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.StepTrigger.Systems;
 using Content.Shared.StatusEffectNew;
 using Content.Shared.Stunnable;
+using Content.Shared.Throwing;
 
 namespace Content.Shared._Daiquiri.Xeno.FaceHugger;
 
@@ -21,18 +22,31 @@ public sealed partial class FaceHuggerSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<FaceHuggerComponent, StepTriggeredOffEvent>(OnStepTriggered);
+        SubscribeLocalEvent<FaceHuggerComponent, ThrowDoHitEvent>(OnThrowHit);
         SubscribeLocalEvent<FaceHuggerComponent, BeingUnequippedAttemptEvent>(OnUnequipAttempt);
         SubscribeLocalEvent<FaceHuggerInfectedComponent, MobStateChangedEvent>(OnMobStateChanged);
     }
 
     private void OnStepTriggered(Entity<FaceHuggerComponent> hugger, ref StepTriggeredOffEvent args)
     {
-        var target = args.Tripper;
+        TryAttach(hugger, args.Tripper);
+    }
+
+    private void OnThrowHit(Entity<FaceHuggerComponent> hugger, ref ThrowDoHitEvent args)
+    {
+        TryAttach(hugger, args.Target);
+    }
+
+    private void TryAttach(Entity<FaceHuggerComponent> hugger, EntityUid target)
+    {
         if (HasComp<XenoComponent>(target) || HasComp<FaceHuggerInfectedComponent>(target) ||
             !HasComp<MobStateComponent>(target))
             return;
 
         if (!_inventory.TryEquip(hugger, target, hugger, hugger.Comp.Slot, force: true))
+            return;
+
+        if (!hugger.Comp.Infectious)
             return;
 
         _stun.TryKnockdown(target, hugger.Comp.KnockdownTime, true);
@@ -46,6 +60,9 @@ public sealed partial class FaceHuggerSystem : EntitySystem
 
     private void OnUnequipAttempt(Entity<FaceHuggerComponent> hugger, ref BeingUnequippedAttemptEvent args)
     {
+        if (!hugger.Comp.Infectious)
+            return;
+
         args.Cancel();
     }
 

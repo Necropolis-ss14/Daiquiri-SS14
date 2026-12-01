@@ -11,6 +11,7 @@
     - Alien
   - type: Wagging
     action: ActionToggleLightingAlienNightVision
+  - type: Xeno
   - type: AutoImplant
     implants:
     - AlienImplant
@@ -368,7 +369,7 @@
     group: Queen
   - type: Sprite
     drawdepth: Mobs
-    sprite: _Daiquiri/Xeno/Mobs/Aliens/alienqueen.rsi
+    sprite: _Daiquiri/Xeno/Mobs/Aliens/QueenEggLayer.rsi
     layers:
     - map: ["enum.DamageStateVisualLayers.Base"]
       state: running

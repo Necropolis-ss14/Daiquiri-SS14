@@ -319,3 +319,22 @@
     range: 0
   - type: WorldTargetAction
     event: !type:ActionGunShootEvent
+
+- type: entity
+  categories: [ HideSpawnMenu ]
+  id: ActionFaceHuggerLeap
+  name: Прыжок
+  description: Прыгнуть на лицо цели и прикрепиться к нему.
+  components:
+  - type: Action
+    useDelay: 5
+    itemIconStyle: BigAction
+    icon:
+      sprite: _Starlight/Interface/Actions/actions_xeno.rsi
+      state: xeno_leap
+    priority: 0
+  - type: TargetAction
+    checkCanAccess: false
+    range: 15
+  - type: WorldTargetAction
+    event: !type:FaceHuggerLeapActionEvent

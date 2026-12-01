@@ -10,3 +10,6 @@ xeno-reagent-xeno-neuro-acid-clean-name = Очищенная нейрокисл�
 xeno-reagent-xeno-neuro-acid-clean-desc = Немного едкое
 xeno-reagent-xeno-neuro-acid-clean-physical-desc = Это явно можно пить.
 id-card-access-level-alien = Ксеноморфы
+
+ent-ToyFacehugger = плюшевый лицехват
+    .desc = Игрушка для розыгрышей экипажа. Прилипает к лицу и заглушает речь.

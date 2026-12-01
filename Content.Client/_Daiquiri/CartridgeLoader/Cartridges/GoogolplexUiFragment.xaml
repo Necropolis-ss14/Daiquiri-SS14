@@ -1459,12 +1459,13 @@
                                           MinHeight="26"/>
                             </BoxContainer>
                         </PanelContainer>
-                        <BoxContainer Name="ColdBerriesCategories"
-                                      Access="Public"
-                                      Orientation="Horizontal"
-                                      HorizontalExpand="True"
-                                      Margin="8 8 8 4"
-                                      SeparationOverride="6"/>
+                        <GridContainer Name="ColdBerriesCategories"
+                                       Access="Public"
+                                       Columns="3"
+                                       HorizontalExpand="True"
+                                       Margin="8 8 8 4"
+                                       HSeparationOverride="6"
+                                       VSeparationOverride="4"/>
                         <PanelContainer Name="ColdBerriesToast"
                                         Access="Public"
                                         Visible="False"

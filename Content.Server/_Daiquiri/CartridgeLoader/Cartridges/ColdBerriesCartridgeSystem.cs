@@ -13,6 +13,7 @@ using Content.Shared.Database;
 using Content.Shared.Delivery;
 using Content.Shared.FingerprintReader;
 using Content.Shared.Forensics.Components;
+using Content.Shared.Labels.EntitySystems;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.Roles;
@@ -38,6 +39,7 @@ public sealed partial class ColdBerriesCartridgeSystem : EntitySystem
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private SharedJobSystem _jobs = default!;
     [Dependency] private SharedIdCardSystem _idCard = default!;
+    [Dependency] private LabelSystem _label = default!;
     [Dependency] private StationSystem _station = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private FingerprintReaderSystem _fingerprints = default!;
@@ -124,6 +126,7 @@ public sealed partial class ColdBerriesCartridgeSystem : EntitySystem
         delivery.Rewarded = true;
         delivery.WasPenalized = true;
         Dirty(parcel, delivery);
+        _label.Label(parcel, recipient);
 
         if (TryComp<FingerprintComponent>(actor, out var fingerprint) &&
             !string.IsNullOrWhiteSpace(fingerprint.Fingerprint) &&
@@ -259,13 +262,13 @@ public sealed partial class ColdBerriesCartridgeSystem : EntitySystem
 
     private string GetRecipientName(EntityUid actor)
     {
-        if (_idCard.TryFindIdCard(actor, out var idCard) &&
-            !string.IsNullOrWhiteSpace(idCard.Comp.FullName))
-            return idCard.Comp.FullName;
-
         if (_mind.TryGetMind(actor, out _, out var mind) &&
             !string.IsNullOrWhiteSpace(mind.CharacterName))
             return mind.CharacterName;
+
+        if (_idCard.TryFindIdCard(actor, out var idCard) &&
+            !string.IsNullOrWhiteSpace(idCard.Comp.FullName))
+            return idCard.Comp.FullName;
 
         return Name(actor);
     }

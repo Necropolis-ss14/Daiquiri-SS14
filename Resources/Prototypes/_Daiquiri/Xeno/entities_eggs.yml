@@ -142,7 +142,7 @@
         Blunt: 1
 
 - type: entity
-  parent: Clothing
+  parent: [BaseMob, ClothingMaskBase, MobDamageable]
   id: MobAlienFaceHugger
   name: лицехват
   description: Прилипает к лицу, обездвиживает и готовит тело для нового овоморфа.
@@ -150,12 +150,91 @@
   - type: Sprite
     sprite: _White/Mobs/Aliens/Xenomorphs/facehugger.rsi
     layers:
-    - state: facehugger
-  - type: Item
-    size: Small
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: facehugger
   - type: Clothing
     sprite: _White/Mobs/Aliens/Xenomorphs/facehugger.rsi
     slots: [mask]
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      10: Dead
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: facehugger
+      Dead:
+        Base: facehugger_dead
+  - type: FaceHugger
+    slot: mask
+    spawnPrototype: MobAlienSlider
+  - type: FaceHuggerLeap
+  - type: StepTrigger
+    intersectRatio: 0.2
+    requiredTriggeredSpeed: 0.0
+  - type: NameIdentifier
+    group: GenericNumber
+  - type: NpcFactionMember
+    factions:
+    - Xeno
+  - type: Physics
+    bodyType: KinematicController
+  - type: CollisionWake
+    enabled: false
+  - type: RequireProjectileTarget
+    active: true
+  - type: Fixtures
+    fixtures:
+      slips:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        layer:
+        - SlipLayer
+        hard: false
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 10
+        mask:
+        - SmallMobMask
+        layer:
+        - SmallMobLayer
+      step:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        layer:
+        - LowImpassable
+        hard: false
+  - type: VentCrawler
+  - type: IntrinsicRadioReceiver
+  - type: IntrinsicRadioTransmitter
+    channels:
+    - Alian
+  - type: ActiveRadio
+    channels:
+    - Alian
+
+- type: entity
+  parent: ClothingMaskBase
+  id: ToyFacehugger
+  name: toy facehugger
+  description: A toy often used to play pranks on other crew members by putting it in their beds. It latches onto faces and muffles speech.
+  components:
+  - type: Sprite
+    noRot: true
+    sprite: _White/Mobs/Aliens/Xenomorphs/old_facehugger.rsi
+    state: facehugger
+  - type: Clothing
+    sprite: _White/Mobs/Aliens/Xenomorphs/old_facehugger.rsi
+    slots: [mask]
+  - type: IngestionBlocker
+  - type: Blindfold
+  - type: AddAccentClothing
+    accent: ReplacementAccent
+    replacement: mumble
   - type: StepTrigger
     intersectRatio: 0.2
     requiredTriggeredSpeed: 0.0
@@ -168,12 +247,10 @@
         density: 10
   - type: FaceHugger
     slot: mask
-    spawnPrototype: MobAlienSlider
-  - type: VentCrawler
-  - type: IntrinsicRadioReceiver
-  - type: IntrinsicRadioTransmitter
-    channels:
-    - Alian
-  - type: ActiveRadio
-    channels:
-    - Alian
+    infectious: false
+  - type: MeleeWeapon
+    hidden: true
+    canHeavyAttack: false
+    damage:
+      types:
+        Blunt: 0
