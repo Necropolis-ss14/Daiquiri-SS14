@@ -5,12 +5,12 @@ using Robust.Shared.Containers;
 
 namespace Content.Shared._Daiquiri.Xeno.FaceHugger;
 
-public sealed class FaceHuggerLeapSystem : EntitySystem
+public sealed partial class FaceHuggerLeapSystem : EntitySystem
 {
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly ThrowingSystem _throwing = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private ThrowingSystem _throwing = default!;
 
     public override void Initialize()
     {
