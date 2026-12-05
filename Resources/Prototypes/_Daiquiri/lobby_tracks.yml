@@ -174,6 +174,11 @@
   title: Koko de ikiteru - jon-YAKITORY
 
 - type: lobbyTrack
+  id: _Daiquiri_Lobby_Jpop_Hikarunara
+  path: /Audio/_Daiquiri/Lobby/Jpop/Goose_House_-_Hikarunara.ogg
+  title: Hikaru Nara
+
+- type: lobbyTrack
   id: _Daiquiri_Lobby_Videogames_08_Sciel__Music_Box_
   path: /Audio/_Daiquiri/Lobby/Videogames/08_Sciel_(Music_Box).ogg
   title: Sciel (Music Box)
@@ -212,6 +217,13 @@
   id: _Daiquiri_Lobby_Videogames_V_-_CD_Project_Red
   path: /Audio/_Daiquiri/Lobby/Videogames/V_-_CD_Project_Red.ogg
   title: V - CD Project Red
+
+- type: lobbyTrack
+  id: _Daiquiri_Lobby_Videogames_Whos_Ready_for_Tomorrow
+  path: /Audio/_Daiquiri/Lobby/Videogames/Whos_Ready_for_Tomorrow.ogg
+  title: Whos Ready for Tomorrow
+
+
 
 - type: lobbyTrack
   id: _Daiquiri_Lobby_Rock_174_-_The_Rolling_Stones_-_Paint_It_Black_1966

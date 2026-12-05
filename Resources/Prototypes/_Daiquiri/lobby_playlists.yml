@@ -62,6 +62,7 @@
     - /Audio/_Daiquiri/Lobby/Jpop/Aimer_with_chelly_(EGOIST)_-_ninelie.ogg
     - /Audio/_Daiquiri/Lobby/Jpop/Crossing_field_-_Lisa.ogg
     - /Audio/_Daiquiri/Lobby/Jpop/Koko_de_ikiteru_-_jon-YAKITORY.ogg
+    - /Audio/_Daiquiri/Lobby/Jpop/Goose_House_-_Hikarunara.ogg
 
 - type: lobbyPlaylist
   id: Videogames
@@ -77,6 +78,7 @@
     - /Audio/_Daiquiri/Lobby/Videogames/Terraria_Calamity_Mod_-_The_Devourer_of_Gods.ogg
     - /Audio/_Daiquiri/Lobby/Videogames/The_Rebel_Path_-_CD_Project_Red.ogg
     - /Audio/_Daiquiri/Lobby/Videogames/V_-_CD_Project_Red.ogg
+    - /Audio/_Daiquiri/Lobby/Videogames/Whos_Ready_for_Tomorrow.ogg
 
 - type: lobbyPlaylist
   id: Rock
