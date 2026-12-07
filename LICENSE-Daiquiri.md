@@ -22,7 +22,7 @@ from five separate upstream projects:
 | 3 | **Goob Station** | <https://github.com/Goob-Station/Goob-Station> | Content (Lavaland, xenomorphs, emotes, sprites, ERT/death squad/CBURN suit sprites and ID card sprites, and more) ported into this fork |
 | 4 | **Adventure Space** (Adventure Space Nova) | <https://github.com/AdventureSpaceTeam/adventure_space_nova> | Bluespace artillery, energy cores, clone factory and related content ported into this fork |
 | 5 | **Trauma Station** | <https://github.com/Trauma-Station/Trauma-Station> | Genetics system (DNA scanner, sequencer, mutations) and related content ported into this fork |
-| 6 | **Trieste Port 14** | <https://github.com/Pixeltheaertist/Trieste-Port-14> | Water gas, harpoon gun/ammo, diving suits and related content ported into this fork |
+| 6 | **Trieste Port 14** | <https://github.com/Pixeltheaertist/Trieste-Port-14> | Water gas, seawater drowning mechanics, harpoon gun/ammo, diving suits and related content ported into this fork |
 
 The original license of each upstream project continues to apply to the files that
 originate from it. Nothing in this repository claims ownership over, or relicenses

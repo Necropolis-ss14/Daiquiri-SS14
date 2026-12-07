@@ -738,8 +738,7 @@ public sealed partial class ContentAudioSystem
         _postRoundMusic = playlistChangedEvent.PostRound; // Daiquiri
         var current = _lobbySoundtrackInfo?.Filename;
 
-        if (current != null
-            && (playlist.Contains(current) || _localAddedTracks.Contains(current)))
+        if (current != null && IsLobbySoundtrackAlive())
         {
             _lobbyPlaylist = playlist;
             ReconcileOrder();
@@ -751,7 +750,7 @@ public sealed partial class ContentAudioSystem
         // Daiquiri
         ReconcileOrder();
         EndLobbyMusic();
-        StartLobbyMusic(playlist);
+        StartLobbyMusic(playlist, _postRoundMusic);
         LobbyPlaylistChanged?.Invoke();
     }
 
@@ -843,7 +842,7 @@ public sealed partial class ContentAudioSystem
     /// Starts playing lobby music from playlist. If playlist is empty, or lobby music setting is turned off - does nothing.
     /// </summary>
     /// <param name="playlist">Array of soundtrack filenames for lobby playlist.</param>
-    private void StartLobbyMusic(string[] playlist)
+    private void StartLobbyMusic(string[] playlist, bool randomize = false)
     {
         if (!_configManager.GetCVar(CCVars.LobbyMusicEnabled))
             return;
@@ -870,7 +869,8 @@ public sealed partial class ContentAudioSystem
         if (pool.Length == 0)
             return;
 
-        PlaySoundtrack(GetResumeTrack(pool));
+        var track = randomize ? pool[Random.Shared.Next(pool.Length)] : GetResumeTrack(pool);
+        PlaySoundtrack(track);
     }
 
     private void PlaySoundtrack(string soundtrackFilename)

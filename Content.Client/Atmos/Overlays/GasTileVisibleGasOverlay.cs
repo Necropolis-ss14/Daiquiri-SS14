@@ -217,12 +217,11 @@ public sealed partial class GasTileVisibleGasOverlay : Overlay
     {
         var mapGrid = _entManager.HasComponent<MapGridComponent>(map);
 
-        // map-grid atmospheres get drawn above grids
-        if (mapGrid && args.Space != OverlaySpace.WorldSpaceEntities)
+        if (mapGrid)
             return;
 
         // Normal map atmospheres get drawn below grids
-        if (!mapGrid && args.Space != OverlaySpace.WorldSpaceBelowWorld)
+        if (args.Space != OverlaySpace.WorldSpaceBelowWorld)
             return;
 
         var bottomLeft = args.WorldAABB.BottomLeft.Floored();

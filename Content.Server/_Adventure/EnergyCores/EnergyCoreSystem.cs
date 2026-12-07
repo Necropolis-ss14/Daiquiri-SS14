@@ -33,22 +33,22 @@ namespace Content.Server._Adventure.EnergyCores;
 
 public sealed partial class EnergyCoreSystem : EntitySystem
 {
-    [Dependency] private readonly GasVentScrubberSystem _scrubberSystem = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly AtmosphereSystem _atmosphereSystem = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly IEntityManager _e = default!;
-    [Dependency] private readonly TransformSystem _transformSystem = default!;
-    [Dependency] private readonly NodeContainerSystem _nodeContainer = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly Shared.Damage.Systems.DamageableSystem _damageable = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-    [Dependency] private readonly GravitySystem _gravitySystem = default!;
-    [Dependency] private readonly ThrusterSystem _thrusterSystem = default!;
-    [Dependency] private readonly UserInterfaceSystem _ui = default!;
-    [Dependency] private readonly RadioSystem _radio = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private GasVentScrubberSystem _scrubberSystem = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private AtmosphereSystem _atmosphereSystem = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private IEntityManager _e = default!;
+    [Dependency] private TransformSystem _transformSystem = default!;
+    [Dependency] private NodeContainerSystem _nodeContainer = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private Shared.Damage.Systems.DamageableSystem _damageable = default!;
+    [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
+    [Dependency] private GravitySystem _gravitySystem = default!;
+    [Dependency] private ThrusterSystem _thrusterSystem = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private RadioSystem _radio = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
     private EntityQuery<PowerSupplierComponent> _recQuery;
     private TimeSpan _nextTickCore = TimeSpan.FromSeconds(1);
 

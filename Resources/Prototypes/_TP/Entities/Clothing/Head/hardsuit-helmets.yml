@@ -8,6 +8,7 @@
     sprite: _TP/Clothing/Head/Hardsuits/basic.rsi
   - type: Clothing
     sprite: _TP/Clothing/Head/Hardsuits/basic.rsi
+    equippedState: equipped-head
   - type: HideLayerClothing
     slots:
     - Hair
@@ -31,6 +32,7 @@
       map: [ "light" ]
   - type: Clothing
     sprite: _TP/Clothing/Head/Hardsuits/abyssal.rsi
+    equippedState: equipped-head
   - type: AbyssalSuit
   - type: PointLight
     color: orange

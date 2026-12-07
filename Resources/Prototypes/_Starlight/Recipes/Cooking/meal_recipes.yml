@@ -235,7 +235,7 @@
 
 - type: deepFryingRecipe
   id: TP14RecipePenguinNugget
-  name: Рецепт пингвиньих наггетсов
+  name: tp14-deep-fry-recipe-penguin-nuggets
   result: FoodBakedNugget
   time: 20
   ingredient: FoodMeatPenguinCutlet
@@ -253,7 +253,7 @@
 # Plain Donuts
 - type: deepFryingRecipe
   id: RecipeDonut
-  name: Обычный пончик
+  name: tp14-deep-fry-recipe-plain-donut
   result: FoodDonutPlain
   time: 10
   ingredient: FoodDoughRope

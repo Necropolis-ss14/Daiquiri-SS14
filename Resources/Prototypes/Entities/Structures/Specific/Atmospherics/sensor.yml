@@ -22,6 +22,7 @@
       Plasma: stationPlasma
       Tritium: stationTritium
       WaterVapor: stationWaterVapor
+      Water: stationWaterVapor
       Ammonia: stationAmmonia
       NitrousOxide: stationNO
       Frezon: stationFrezon # Starlight

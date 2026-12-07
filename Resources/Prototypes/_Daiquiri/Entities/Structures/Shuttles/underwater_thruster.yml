@@ -1,0 +1,21 @@
+- type: entity
+  parent: BaseThruster
+  id: UnderwaterThruster
+  components:
+  - type: Thruster
+    requireSpace: false
+    thrust: 200
+  - type: Sprite
+    sprite: _Daiquiri/Structures/Shuttles/underwater_thruster.rsi
+    layers:
+    - state: base
+      map: ["enum.ThrusterVisualLayers.Base"]
+    - state: thrust
+      map: ["enum.ThrusterVisualLayers.ThrustOn"]
+      shader: unshaded
+      visible: false
+    - state: thrust_burn_unshaded
+      map: ["enum.ThrusterVisualLayers.ThrustingUnshaded"]
+      shader: unshaded
+      visible: false
+      offset: 0, 1

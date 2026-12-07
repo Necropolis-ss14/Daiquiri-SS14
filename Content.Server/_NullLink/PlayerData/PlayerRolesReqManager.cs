@@ -12,14 +12,12 @@ public sealed partial class PlayerRolesReqManager : SharedPlayerRolesReqManager
 
     public override bool IsAllRolesAvailable(EntityUid uid)
         => _player.TryGetSessionByEntity(uid, out var session)
-            && AllRoles is not null
-            && _playerManager.TryGetPlayerData(session.UserId, out var playerData)
-            && AllRoles.Roles.Any(playerData.Roles.Contains);
+            && IsAllRolesAvailable(session);
 
     public override bool IsAllRolesAvailable(ICommonSession session)
-        =>  AllRoles is not null
-            && _playerManager.TryGetPlayerData(session.UserId, out var playerData)
-            && AllRoles.Roles.Any(playerData.Roles.Contains);
+        => _playerManager.TryGetPlayerData(session.UserId, out var playerData)
+            && ((AllRoles is not null && AllRoles.Roles.Any(playerData.Roles.Contains))
+                || DonationAllAccessRoles.Any(playerData.Roles.Contains));
 
     public override bool IsAnyRole(ICommonSession session, ulong[] roles)
         => AllRoles is not null
