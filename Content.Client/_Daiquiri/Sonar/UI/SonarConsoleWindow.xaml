@@ -1,0 +1,25 @@
+<ui:SonarConsoleWindow xmlns="https://spacestation14.io"
+                      xmlns:ui="clr-namespace:Content.Client._Daiquiri.Sonar.UI"
+                      Title="{Loc 'sonar-console-window-title'}"
+                      SetSize="648 700"
+                      MinSize="256 256">
+    <BoxContainer Orientation="Vertical">
+        <BoxContainer Orientation="Horizontal" Margin="4 4 4 0">
+            <Button Name="EnemiesButton"
+                    ToggleMode="True"
+                    Text="{Loc 'sonar-toggle-enemies'}"
+                    Margin="0 0 4 0" />
+            <Button Name="RocksButton"
+                    ToggleMode="True"
+                    Text="{Loc 'sonar-toggle-rocks'}"
+                    Margin="0 0 4 0" />
+            <Button Name="GridsButton"
+                    ToggleMode="True"
+                    Text="{Loc 'sonar-toggle-grids'}" />
+        </BoxContainer>
+        <ui:SonarNavControl Name="RadarScreen"
+                            Margin="4"
+                            HorizontalExpand="True"
+                            VerticalExpand="True" />
+    </BoxContainer>
+</ui:SonarConsoleWindow>

@@ -12,6 +12,9 @@
   - type: Wagging
     action: ActionToggleLightingAlienNightVision
   - type: Xeno
+  - type: SonarTrackable
+    color: "#4DA6FF"
+    scale: 1.1
   - type: AutoImplant
     implants:
     - AlienImplant

@@ -9,5 +9,5 @@
     sprite: /Textures/_TP/Effects/atmospherics.rsi
     state: water
   color: "#135C4F" # You can change it if you want, it's here for the gas analyzer afaik
-  reagent: Water
+  reagent: SeaWater
   pricePerMole: 0

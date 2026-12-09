@@ -1,0 +1,33 @@
+- type: entity
+  parent: ComputerRadar
+  id: ComputerSonarScanner
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: solar_screen
+      color: "#4DA6FF"
+    - map: ["computerLayerKeys"]
+      state: generic_keys
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      state: generic_panel_open
+  - type: SonarConsole
+    maxRange: 1024
+  - type: ActivatableUI
+    key: enum.SonarConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.SonarConsoleUiKey.Key:
+        type: SonarConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: Computer
+    board: SonarScannerCircuitboard
+  - type: PointLight
+    radius: 2.5
+    energy: 1.5
+    color: "#2F7FD1"

@@ -22,6 +22,7 @@ public sealed partial class StatusIconOverlay : Overlay
     private readonly TransformSystem _transform;
     private readonly StatusIconSystem _statusIcon;
     private readonly ShaderInstance _unshadedShader;
+    private readonly HashSet<StatusIconData> _brokenIcons = new();
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
 
@@ -80,10 +81,22 @@ public sealed partial class StatusIconOverlay : Overlay
                 if (!_statusIcon.IsVisible((uid, meta), proto))
                     continue;
 
+                if (_brokenIcons.Contains(proto))
+                    continue;
+
                 var curTime = _timing.RealTime;
-                var texture = (_cfg.GetCVar(Content.Shared.CCVar.CCVars.DisableJobIconAnimation) && proto is Content.Shared.StatusIcon.JobIconPrototype) // Starlight (disable animation for status icon)
-                    ? _sprite.Frame0(proto.Icon)
-                    : _sprite.GetFrame(proto.Icon, curTime);
+                Texture texture;
+                try
+                {
+                    texture = (_cfg.GetCVar(Content.Shared.CCVar.CCVars.DisableJobIconAnimation) && proto is Content.Shared.StatusIcon.JobIconPrototype)
+                        ? _sprite.Frame0(proto.Icon)
+                        : _sprite.GetFrame(proto.Icon, curTime);
+                }
+                catch
+                {
+                    _brokenIcons.Add(proto);
+                    continue;
+                }
 
                 float yOffset;
                 float xOffset;

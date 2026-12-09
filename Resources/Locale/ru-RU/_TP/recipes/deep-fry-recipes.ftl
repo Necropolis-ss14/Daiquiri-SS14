@@ -1,0 +1,14 @@
+tp14-deep-fry-recipe-fried-chicken = рецепт жареной курицы
+tp14-deep-fry-recipe-fries = рецепт картофеля фри
+tp14-deep-fry-recipe-carrot-fries = рецепт морковных палочек
+tp14-deep-fry-recipe-fish-fingers = рецепт рыбных палочек
+tp14-deep-fry-recipe-cheese-sticks = рецепт сырных палочек
+tp14-deep-fry-recipe-onion-rings = рецепт луковых колец
+tp14-deep-fry-recipe-chicken-nugget = рецепт куриных наггетсов
+tp14-deep-fry-recipe-corndog = рецепт корн-дога
+tp14-deep-fry-recipe-fried-ice-cream = рецепт жареного мороженого
+tp14-deep-fry-recipe-funnel-cake = рецепт жареного хвороста
+tp14-deep-fry-recipe-onion-goggles = рецепт луковых очков
+tp14-deep-fry-recipe-motharella-sticks = рецепт моттерелла-палочек
+tp14-deep-fry-recipe-penguin-nuggets = рецепт пингвиньих наггетсов
+tp14-deep-fry-recipe-plain-donut = обычный пончик

@@ -1,6 +1,6 @@
 - type: deepFryingRecipe
   id: TP14RecipeFriedChicken
-  name: fried chicken recipe
+  name: tp14-deep-fry-recipe-fried-chicken
   result: FoodMeatChickenFried
   time: 30
   ingredient: FoodMeatChicken
@@ -8,7 +8,7 @@
 
 - type: deepFryingRecipe
   id: TP14RecipeFries
-  name: fish sticks recipe
+  name: tp14-deep-fry-recipe-fries
   result: FoodMealFries
   time: 15
   ingredient: FoodPotato
@@ -16,7 +16,7 @@
 
 - type: deepFryingRecipe
   id: TP14RecipeCarrotFries
-  name: carrot fries recipe
+  name: tp14-deep-fry-recipe-carrot-fries
   result: FoodMealFriesCarrot
   time: 15
   ingredient: FoodCarrot
@@ -24,7 +24,7 @@
 
 - type: deepFryingRecipe
   id: TP14RecipeFishFingers
-  name: fish fingers recipe
+  name: tp14-deep-fry-recipe-fish-fingers
   result: TP14FoodMeatFishFingers
   time: 15
   ingredient: FoodMeatKoiFish
@@ -33,7 +33,7 @@
 
 - type: deepFryingRecipe
   id: TP14RecipeCheeseSticks
-  name: cheese sticks recipe
+  name: tp14-deep-fry-recipe-cheese-sticks
   result: TP14FoodCheeseSticks
   time: 15
   ingredient: FoodCheeseSlice
@@ -41,7 +41,7 @@
 
 - type: deepFryingRecipe
   id: TP14RecipeOnionRings
-  name: onion rings recipe
+  name: tp14-deep-fry-recipe-onion-rings
   result: FoodOnionRings
   time: 15
   ingredient: FoodOnionSlice
@@ -49,7 +49,7 @@
 
 - type: deepFryingRecipe
   id: TP14RecipeChickenNugget
-  name: chicken nugget recipe
+  name: tp14-deep-fry-recipe-chicken-nugget
   result: FoodBakedNugget
   time: 20
   ingredient: FoodMeatChickenCutlet
@@ -57,7 +57,7 @@
 
 - type: deepFryingRecipe
   id: TP14RecipeCorndog
-  name: corndog recipe
+  name: tp14-deep-fry-recipe-corndog
   result: TP14FoodCorndog
   time: 20
   ingredient: FoodSausageCooked
@@ -66,7 +66,7 @@
 
 - type: deepFryingRecipe
   id: TP14RecipeFriedIceCreamFromSandwich
-  name: fried ice-cream recipe
+  name: tp14-deep-fry-recipe-fried-ice-cream
   result: TP14FoodFriedIceCream
   time: 10
   ingredient: FoodFrozenSandwich
@@ -74,7 +74,7 @@
 
 - type: deepFryingRecipe
   id: TP14RecipeFriedIceCreamFromStrawberrySandwich
-  name: fried ice-cream recipe
+  name: tp14-deep-fry-recipe-fried-ice-cream
   result: TP14FoodFriedIceCream
   time: 10
   ingredient: FoodFrozenSandwichStrawberry
@@ -82,7 +82,7 @@
 
 - type: deepFryingRecipe
   id: TP14RecipeFriedIceCreamFromFreezy
-  name: fried ice-cream recipe
+  name: tp14-deep-fry-recipe-fried-ice-cream
   result: TP14FoodFriedIceCream
   time: 10
   ingredient: FoodFrozenFreezy
@@ -90,7 +90,7 @@
 
 - type: deepFryingRecipe
   id: TP14RecipeFriedIceCreamFromSundae
-  name: fried ice-cream recipe
+  name: tp14-deep-fry-recipe-fried-ice-cream
   result: TP14FoodFriedIceCream
   time: 10
   ingredient: FoodFrozenSundae
@@ -98,7 +98,7 @@
 
 - type: deepFryingRecipe
   id: TP14RecipeFriedIceCreamFromCornuto
-  name: fried ice-cream recipe
+  name: tp14-deep-fry-recipe-fried-ice-cream
   result: TP14FoodFriedIceCream
   time: 10
   ingredient: FoodFrozenCornuto
@@ -106,7 +106,7 @@
 
 - type: deepFryingRecipe
   id: TP14RecipeFunnelCake
-  name: funnel cake recipe
+  name: tp14-deep-fry-recipe-funnel-cake
   result: TP14FoodFunnelCake
   time: 30
   ingredient: FoodCakeBatter
@@ -114,14 +114,14 @@
 
 - type: deepFryingRecipe
   id: TP14RecipeOnionGoggles
-  name: onion-goggles recipe
+  name: tp14-deep-fry-recipe-onion-goggles
   result: ClothingEyesHudFriedOnion
   time: 15
   ingredient: ClothingEyesHudBeer
 
 - type: deepFryingRecipe
   id: TP14RecipeMotharellaSticks
-  name: motharella sticks recipe
+  name: tp14-deep-fry-recipe-motharella-sticks
   result: TP14FoodMothSticks
   time: 10
   ingredient: FoodDoughCottonRope
