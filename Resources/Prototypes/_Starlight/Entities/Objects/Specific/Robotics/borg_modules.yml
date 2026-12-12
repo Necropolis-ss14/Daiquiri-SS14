@@ -1411,6 +1411,11 @@
   name: модуль энергомеча ксеноборга
   description: Модуль с энергомечом и щитом.
   components:
+  - type: Tag
+    tags:
+    - XenoborgModuleScout
+    - ModuleBlacklistXenoborgScoutWeapon
+    - XenoborgModulePrimaryWeapon
   - type: Sprite
     sprite: _Starlight/Objects/Specific/Robotics/borgmodule.rsi
     layers:
@@ -1430,6 +1435,11 @@
   name: модуль пушки «Биттерфрост» ксеноборга
   description: Модуль с пушкой «Биттерфрост».
   components:
+  - type: Tag
+    tags:
+    - XenoborgModuleHeavy
+    - ModuleBlacklistXenoborgHeavyWeapon
+    - XenoborgModulePrimaryWeapon
   - type: Sprite
     sprite: _Starlight/Objects/Specific/Robotics/borgmodule.rsi
     layers:
@@ -1448,6 +1458,11 @@
   name: улучшенный гипо-модуль ксеноборга
   description: Модуль с улучшенным набором самозаполняющихся гипо.
   components:
+  - type: Tag
+    tags:
+    - XenoborgModuleStealth
+    - ModuleBlacklistXenoborgStealthWeapon
+    - XenoborgModulePrimaryWeapon
   - type: Sprite
     sprite: _Starlight/Objects/Specific/Robotics/borgmodule.rsi
     layers:
@@ -1460,4 +1475,3 @@
     - item: MuteToxinHypo
   - type: BorgModuleIcon
     icon: { sprite: _Starlight/Interface/Actions/actions_borg.rsi, state: xenoborg-hypo2-module }
-

@@ -2,6 +2,7 @@
 
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared._Lavaland.Weapons.Ranged.Events;
+using LavalandProjectileShotEvent = Content.Shared._Lavaland.Weapons.Ranged.Events.ProjectileShotEvent;
 using Content.Shared.Armor;
 using Content.Shared.Damage;
 using Content.Shared.Examine;
@@ -25,7 +26,7 @@ public sealed partial class PressureEfficiencyChangeSystem : EntitySystem
         SubscribeLocalEvent<PressureDamageChangeComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<PressureDamageChangeComponent, GetMeleeDamageEvent>(OnGetDamage, after: new []{typeof(SharedWieldableSystem)});
         SubscribeLocalEvent<PressureDamageChangeComponent, GunShotEvent>(OnGunShot);
-        SubscribeLocalEvent<PressureDamageChangeComponent, ProjectileShotEvent>(OnProjectileShot);
+        SubscribeLocalEvent<PressureDamageChangeComponent, LavalandProjectileShotEvent>(OnProjectileShot);
 
         SubscribeLocalEvent<PressureArmorChangeComponent, ExaminedEvent>(OnArmorExamined);
         SubscribeLocalEvent<PressureArmorChangeComponent, InventoryRelayedEvent<DamageModifyEvent>>(OnArmorRelayDamageModify, before: [typeof(SharedArmorSystem)]);
@@ -63,7 +64,7 @@ public sealed partial class PressureEfficiencyChangeSystem : EntitySystem
                 projectile.Damage *= ent.Comp.AppliedModifier;
     }
 
-    private void OnProjectileShot(Entity<PressureDamageChangeComponent> ent, ref ProjectileShotEvent args)
+    private void OnProjectileShot(Entity<PressureDamageChangeComponent> ent, ref LavalandProjectileShotEvent args)
     {
         if (!ApplyModifier(ent)
             || !ent.Comp.ApplyToProjectiles

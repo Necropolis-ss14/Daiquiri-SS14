@@ -58,12 +58,14 @@
   name: набор штурмового киборга Синдиката
   description: Рация в штурмовом киборге Синдиката с модифицированным Л6, двойным энергомечом и базовыми хакерскими инструментами. В комплекте несколько ID-карт Синдиката для вас и ваших приятелей, чтобы вы были на хорошем счету у киборга.
   components:
-  - type: StorageFill
-    contents:
-    - id: ReinforcementRadioSyndicateCyborgAssault
-    - id: SyndiOperativeIDCard
-    - id: SyndicateFootsoldierIDCard
-    - id: SyndicateFootsoldierIDCard
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ReinforcementRadioSyndicateCyborgAssault
+        - id: SyndiOperativeIDCard
+        - id: SyndicateFootsoldierIDCard
+          amount: 2
 
 - type: entity
   parent: ClothingBackpackDuffelSyndicateBundle
@@ -71,12 +73,14 @@
   name: набор медицинского киборга Синдиката
   description: Медицинский борг с синдикатскими вариантами предметов, где применимо. Поставляется с базовым вооружением. В комплекте несколько ID-карт Синдиката для вас и ваших приятелей, чтобы вы были на хорошем счету у киборга.
   components:
-  - type: StorageFill
-    contents:
-    - id: ReinforcementRadioSyndicateCyborgMedical
-    - id: SyndiOperativeIDCard
-    - id: SyndicateFootsoldierIDCard
-    - id: SyndicateFootsoldierIDCard
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ReinforcementRadioSyndicateCyborgMedical
+        - id: SyndiOperativeIDCard
+        - id: SyndicateFootsoldierIDCard
+          amount: 2
 
 - type: entity
   parent: ClothingBackpackDuffelSyndicateBundle
@@ -84,12 +88,14 @@
   name: набор киборга-диверсанта Синдиката
   description: Киборг-диверсант в полной комплектации с продвинутыми инструментами Синдиката, стандартным хакерским оборудованием и базовым вооружением. В комплекте несколько ID-карт Синдиката для вас и ваших приятелей, чтобы вы были на хорошем счету у киборга.
   components:
-  - type: StorageFill
-    contents:
-    - id: ReinforcementRadioSyndicateCyborgSaboteur
-    - id: SyndiOperativeIDCard
-    - id: SyndicateFootsoldierIDCard
-    - id: SyndicateFootsoldierIDCard
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ReinforcementRadioSyndicateCyborgSaboteur
+        - id: SyndiOperativeIDCard
+        - id: SyndicateFootsoldierIDCard
+          amount: 2
 
 - type: entity
   parent: ClothingBackpackDuffelSyndicateBundle
@@ -97,12 +103,14 @@
   name: набор скрытного киборга Синдиката
   description: Скрытный киборг. Хоть он и не способен сражаться, он умеет маскироваться, становиться невидимым и перемещаться по вентиляции. В комплекте несколько ID-карт Синдиката для вас и ваших приятелей, чтобы вы были на хорошем счету у киборга.
   components:
-  - type: StorageFill
-    contents:
-    - id: ReinforcementRadioSyndicateCyborgStealth
-    - id: SyndiOperativeIDCard
-    - id: SyndicateFootsoldierIDCard
-    - id: SyndicateFootsoldierIDCard
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ReinforcementRadioSyndicateCyborgStealth
+        - id: SyndiOperativeIDCard
+        - id: SyndicateFootsoldierIDCard
+          amount: 2
 
 - type: entity
   parent: ReinforcementRadio

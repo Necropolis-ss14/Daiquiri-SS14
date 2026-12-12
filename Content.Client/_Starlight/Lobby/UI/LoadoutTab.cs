@@ -6,6 +6,7 @@ using Content.Shared.CCVar;
 using Content.Shared.Clothing;
 using Content.Shared.Preferences;
 using Content.Shared.Preferences.Loadouts;
+using Content.Shared.Preferences.Loadouts.Effects;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -97,6 +98,7 @@ public sealed class LoadoutTab : BoxContainer
     private string? _roleKey;
     private RoleLoadoutPrototype? _roleProto;
     private ProtoId<LoadoutGroupPrototype>? _group;
+    private ICommonSession? _session;
 
     public event Action<string>? OnRoleSelected;
     public event Action<string>? OnNameChanged;
@@ -330,6 +332,7 @@ public sealed class LoadoutTab : BoxContainer
         _title.Text = title;
         _empty.Visible = false;
         _editor.Visible = true;
+        _session = session;
 
         if (_roleProto?.ID != proto.ID)
         {
@@ -360,6 +363,7 @@ public sealed class LoadoutTab : BoxContainer
     {
         _roleProto = null;
         _group = null;
+        _session = null;
         _title.Text = Loc.GetString("loadout-tab-title");
         _points.Text = string.Empty;
         _empty.Visible = true;
@@ -532,7 +536,7 @@ public sealed class LoadoutTab : BoxContainer
         var protos = new List<LoadoutPrototype>();
         foreach (var protoId in groupProto.Loadouts)
         {
-            if (_prototypes.TryIndex(protoId, out var proto))
+            if (_prototypes.TryIndex(protoId, out var proto) && CKeyLoadoutEffect.IsVisibleFor(proto, _session))
                 protos.Add(proto);
         }
 

@@ -90,3 +90,5 @@ ghost-theme-sheet-desc= Милая простыня.
 ghost-theme-cat-desc= Милый маленький кот.
 ghost-theme-architect-theme-desc = Думаю, мне здесь нравится.
 ghost-theme-architect-theme-name = Архитектор
+ghost-theme-retro-name = Ретро
+ghost-theme-retro-desc = Берегись Пак-Дада!

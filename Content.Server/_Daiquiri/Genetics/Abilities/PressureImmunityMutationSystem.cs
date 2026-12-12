@@ -1,4 +1,4 @@
-using Content.Server.Atmos.Components;
+using Content.Shared._Starlight.Atmos.Components;
 using Content.Shared._Daiquiri.Genetics.Abilities;
 using Content.Shared._Daiquiri.Genetics.Mutations;
 

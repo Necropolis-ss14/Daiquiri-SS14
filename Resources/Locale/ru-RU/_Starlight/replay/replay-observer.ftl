@@ -30,3 +30,4 @@ replay-observer-jump-not-replay = Реплей не воспроизводитс
 replay-observer-jump-placeholder = 1:23:45
 replay-observer-jump-tooltip = Перейти к времени раунда, например 1:23:45 или 23:45.
 replay-observer-round-time = Время раунда: {$current} / {$end}
+replay-observer-jump-failed = Не удалось завершить переход к времени раунда {$time}. Подробности в логе клиента.

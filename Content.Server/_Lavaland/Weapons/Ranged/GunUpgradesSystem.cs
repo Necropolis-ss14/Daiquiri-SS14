@@ -2,6 +2,7 @@ using Content.Server._Lavaland.Pressure;
 using Content.Shared._Lavaland.Weapons.Ranged;
 using Content.Shared._Lavaland.Weapons.Ranged.Components;
 using Content.Shared._Lavaland.Weapons.Ranged.Events;
+using LavalandProjectileShotEvent = Content.Shared._Lavaland.Weapons.Ranged.Events.ProjectileShotEvent;
 using Content.Shared.Projectiles;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Containers;
@@ -17,7 +18,7 @@ public sealed partial class GunUpgradesSystem : SharedGunUpgradesSystem
         base.Initialize();
 
         SubscribeLocalEvent<GunUpgradeDamageComponent, GunShotEvent>(OnDamageGunShot);
-        SubscribeLocalEvent<GunUpgradeDamageComponent, ProjectileShotEvent>(OnProjectileShot);
+        SubscribeLocalEvent<GunUpgradeDamageComponent, LavalandProjectileShotEvent>(OnProjectileShot);
         SubscribeLocalEvent<GunUpgradePressureComponent, EntGotInsertedIntoContainerMessage>(OnPressureUpgradeInserted);
         SubscribeLocalEvent<GunUpgradePressureComponent, EntGotRemovedFromContainerMessage>(OnPressureUpgradeRemoved);
     }
@@ -42,7 +43,7 @@ public sealed partial class GunUpgradesSystem : SharedGunUpgradesSystem
         }
     }
 
-    private void OnProjectileShot(Entity<GunUpgradeDamageComponent> ent, ref ProjectileShotEvent args)
+    private void OnProjectileShot(Entity<GunUpgradeDamageComponent> ent, ref LavalandProjectileShotEvent args)
     {
         if (!TryComp<ProjectileComponent>(args.FiredProjectile, out var projectile))
             return;

@@ -4,12 +4,16 @@
   name: набор плюшевых ящерок
   description: Куча мягких плюшевых ящерок. Разбросайте их, а потом думайте, как объяснить эту покупку NT.
   components:
-  - type: StorageFill
-    contents:
-    - id: PlushieLizard
-      amount: 3
-    - id: PlushieSpaceLizard
-      amount: 3
+  # Starlight-start
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: PlushieLizard
+          amount: 3
+        - id: PlushieSpaceLizard
+          amount: 3
+  # Starlight-end
 
 - type: entity
   id: BoxFunSharkPlushieBulk
@@ -17,14 +21,18 @@
   name: набор плюшевых акул
   description: Ящик, полный разнообразных плюшевых любимцев — акул. Ррррав!
   components:
-  - type: StorageFill
-    contents:
-    - id: PlushieSharkBlue
-      amount: 2
-    - id: PlushieSharkPink
-      amount: 2
-    - id: PlushieSharkGrey
-      amount: 2
+  # Starlight-start
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: PlushieSharkBlue
+          amount: 2
+        - id: PlushieSharkPink
+          amount: 2
+        - id: PlushieSharkGrey
+          amount: 2
+  # Starlight-end
 
 - type: entity
   id: BoxFunArtSupplies
@@ -32,6 +40,9 @@
   name: художественные принадлежности
   description: Устройте пару счастливых маленьких случайностей с кучей мелков!
   components:
-  - type: StorageFill
-    contents:
-    - id: CrayonBox
+  # Starlight-start
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: CrayonBox
+  # Starlight-end

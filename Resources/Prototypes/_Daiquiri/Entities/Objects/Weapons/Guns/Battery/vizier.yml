@@ -1,0 +1,54 @@
+- type: entity
+  parent: BaseWeaponBatterySmall
+  id: WeaponLaserVizier
+  name: визитёр
+  description: Старый лазерный пистолет, переживший Фронтир. Корпус потёрт, механизм давно не тот, а каждый выстрел рискует стать последним.
+  components:
+  - type: Sprite
+    sprite: _Daiquiri/Objects/Weapons/Guns/Battery/vizier.rsi
+    state: icon
+  - type: Clothing
+    sprite: _Daiquiri/Objects/Weapons/Guns/Battery/vizier.rsi
+    quickEquip: false
+    slots:
+    - Belt
+    - suitStorage
+  - type: Item
+    size: Small
+    shape:
+    - 0,0,1,0
+    - 0,1,0,1
+    storedOffset: 0,-2
+    sprite: _Daiquiri/Objects/Weapons/Guns/Battery/vizier.rsi
+  - type: Gun
+    fireRate: 2.5
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser.ogg
+  - type: Battery
+    maxCharge: 150
+    startingCharge: 150
+  - type: BatteryAmmoProvider
+    proto: BulletLaserVizier
+    fireCost: 30
+  - type: GunHeat
+    heatPerShot: 20000
+  - type: GunJamDefect
+    jamChance: 1
+  - type: StaticPrice
+    price: 450
+  - type: Tag
+    tags:
+    - Sidearm
+    - LaserWeapon
+
+- type: entity
+  parent: BulletLaser
+  id: BulletLaserVizier
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Heat: 7

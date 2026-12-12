@@ -164,7 +164,7 @@
 
 - type: entity
   id: SyndicateMilkCrate
-  parent: [BaseMilkCrate, BaseSyndicateContraband]
+  parent: [BaseRecordCrate, BaseSyndicateContraband]
   name: молочный ящик Синдиката
   description: Кроваво-красный пластиковый молочный ящик для хранения виниловых пластинок в конвертах. NanoTrasen предпочла бы, чтобы вы это не слушали.
   components:

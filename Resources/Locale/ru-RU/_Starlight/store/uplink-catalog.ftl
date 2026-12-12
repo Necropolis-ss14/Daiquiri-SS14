@@ -203,3 +203,9 @@ uplink-combat-medkit-alt-name = Альтернативная боевая апт
 uplink-combat-medkit-alt-desc = Аптечка, наполненная пластырями и таблетками вместо обычных припасов.
 uplink-photo-camera-name = Фотоаппарат
 uplink-photo-camera-desc = Запечатлейте драгоценный момент и тут же испортьте его встроенной вспышкой.
+
+uplink-suspicious-trenchcoat-name = Подозрительный серый плащ
+uplink-suspicious-trenchcoat-desc = Бронированный плащ, украденный у Детектива, закрашенный серой краской и без опознавательных знаков Службы безопасности.
+
+uplink-evil-synthesizer-name = Синтезатор Синдиката
+uplink-evil-synthesizer-desc = Идеальный инструмент, чтобы озвучить ваши злодейские планы.

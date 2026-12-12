@@ -40,3 +40,23 @@ surgery-tool-name-wrench = гаечный ключ
 
 surgery-ui-step-too-big = (Предмет слишком большой)
 surgery-ui-surgery-action-item = { $action } { $item }
+
+surgery-verb-perform = Провести операцию
+surgery-examine-verb-text = Хирургическое использование
+surgery-examine-header =
+    Этот предмет можно использовать для проведения операции.
+    Чтобы начать, откройте контекстное меню и нажмите "[bold]{ surgery-verb-perform }[/bold]" на подходящем пациенте.
+surgery-examine-first = В хирургии может использоваться как [color=yellow]{ $tool }[/color]. { $reliability }
+surgery-examine-first-standin = В хирургии может использоваться в качестве замены [color=yellow]{ $tool }[/color]. { $reliability }
+surgery-examine-also = Также может использоваться как [color=yellow]{ $tool }[/color]. { $reliability }
+surgery-examine-also-standin = Также может использоваться в качестве замены [color=yellow]{ $tool }[/color]. { $reliability }
+surgery-examine-no-reagent = В нём недостаточно подходящего реагента.
+surgery-tool-reliability-perfect = Он несёт [color=lightblue]нулевой риск неудачи[/color].
+surgery-tool-reliability-high = Он несёт [color=lightblue]низкий риск неудачи[/color].
+surgery-tool-reliability-moderate = Он несёт [color=lightblue]умеренный риск неудачи[/color].
+surgery-tool-reliability-low = Он несёт [color=lightblue]высокий риск неудачи[/color].
+surgery-tool-reliability-very-low = Он несёт [color=lightblue]очень высокий риск неудачи[/color].
+surgery-tool-reliability-abysmal = Он несёт [color=lightblue]чрезвычайно высокий риск неудачи[/color].
+surgery-reagent-fail = Из-за небрежно выбранного реагента он не схватился должным образом! Нужно начать этот шаг заново!
+surgery-popup-open-tool = Для этого шага нужно открыть { $tool }!
+surgery-alt-open-hint = Случайно открыли интерфейс хирургии? Чтобы меню не открывалось при клике левой кнопкой с инструментами, включите [bold]«{ ui-options-surgery-alternative-access }»[/bold] в { ui-options-title } > { ui-options-tab-misc } > { ui-options-general-surgery }.

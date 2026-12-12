@@ -1,0 +1,21 @@
+# Имена, добавленные Starlight, дополняют базовый набор имён боргов.
+names-borg-dataset-52 = Жужжание
+names-borg-dataset-53 = Жужжание II
+names-borg-dataset-54 = Гигабайт
+names-borg-dataset-55 = Разрушитель
+names-borg-dataset-56 = Килобит
+names-borg-dataset-57 = Гигабит
+names-borg-dataset-58 = Мегабит
+names-borg-dataset-59 = Рисоварка
+names-borg-dataset-60 = Серво
+names-borg-dataset-61 = ФуБар
+names-borg-dataset-62 = Исполнитель приказов
+names-borg-dataset-63 = Рука помощи
+names-borg-dataset-64 = Борг-сан
+names-borg-dataset-65 = Килобайт
+names-borg-dataset-66 = минус 32
+names-borg-dataset-67 = Эль Борго
+names-borg-dataset-68 = Грохот
+names-borg-dataset-69 = Цельная сталь
+names-borg-dataset-70 = Щёлк
+names-borg-dataset-71 = Сеньор Борго

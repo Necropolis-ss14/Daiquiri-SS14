@@ -18,3 +18,7 @@ construction-graph-tag-remote-signaller = базовый дистанционн�
 construction-graph-tag-remote-signaller-adv = продвинутый дистанционный сигнализатор
 
 drone-construction-guide-string = Вставьте левую и правую кибернетические руки в корпус дрона.
+
+construction-recipe-inline-heat-exchanger = встроенный радиатор
+construction-recipe-inline-heat-exchanger-bend = изгиб встроенного радиатора
+construction-graph-tag-mining-hardsuit = шахтёрский скафандр

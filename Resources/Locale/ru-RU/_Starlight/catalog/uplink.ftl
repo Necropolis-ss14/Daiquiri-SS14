@@ -33,3 +33,6 @@ uplink-fake-stamps-desc = Обманите станцию репликами Н�
 
 uplink-joke-stamps-name = Коробка шуточных печатей
 uplink-joke-stamps-desc = На случай, если вы правда, ПРАВДА хотите над кем-то подшутить.
+
+uplink-gorilla-grenade-name = Граната со сжатыми гориллами
+uplink-gorilla-grenade-desc = 3 гориллы, сжатые в гранату, и нет, они не дружелюбны.

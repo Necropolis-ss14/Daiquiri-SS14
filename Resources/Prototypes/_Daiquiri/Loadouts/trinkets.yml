@@ -1,0 +1,13 @@
+- type: loadout
+  id: VizierTrinketKoRaN
+  effects:
+  - !type:CKeyLoadoutEffect
+    ckey: KoRaN
+  inhand:
+  - WeaponLaserVizierKoRaN
+
+- type: entity
+  parent: WeaponLaserVizier
+  id: WeaponLaserVizierKoRaN
+  name: "визитёр (KoRaN)"
+  categories: [ HideSpawnMenu ]

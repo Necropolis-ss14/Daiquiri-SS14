@@ -28,6 +28,7 @@
 - type: entity
   parent: [BaseSmallCore, BaseRNDCore]
   id: RnDSmallCore
+  categories: []
   description: Ядро, которое может изготовить каждая космическая станция типа "14", при имении ресурсов.
   name: малое ядро РнД
   components:
@@ -50,6 +51,7 @@
 - type: entity
   parent: [BaseSmallCore, BaseNTCore]
   id: NTSmallCore
+  categories: []
   description: Ядро, работающее на передовых технологиях НаноТрейзен. Сложнее в исполнении, чем ядра РнД, используют при работе БС энергию.
   name: малое ядро НаноТрейзен
   components:
@@ -72,6 +74,7 @@
 - type: entity
   parent: [BaseSmallCore, BaseSYNCore]
   id: SyndicateSmallCore
+  categories: []
   description: Ядро, изготавливаемое на теневых производствах корпораций Синдиката. Используют в работе редспейс.
   name: малое ядро Синдиката
   components:
@@ -94,6 +97,7 @@
 - type: entity
   parent: [BaseSmallCore, BaseHMCore]
   id: HandMadeSmallCore
+  categories: []
   description: Ядро, изготовленное из первого, что попалось под руку. Ненадежно, но просто в создании.
   name: малое самодельное ядро
   components:

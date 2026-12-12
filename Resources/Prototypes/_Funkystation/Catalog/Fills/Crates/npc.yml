@@ -4,7 +4,10 @@
   name: ящик мяулов
   description: Ящик, содержащий трёх самых смертоносных существ из известных.
   components:
-  - type: StorageFill
-    contents:
-      - id: MobMeowl
+  # Starlight-start
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: MobMeowl
         amount: 3
+  # Starlight-end

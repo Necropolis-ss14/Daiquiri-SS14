@@ -18,6 +18,8 @@ public sealed partial class StylesheetManager
 
     private StyleTheme? _hudStyleTheme;
 
+    public StyleTheme? CurrentTheme { get; private set; }
+
     private Stylesheet? _hudSheet;
 
     private static readonly Dictionary<string, string> RemovedStyleThemes = new()
@@ -127,7 +129,9 @@ public sealed partial class StylesheetManager
     {
         _styleThemeRebuildQueued = false;
 
-        var sheet = new NanotrasenStylesheet(ResolveStyleTheme(), this);
+        var config = ResolveStyleTheme();
+        CurrentTheme = config as StyleTheme;
+        var sheet = new NanotrasenStylesheet(config, this);
         Stylesheets[sheet.StylesheetName] = sheet.Stylesheet;
         SheetNanotrasen = sheet.Stylesheet;
         RebuildHudSheet();
