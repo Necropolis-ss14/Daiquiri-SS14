@@ -1,8 +1,8 @@
 - type: entity
   parent: [ BaseContrabandTier2, AdvancedJetInjector, BaseSecurityContraband ] # Blimpuf
   id: TacticalJetInjector
-  name: тактический инъектор
-  description: Дерзкий, тактикульный, сверхкачественный инъектор. Очень быстрый укол в обмен на меньший объём. Береги как зеницу ока.
+  name: tactical jet injector
+  description: A bold, tacticool, ultra high quality injector. Allows for a very fast injection, with a smaller capacity as a tradeoff. Guard it until your last breath.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Specific/Medical/corpsman_jetinjector.rsi
@@ -31,8 +31,8 @@
 - type: entity
   parent: [ BaseContrabandTier2, AdvancedJetInjector, BaseMedicalContraband ] # Blimpuf
   id: DeforestJetInjector
-  name: инъектор DeForest
-  description: Крутой, современный, сверхкачественный инъектор. Быстрый укол в обмен на меньший объём. Лети межзвёздно — с DeForest Medical!
+  name: DeForest jet injector
+  description: A cool, modern, ultra high quality injector. Allows for a fast injection, with a smaller capacity as a tradeoff. Go Interstellar, with DeForest Medical!
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Specific/Medical/deforest_jetinjector.rsi
@@ -57,9 +57,9 @@
     - DeforestJetInjectorInjectMode
 
 - type: entity
-  name: гипоспрей горлекс
+  name: Gorlex hypospray
   parent: [BaseHypospray, BaseSyndicateContraband]
-  description: Адаптация гипоспрея Gorlex для киборгов.
+  description: An adaptation of the Gorlex Hypospray for cyborgs.
   id: SyndiBorgHypo
   components:
   - type: PiercesThickScales
@@ -92,8 +92,8 @@
 - type: entity
   parent: ChemicalMedipen
   id: GlubMedipen
-  name: автоинъектор глуба
-  description: Незаправляемая медиручка с несколькими дозами глуба.
+  name: glub auto-injector
+  description: A non-refillable medipen containing multiple doses of glub.
   components:
   - type: Item
     inhandVisuals:
@@ -126,8 +126,8 @@
 - type: entity
   parent: [ChemicalMedipen]
   id: AdvancedMedipen
-  name: "продвинутая медиручка"
-  description: "Одноразовая незаправляемая медиручка с большой дозой полипирилия для долгой стабилизации."
+  name: advanced medipen
+  description: A single-dose, non-refillable medipen containing a large quantity of polypyrylium for long term stabilization.
   components:
   - type: Item
     inhandVisuals:

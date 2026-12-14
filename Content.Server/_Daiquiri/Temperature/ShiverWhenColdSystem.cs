@@ -1,6 +1,6 @@
 using Content.Server.Body.Components;
 using Content.Server.Chat.Managers;
-using Content.Shared._FarHorizons.Silicons.IPC.Components;
+using Content.Shared._Starlight.Silicons.IPC.Components;
 using Content.Shared.Chat;
 using Content.Shared.Humanoid;
 using Content.Shared.Jittering;

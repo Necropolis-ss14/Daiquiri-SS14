@@ -1,8 +1,8 @@
 - type: entity
   parent: [ BaseContrabandTier2, ClothingOuterStorageBase, ClothingOuterBaseWinter, AllowSuitStorageClothing, BaseBlueShieldContraband ] # Blimpuf
   id: ClothingOuterCoatBlueShield
-  name: шинель блюшилда
-  description: Пальто офицеров синего щита для лёгкой носки. Усиленное, на случай провала дипломатии.
+  name: blueshield overcoat
+  description: A coat worn by Blueshield Officers who don't mind a lighter wear. Heavily reinforced, for when diplomacy won't cut it.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/blueshield_coat.rsi
@@ -25,8 +25,8 @@
 - type: entity
   parent: [ ClothingOuterStorageBase, ClothingOuterBaseWinter, BaseNanoTrasenContraband ]
   id: ClothingOuterCoatMagi
-  name: длинное пальто магистрата
-  description: Новое и улучшенное, эта куртка реально греет! От Совета моды NanoTrasen.
+  name: magistrate longcoat
+  description: New and improved, this jacket actually keeps you warm! Brought to you by the NanoTrasen Fashion Board.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/magi_overcoat.rsi
@@ -51,8 +51,8 @@
 - type: entity
   parent: [ ClothingOuterBase, ClothingOuterBaseWinter, BaseNanoTrasenContraband, AllowSuitStorageClothingGasTanks ]
   id: ClothingOuterRobesMagistrate
-  name: роба магистрата
-  description: Эта мантия внушает власть. Намного плотнее обычных вариантов.
+  name: magistrate robes
+  description: This robe commands authority. Much more dense than the commoner variants.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/magistrate.rsi
@@ -71,8 +71,8 @@
 - type: entity
   parent: [ ClothingOuterStorageFoldableBase, ClothingOuterBaseWarm, BaseNanoTrasenContraband, AllowSuitStorageClothingGasTanks ]
   id: ClothingOuterCoatNtrep
-  name: куртка представителя НаноТрейзен
-  description: Щегольская чёрная куртка, стандартная выдача представителям NanoTrasen.
+  name: nt representative jacket
+  description: A fancy black jacket, standard issue to NanoTrasen Representatives.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/ntrep.rsi
@@ -94,13 +94,13 @@
 - type: entity
   parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterCoatNtrep, BaseNanoTrasenContraband ]
   id: ClothingOuterCoatNtrepOpen
-  name: куртка представителя НаноТрейзен
+  name: nt representative jacket
 
 - type: entity
   parent: [ClothingOuterStorageFoldableBase, ClothingOuterBaseWarm]
   id: ClothingOuterCoatLabSeniorChemist
-  name: халат старшего химика
-  description: Костюм, защищающий от мелких химических разливов. С оранжевыми рукавами, оранжевой отделкой и двумя розовыми полосами на плечах.
+  name: senior chemist lab coat
+  description: A suit that protects against minor chemical spills. Has orange sleeves, an orange waist trim, and two pink stripes on the shoulders.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/labcoat_senior_chemist.rsi
@@ -120,13 +120,13 @@
 - type: entity
   parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterCoatLabSeniorChemist]
   id: ClothingOuterCoatLabSeniorChemistOpened
-  name: халат старшего химика
+  name: senior chemist lab coat
 
 - type: entity
   parent: [ BaseContrabandTier2, ClothingOuterStorageBase, AllowSuitStorageClothing, BaseSecurityContraband, ClothingOuterWinterCoatToggleable ] # Blimpuf
   id: ClothingOuterCoatCorpsman
-  name: бронированная куртка санитара
-  description: Стильная чёрно-красная куртка с тактикульно размещённой бронёй.
+  name: corpsman's armored jacket
+  description: Stylish black and red jacket, with tacticooly placed armor plating.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/corpsman.rsi
@@ -160,8 +160,8 @@
 - type: entity
   parent: [ BaseContrabandTier2, ClothingOuterStorageFoldableBase, ClothingOuterBaseWarm, AllowSuitStorageClothing, BaseSecurityContraband ] # Blimpuf
   id: ClothingOuterCoatLabBrigmedic
-  name: ностальгическая шинель бригмедика
-  description: Халат из вспоминаемых мирных дней. Укреплялся не раз.
+  name: brigmedic's reminisced overcoat
+  description: A labcoat from reminisced, peaceful days. It's been reinforced several times over.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/brigmedic_overcoat.rsi
@@ -184,13 +184,13 @@
 - type: entity
   parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterCoatLabBrigmedic]
   id: ClothingOuterCoatLabBrigmedicOpened
-  name: ностальгическая шинель бригмедика
+  name: brigmedic's reminisced overcoat
 
 - type: entity
   parent: [ BaseContrabandTier2, ClothingOuterStorageFoldableBase, ClothingOuterBaseWarm, AllowSuitStorageClothing, BaseSecurityContraband ] # Blimpuf
   id: ClothingOuterCoatLabCorpsman
-  name: ностальгическая шинель санитара
-  description: Тёмный халат, укреплявшийся не раз. Мирные дни умерли.
+  name: corpsman's nostalgic overcoat
+  description: A dark labcoat that's been reinforced several times over. Peaceful days died.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/corpsman_overcoat.rsi
@@ -213,14 +213,14 @@
 - type: entity
   parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterCoatLabCorpsman]
   id: ClothingOuterCoatLabCorpsmanOpened
-  name: ностальгическая шинель санитара
+  name: corpsman's nostalgic overcoat
 
 # Fashion-O-Mat
 - type: entity
   parent: [ClothingOuterStorageBase, ClothingOuterBaseWinter]
   id: ClothingOuterCoatSpaceCourier
-  name: тяжёлое пальто космического курьера
-  description: Роскошное пальто в честь легендарного космического курьера. Лети, курьер!
+  name: space courier heavy coat
+  description: A luxurious coat, made to honor a legendary space courier. Fly, space courier!
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/space_courier_coat.rsi
@@ -246,8 +246,8 @@
 - type: entity
   parent: [ClothingOuterStorageBase, ClothingOuterBaseWarm]
   id: ClothingOuterCoatSquidPrisoner
-  name: последнее пальто
-  description: Отлично будет смотреться на вашем теле! О.
+  name: last coat
+  description: Will look great on your body! Oh.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/squid_prisoner.rsi
@@ -257,8 +257,8 @@
 - type: entity
   parent: [ClothingOuterStorageBase, ClothingOuterBaseWarm]
   id: ClothingOuterCoatInspector
-  name: пальто инспектора
-  description: Строгое пальто инспектора из ушедшей эпохи.
+  name: inspector's coat
+  description: A strict inspector's coat from a bygone era.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/insp_coat.rsi
@@ -278,8 +278,8 @@
 - type: entity
   parent: [ClothingOuterStorageBase, ClothingOuterBaseWinter, AllowSuitStorageClothing, BaseSovietContraband]
   id: ClothingOuterSovietCoat
-  name: советская шинель
-  description: Пахнет сырым бетоном и просроченными пайками.
+  name: soviet great coat
+  description: Smells like damp concrete and expired rations.
   components:
   - type: Contraband
     tier: Tier3
@@ -301,8 +301,8 @@
 - type: entity
   parent: [ClothingOuterStorageBase, ClothingOuterBaseWarm, AllowSuitStorageClothing]
   id: ClothingOuterCoatGreytiderTrenchcoat
-  name: тренч грейтайдера
-  description: Ах, твоё верное пальто. Пара разрывов тут и там придают вид поношенности. По крайней мере, ты так себе говорил, узнав, что ремонт встанет в 200 спесо.
+  name: greytider trenchcoat
+  description: Ah, your trusty coat. There's a few tears here and there, giving it a more timely look. Or at least, that's what you told yourself when you found out gettin' it repaired would set you back 200 spesos.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/greytider_trenchcoat.rsi
@@ -319,8 +319,8 @@
 - type: entity
   parent: [ClothingOuterStorageFoldableBase, ClothingOuterBaseWinter, AllowSuitStorageClothing, BaseSecurityContraband]
   id: ClothingOuterSecurityBomber
-  name: бомбер безопасности
-  description: Обычный бомбер, но с бронированными вставками.
+  name: security bomber
+  description: A regular bomber, but with armored inserts.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/security_bomber.rsi
@@ -340,14 +340,14 @@
 - type: entity
   parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterSecurityBomber]
   id: ClothingOuterSecurityBomberOpened
-  name: бомбер безопасности
+  name: security bomber
 
 # Security Windbreaker
 - type: entity
   parent: [ClothingOuterStorageFoldableBase, ClothingOuterBaseWinter, AllowSuitStorageClothing, BaseSecurityContraband]
   id: ClothingOuterWindbreakerSecurity
-  name: ветровка службы безопасности
-  description: Стильный красный ветровик с дополнительной пластинчатой подкладкой для СБ.
+  name: security windbreaker
+  description: A stylish red windbreaker with additional inserted plate padding for security usage.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/windbreaker_security
@@ -365,14 +365,14 @@
 - type: entity
   parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterWindbreakerSecurity]
   id: ClothingOuterWindbreakerSecurityOpened
-  name: ветровка службы безопасности
+  name: security windbreaker
 
 # Cargo Windbreaker
 - type: entity
   parent: [ClothingOuterStorageFoldableBase, ClothingOuterBaseWinter, AllowSuitStorageClothing]
   id: ClothingOuterWindbreakerCargo
-  name: ветровка грузчика
-  description: Простой ветровик с меховым воротником.
+  name: cargo windbreaker
+  description: A simple windbreaker with a fur collar.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/windbreaker_cargo
@@ -382,14 +382,14 @@
 - type: entity
   parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterWindbreakerCargo]
   id: ClothingOuterWindbreakerCargoOpened
-  name: ветровка грузчика
+  name: cargo windbreaker
 
 # Engineering Windbreaker
 - type: entity
   parent: [ClothingOuterStorageFoldableBase, ClothingOuterBaseWinter, AllowSuitStorageClothing]
   id: ClothingOuterWindbreakerEngineering
-  name: ветровка инженера
-  description: Светоотражающий ветровик для инженеров.
+  name: engineering windbreaker
+  description: A reflective windbreaker for engineers.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/windbreaker_engineering
@@ -407,14 +407,14 @@
 - type: entity
   parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterWindbreakerEngineering]
   id: ClothingOuterWindbreakerEngineeringOpened
-  name: ветровка инженера
+  name: engineering windbreaker
 
 # Medical Windbreaker
 - type: entity
   parent: [ClothingOuterStorageFoldableBase, ClothingOuterBaseWinter, AllowSuitStorageClothing]
   id: ClothingOuterWindbreakerMedical
-  name: ветровка медика
-  description: Лёгкий ветровик, чтобы видеть, когда случайно перережешь артерию.
+  name: medical windbreaker
+  description: A light windbreaker to see when you accidentally cut an artery.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/windbreaker_medical
@@ -424,14 +424,14 @@
 - type: entity
   parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterWindbreakerMedical]
   id: ClothingOuterWindbreakerMedicalOpened
-  name: ветровка медика
+  name: medical windbreaker
 
 # Senior Chemist long coat
 - type: entity
   parent: ClothingOuterCoatLabSeniorChemist
   id: ClothingOuterCoatLabSeniorChemistLong
-  name: длинный халат старшего химика
-  description: Стандартный халат NanoTrasen для медперсонала, но длинный с ярко-оранжевыми и фиолетовыми вставками.
+  name: long senior chemist lab coat
+  description: A NanoTrasen standard labcoat for medical personnel but long with bright orange and purple accents.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/OuterClothing/Coats/senior_chemistry_long_lab.rsi
@@ -442,14 +442,14 @@
 - type: entity
   parent: [ ClothingOuterStorageFoldableBaseOpened, ClothingOuterCoatLabSeniorChemistLong ]
   id: ClothingOuterCoatLabSeniorChemistLongOpened
-  name: длинный халат старшего химика
+  name: long senior chemist lab coat
 
 # Virologist long coat
 - type: entity
   parent: ClothingOuterCoatLab
   id: ClothingOuterCoatLabVirologyLong
-  name: длинный халат вирусолога
-  description: Стандартный халат NanoTrasen для медперсонала, но с ярко-зелёными вставками.
+  name: long virologist lab coat
+  description: A NanoTrasen standard labcoat for medical personnel but with bright green accents.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/OuterClothing/Coats/virology_long_lab.rsi
@@ -459,14 +459,14 @@
 - type: entity
   parent: [ ClothingOuterStorageFoldableBaseOpened, ClothingOuterCoatLabVirologyLong ]
   id: ClothingOuterCoatLabVirologyLongOpened
-  name: длинный халат вирусолога
+  name: long virologist lab coat
 
 # Black long coat
 - type: entity
   parent: ClothingOuterCoatLab
   id: ClothingOuterCoatLabBlackLong
-  name: длинный чёрный халат
-  description: Стандартный халат NanoTrasen для медперсонала, но чёрный.
+  name: long black lab coat
+  description: A NanoTrasen standard labcoat for medical personnel but in black.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/OuterClothing/Coats/black_long_lab.rsi
@@ -476,14 +476,14 @@
 - type: entity
   parent: [ ClothingOuterStorageFoldableBaseOpened, ClothingOuterCoatLabBlackLong ]
   id: ClothingOuterCoatLabBlackLongOpened
-  name: длинный чёрный халат
+  name: long black lab coat
 
 # Coroner long coat
 - type: entity
   parent: ClothingOuterCoatLab
   id: ClothingOuterCoatLabCoronerLong
-  name: длинный халат коронера
-  description: Стандартный халат NanoTrasen для медперсонала, но чёрный с белыми вставками.
+  name: long coroner lab coat
+  description: A NanoTrasen standard labcoat for medical personnel but in black with white accents.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/OuterClothing/Coats/coroner_long_lab.rsi
@@ -493,7 +493,7 @@
 - type: entity
   parent: [ ClothingOuterStorageFoldableBaseOpened, ClothingOuterCoatLabCoronerLong ]
   id: ClothingOuterCoatLabCoronerLongOpened
-  name: длинный халат коронера
+  name: long coroner lab coat
 # Starlight End
 
 
@@ -501,8 +501,8 @@
 - type: entity
   parent: [ClothingOuterStorageFoldableBase, ClothingOuterBaseWinter, AllowSuitStorageClothing]
   id: ClothingOuterWindbreakerScience
-  name: ветровка учёного
-  description: Халат-ветровик с карманом под все ручки.
+  name: science windbreaker
+  description: A labcoat style windbreaker with a pocket for all of your pens.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/windbreaker_science
@@ -512,13 +512,13 @@
 - type: entity
   parent: [ClothingOuterStorageFoldableBaseOpened, ClothingOuterWindbreakerScience]
   id: ClothingOuterWindbreakerScienceOpened
-  name: ветровка учёного
+  name: science windbreaker
 
 - type: entity
   parent: [ClothingOuterStorageBase, ClothingOuterBaseWinter, AllowSuitStorageClothing, BaseCentcommContraband]
   id: ClothingOuterCoatWardenCentcomm
-  name: бронированная зимняя куртка Центрального командования
-  description: Чрезвычайно прочная, стильная зимняя куртка для оперативников Центрального командования — выжить даже в самую холодную зиму.
+  name: central command armored winter coat
+  description: A extremely durable, stylish winter coat made for central command Operators to survive even in the coldest of winter
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/Centcomm_coatWarden.rsi
@@ -541,8 +541,8 @@
 - type: entity
   parent: [ ClothingOuterStorageBase, ClothingOuterBaseWinter, BaseNanoTrasenContraband, AllowSuitStorageClothingGasTanks ]
   id: ClothingOuterCoatNCT
-  name: куртка тренера НТ
-  description: Строгое чёрное пальто с бежевой отделкой манжет и воротника, сочетание профессионализма и дружелюбия.
+  name: nt career trainer's jacket
+  description: A sharp black coat with beige trim around the cuffs and collar, offering a mix of professionalism and approachability.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/nct.rsi
@@ -561,8 +561,8 @@
 - type: entity
   parent: [ClothingOuterStorageBase, ClothingOuterBaseWarm, AllowSuitStorageClothing]
   id: ClothingOuterCoatRatvarRobes
-  name: робы Ратвара
-  description: Кожаное пальто с тусклыми самоцветами, латунными пуговицами и пластинами с часовыми узорами.
+  name: ratvar robes
+  description: A leathery coat adorned in dull gems, brass buttons, and brass sheets carved with clockwork patterns.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/OverClothes/ratvar_robes.rsi
@@ -572,8 +572,8 @@
 - type: entity
   parent: ClothingOuterCoatPirate
   id: ClothingOuterCoatPirateDark
-  name: тёмный пиратский наряд
-  description: Йарр, но тёмный.
+  name: dark pirate garb
+  description: Yarr, but dark.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/dark_pirate.rsi
@@ -583,8 +583,8 @@
 - type: entity
   parent: [ClothingOuterStorageBase, ClothingOuterBaseWarm]
   id: ClothingOuterCoatField
-  name: полевая куртка
-  description: Толстая, хорошо поношенная полевая куртка.
+  name: field jacket
+  description: A thick, well-worn field jacket.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/field_jacket.rsi
@@ -594,8 +594,8 @@
 - type: entity
   parent: [ClothingOuterStorageBase, ClothingOuterBaseWarm]
   id: ClothingOuterCoatChefSenior
-  name: куртка старшего шеф-повара
-  description: Безупречная чёрная куртка главы кухни. Со вкусом, с ноткой власти.
+  name: senior chef's jacket
+  description: A pristine black jacket worn by the head of the kitchen. Tasteful, with a hint of authority.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/chef-senior.rsi
@@ -605,8 +605,8 @@
 - type: entity
   parent: [ BaseCentcommContraband, ClothingOuterStorageBase, ClothingOuterBaseWarm ] # Blimpuf
   id: ClothingOuterCoatChefCentComm
-  name: куртка повара Центкома
-  description: Характерная бело-зелёная куртка поваров Центрального командования. Превращает вас в ходячую рекламу.
+  name: CentComm chef's jacket
+  description: A distinct white and green jacket worn by the chefs at Central Command. Turns you into a walking advertisement.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/OuterClothing/Coats/chef-centcomm.rsi
@@ -616,8 +616,8 @@
 - type: entity
   parent: [ClothingOuterStorageBase, ClothingOuterBaseWinter, AllowSuitStorageClothingGasTanks]
   id: ClothingOuterRockerHeartBomber
-  name: бомбер сердца рокера
-  description: Было приятно знать тебя...
+  name: rocker's heart bomber
+  description: Been good to know ya...
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/OuterClothing/Coats/rockersheartbomber.rsi
@@ -634,8 +634,8 @@
 - type: entity
   parent: [ClothingOuterStorageBase, ClothingOuterBaseWinter, AllowSuitStorageClothingGasTanks]
   id: ClothingOuterJohnnySamuraiJacket
-  name: самурайская куртка Джонни
-  description: Никогда не угасай...
+  name: johnny's samurai jacket
+  description: Never fade away...
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/OuterClothing/Coats/johnnysamurai.rsi
@@ -652,8 +652,8 @@
 - type: entity
   parent: [ClothingOuterStorageBase, ClothingOuterBaseWinter, AllowSuitStorageClothingGasTanks]
   id: ClothingOuterEdgerunnerJacket
-  name: куртка эджраннера
-  description: Я мёртв, как диско.
+  name: edgerunner's jacket
+  description: I'm dead, just like disco
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/OuterClothing/Coats/edgerunners.rsi
@@ -670,8 +670,8 @@
 - type: entity
   parent: [ClothingOuterStorageBase, ClothingOuterBaseWarm]
   id: ClothingOuterCoatLeatherJacket
-  name: кожаная куртка
-  description: Простая кожаная куртка, хорошо сочетается с зажжённой сигаретой.
+  name: leather jacket # Alternative Clothing Catalog
+  description: A plain leather jacket, pairs well with a lit cigarette.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/OuterClothing/Coats/leather_jacket.rsi
@@ -683,8 +683,8 @@
 - type: entity
   parent: [ClothingOuterStorageBase, ClothingOuterBaseWarm]
   id: ClothingOuterCoatLeatherJacketFiery
-  name: огненная кожаная куртка
-  description: Более крутая кожаная куртка для огненных натур.
+  name: fiery leather jacket # Alternative Clothing Catalog
+  description: The cooler leather jacket, for the more fiery personalities.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/OuterClothing/Coats/leather_jacket_firey.rsi
@@ -696,8 +696,8 @@
 - type: entity
   parent: [ClothingOuterStorageBase, ClothingOuterBaseWarm]
   id: ClothingOuterCoatLeatherJacketHellfire
-  name: адская кожаная куртка
-  description: САМАЯ крутая кожаная куртка для самых больших личностей.
+  name: hellfire leather jacket # Alternative Clothing Catalog
+  description: The COOLEST leather jacket, for the biggest of personalities.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/OuterClothing/Coats/leather_jacket_hellfire.rsi
@@ -709,8 +709,8 @@
 - type: entity
   parent: [ClothingOuterStorageBase, ClothingOuterBaseWarm]
   id: ClothingOuterCoatLeatherEldritch
-  name: элдрическая кожаная куртка
-  description: Кажется, оно за тобой наблюдает.
+  name: eldritch leather jacket # Alternative Clothing Catalog
+  description: You get the feeling it's watching you.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/OuterClothing/Coats/leather_jacket_eldritch.rsi

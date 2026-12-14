@@ -1,63 +1,63 @@
 <Document>
-  # Стабильность суперматерии
+  # Supermatter Stability
 
-  Суперматерия непрерывно следит за собственной структурной стабильностью.
+  The Supermatter continuously monitors its own structural stability.
 
-  Когда стабильность падает ниже безопасных рабочих уровней, кристалл автоматически рассылает предупреждения в инженерную радиосеть станции.
+  When stability falls below safe operating levels, the crystal automatically broadcasts warnings to the station's engineering radio network.
 
-  Стабильность зависит от окружения кристалла. Инженеры должны непрерывно следить за условиями камеры и реагировать на любые неожиданные изменения.
+  Stability is influenced by the environment surrounding the crystal. Engineers should continuously monitor chamber conditions and respond to any unexpected changes.
 
-  ## Источники стресса
+  ## Sources of Stress
 
-  Любой процесс, вносящий дополнительную энергию в кристалл, может снизить его структурную стабильность.
+  Any process that introduces additional energy into the crystal may reduce its structural stability.
 
-  На основе текущих рабочих указаний NanoTrasen инженерному персоналу советуют держать условия камеры в следующих рекомендованных рабочих диапазонах, когда это практически возможно:
+  Based on current NanoTrasen operating guidelines, Engineering personnel are advised to keep chamber conditions within the following recommended operating ranges whenever practical:
 
-  - Температуры ниже примерно 350 К
-  - Давления камеры от примерно 50 кПа до 250 кПа
+  - Temperatures below approximately 350 K
+  - Chamber pressures between approximately 50 kPa and 250 kPa
 
-  Дополнительные источники структурного стресса включают:
+  Additional sources of structural stress include:
 
-  - Выстрелы эмиттеров
-  - Попадания лазеров
-  - Физический контакт с кристаллом
+  - Emitter shots
+  - Laser impacts
+  - Physical contact with the crystal
 
-  Работа вне этих рекомендаций не обязательно приводит к немедленной нестабильности, но длительные или экстремальные отклонения связаны с ускоренной структурной деградацией.
+  Operating outside these recommendations does not necessarily result in immediate instability, but prolonged or extreme deviations have been associated with accelerated structural degradation.
 
-  ## Условия камеры
+  ## Chamber Conditions
 
-  Атмосфера вокруг кристалла играет большую роль в поддержании стабильности.
+  The atmosphere surrounding the crystal plays a major role in maintaining stability.
 
-  Инженеры должны непрерывно отслеживать:
+  Engineers should continuously monitor:
 
-  - Температуру
-  - Давление
-  - Состав атмосферы
+  - Temperature
+  - Pressure
+  - Atmospheric composition
 
-  Стандартные станционные атмосферные условия неизменно давали надёжную рабочую среду.
+  Standard station atmospheric conditions have consistently provided a reliable operating environment.
 
-  Значительные изменения должны выполняться только после тщательного планирования.
+  Significant changes should only be performed after careful planning.
 
-  ## Улучшение стабильности
+  ## Improving Stability
 
-  Правильный дизайн камеры улучшает устойчивость кристалла к меняющимся условиям работы.
+  Proper chamber design improves the crystal's tolerance to changing operating conditions.
 
-  Системы охлаждения, подключённые напрямую к камере, должны включать меры против избыточного давления.
+  Cooling systems connected directly to the chamber should include overpressure countermeasures.
 
   <Box>
     <GuideEntityEmbed Entity="GasPressureRegulator" Caption="Pressure Regulator" />
   </Box>
 
-  Регуляторы давления могут подключаться к контуру охлаждения и камере, чтобы ограничить чрезмерное накопление давления.
+  Pressure regulators can be connected to the cooling loop and chamber to limit excessive pressure buildup.
 
-  Дополнительные входные клапаны дают дальнейшую защиту, позволяя контролировать давление в нескольких точках системы.
+  Additional inlet valves provide further protection by allowing pressure to be controlled at multiple points within the system.
 
-  Также могут устанавливаться системы охлаждения повышенной мощности.
+  Higher-capacity cooling systems may also be installed.
 
   <Box>
     <GuideEntityEmbed Entity="GasThermoMachineHellfireFreezer" Caption="Hellfire Freezer" />
   </Box>
 
-  Морозильники адского пламени дают повышенную холодопроизводительность, позволяя системе эффективнее удалять тепло и держать камеру ближе к желаемой рабочей температуре во время работы с высоким стрессом.
+  Hellfire Freezers provide increased cooling capacity, allowing the system to remove heat more effectively and maintain the chamber closer to the desired operating temperature during high-stress operation.
 
 </Document>

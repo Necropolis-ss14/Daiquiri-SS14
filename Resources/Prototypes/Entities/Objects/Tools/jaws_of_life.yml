@@ -103,10 +103,10 @@
     price: 1000
 
 - type: entity
-  name: Ксеноборгские челюсти смерти
+  name: xenoborg jaws of death
   parent: [JawsOfLife, BaseXenoborgContraband ]
   id: XenoborgJawsOfLife
-  description: Пригодятся, чтобы вскрывать заваренные двери там, где прячется органика.
+  description: Useful for prying open bolted doors where organics are hiding.
   components:
   - type: Sprite
     sprite: Objects/Tools/jaws_of_life.rsi

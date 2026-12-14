@@ -1654,8 +1654,7 @@
 - type: entity
   parent: [ BaseXenoborgModuleEngi, BaseProviderBorgModule, BaseXenoborgContraband ]
   id: XenoborgModuleConstruction
-  name: модуль ксеноборга-строителя
-  description: Модуль со строительными материалами и инструментами.
+  name: construction xenoborg module
   components:
   - type: Sprite
     layers:
@@ -1704,22 +1703,6 @@
           - Flatpack
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: xenoborg-construction-module }
-
-- type: entity
-  parent: [ BaseXenoborgModuleEngi, BaseProviderBorgModule, BaseXenoborgContraband ]
-  id: XenoborgModuleFireExtinguisher
-  name: модуль ксеноборга с огнетушителем
-  description: Модуль с самозаправляющимся огнетушителем.
-  components:
-  - type: Sprite
-    layers:
-    - state: xenoborg_engi
-    - state: icon-xenoborg-fire-extinguisher
-  - type: ItemBorgModule
-    hands:
-    - item: SelfRechargingFireExtinguisher
-  - type: BorgModuleIcon
-    icon: { sprite: Interface/Actions/actions_borg.rsi, state: xenoborg-extinguisher-module }
 
 - type: entity
   parent: [ BaseXenoborgModuleEngi, BaseProviderBorgModule, BaseXenoborgContraband ]

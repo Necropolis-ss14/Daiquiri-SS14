@@ -1,8 +1,8 @@
 - type: entity
   parent: [ EncryptionKey, BaseLawContraband ]
   id: EncryptionKeyLaw
-  name: юридический ключ шифрования
-  description: Ключ шифрования, используемый самым дотошным человеком.
+  name: law encryption key
+  description: An encryption key used by the most meticulous person.
   components:
     - type: EncryptionKey
       channels:
@@ -16,8 +16,8 @@
 - type: entity
   parent: [ EncryptionKey, BaseNanoTrasenContraband ]
   id: EncryptionKeyNanoTrasen
-  name: ключ шифрования NanoTrasen
-  description: Ключ шифрования, используемый начальниками начальников капитана.
+  name: NanoTrasen encryption key
+  description: An encryption key used by captain's bosses' bosses.
   components:
   - type: EncryptionKey
     channels:
@@ -31,8 +31,8 @@
 - type: entity
   parent: EncryptionKeyNanoTrasen
   id: EncryptionKeyNanoTrasenUnremovable
-  name: несъёмный ключ шифрования NanoTrasen
-  description: Ключ шифрования, используемый начальниками начальников капитана.
+  name: NanoTrasen encryption key
+  description: An encryption key used by captain's bosses' bosses.
   suffix: Unremovable
   components:
   - type: Unremoveable
@@ -40,8 +40,8 @@
 - type: entity
   parent: [ EncryptionKey, BaseSovietContraband ]
   id: EncryptionKeySoviet
-  name: советский ключ шифрования
-  description: Приём. Приём.
+  name: soviet encryption key
+  description: Priyom. Priyom.
   components:
   - type: Contraband # Blimpuf
     tier: Tier3
@@ -59,8 +59,8 @@
 - type: entity
   parent: [ EncryptionKey, BaseSalvageContraband ]
   id: EncryptionKeyExpedition
-  name: ключ шифрования экспедиции
-  description: Ключ шифрования, используемый отважными исследователями.
+  name: expedition encryption key
+  description: An encryption key used by daring explorers.
   components:
   - type: Contraband # Blimpuf
     tier: Tier3
@@ -78,8 +78,8 @@
 - type: entity
   parent: [ EncryptionKey, BaseSalvageContraband, BaseMiningContraband ]
   id: EncryptionKeySalvage
-  name: ключ шифрования утилизаторов
-  description: Двойной ключ шифрования, используемый исследователями, любящими коробки.
+  name: salvage encryption key
+  description: A dual encryption key used by box-loving explorers.
   components:
     - type: EncryptionKey
       channels:
@@ -98,8 +98,8 @@
 - type: entity
   parent: [ EncryptionKey, BaseSecurityContraband ]
   id: EncryptionKeyMedicalSecurity
-  name: ключ шифрования мед-СБ
-  description: Ключ шифрования, используемый тем, кто и отнимает, и спасает жизни.
+  name: med-sec encryption key
+  description: An encryption key used by someone who both takes and saves lives.
   components:
   - type: EncryptionKey
     channels:
@@ -117,8 +117,8 @@
 - type: entity
   parent: [ EncryptionKey, BaseSecurityContraband ]
   id: EncryptionKeyLawSecurity
-  name: ключ шифрования юр-СБ
-  description: Ключ шифрования, используемый теми, кто судит, и теми, кто приводит приговор в исполнение.
+  name: law-sec encryption key
+  description: An encryption key used by those who judge, and those who execute.
   components:
   - type: EncryptionKey
     channels:
@@ -135,8 +135,8 @@
 - type: entity
   parent: [ EncryptionKey, BaseNanoTrasenContraband ]
   id: EncryptionKeyNCTrainer
-  name: ключ шифрования карьерного тренера NanoTrasen
-  description: Ключ шифрования, используемый вашей хорошо обученной корпоративной командой тренеров.
+  name: NanoTrasen career trainer encryption key
+  description: An encryption key used by your well-taught corporate training team.
   components:
   - type: EncryptionKey
     channels:
@@ -155,7 +155,7 @@
 - type: entity
   parent: [BaseTSFContraband, EncryptionKey]
   id: EncryptionKeyTSF
-  name: ключ шифрования ТСФ
+  name: TSF encryption key
   components:
   - type: EncryptionKey
     channels:
@@ -171,8 +171,8 @@
 - type: entity
   parent: EncryptionKey
   id: EncryptionKeyMerchant
-  name: ключ шифрования торговца
-  description: Ключ шифрования, используемый только самыми серьёзными торговцами.
+  name: merchant encryption key
+  description: An encryption key used by only the most serious of merchants.
   components:
     - type: EncryptionKey
       channels:
@@ -187,8 +187,8 @@
 - type: entity
   parent: EncryptionKey
   id: EncryptionKeyBlackstar
-  name: ключ шифрования «Блэкстар»
-  description: Ключ шифрования, используемый элитными наёмниками «Блэкстар».
+  name: Blackstar encryption key
+  description: An encryption key used by elite Blackstar mercenaries.
   components:
     - type: EncryptionKey
       channels:
@@ -204,8 +204,8 @@
 - type: entity
   parent: [ EncryptionKey, BaseMagicalContraband ]
   id: EncryptionKeyWinds
-  name: ключ шифрования ветров магии
-  description: Ключ шифрования, дающий ограниченный доступ к Ветрам Магии.
+  name: winds of magic encryption key
+  description: An encryption key that grants limited access to the Winds of Magic.
   components:
     - type: EncryptionKey
       channels:
@@ -221,8 +221,8 @@
 - type: entity
   parent: EncryptionKeyWinds
   id: EncryptionKeyWindsUnremovable
-  name: несъёмный ключ шифрования ветров магии
-  description: Ключ шифрования, дающий постоянный доступ к Ветрам Магии.
+  name: winds of magic encryption key
+  description: An encryption key that grants permanent access to the Winds of Magic.
   suffix: Unremovable
   components:
     - type: Unremoveable
@@ -230,8 +230,8 @@
 - type: entity
   parent: [ EncryptionKey, BaseMagicalContraband ]
   id: EncryptionKeyWizardMaster
-  name: ключ шифрования мага
-  description: Магический ключ шифрования, используемый членами Федерации космических волшебников.
+  name: wizard encryption key
+  description: A magical encryption key used by members of the Space Wizards Federation.
   components:
   - type: EncryptionKey
     channels:
@@ -255,8 +255,8 @@
 - type: entity
   parent: EncryptionKeyWizardMaster
   id: EncryptionKeyWizardMasterUnremovable
-  name: несъёмный ключ шифрования мага
-  description: Магический ключ шифрования, используемый членами Федерации космических волшебников.
+  name: wizard encryption key
+  description: A magical encryption key used by members of the Space Wizards Federation.
   suffix: Unremovable
   components:
     - type: Unremoveable
@@ -264,8 +264,8 @@
 - type: entity
   parent: EncryptionKey
   id: EncryptionKeyAspace
-  name: ключ шифрования аспейс
-  description: Ключ шифрования для людей, которых пытают администраторы.
+  name: aspace encryption key
+  description: An encryption key for people being tortured by admins.
   suffix: Admeme
   components:
     - type: EncryptionKey
@@ -282,8 +282,8 @@
 - type: entity
   parent: EncryptionKey
   id: EncryptionKeyGlobal
-  name: глобальный ключ шифрования
-  description: Несмотря на название, этот ключ шифрования не даёт доступ ко всем каналам.
+  name: global encryption key
+  description: Despite the name, this encryption key does not grant all available channels.
   suffix: Admeme
   components:
     - type: EncryptionKey
@@ -301,8 +301,8 @@
 - type: entity
   parent: [ EncryptionKey, BaseSyndicateContraband ]
   id: EncryptionKeyGorlex
-  name: ключ шифрования Горлекс
-  description: Ключ шифрования, используемый... погодите... А кто владелец этого чипа?
+  name: Gorlex encryption key
+  description: An encryption key used by... wait... Who is the owner of this chip?
   components:
   - type: EncryptionKey
     channels:

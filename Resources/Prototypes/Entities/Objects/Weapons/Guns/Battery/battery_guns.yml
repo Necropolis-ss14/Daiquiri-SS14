@@ -1127,8 +1127,8 @@
 - type: entity
   parent: [BaseXenoborgContraband, WeaponAdvancedLaser]
   id: WeaponBurstFireLaserXenoborg
-  name: ксеноборговый импульсный лазер
-  description: Чужеродное оружие, посылающее импульсный лазер через призму и поджигающее цели.
+  name: xenoborg burst fire laser
+  description: An alien weapon, channelling a burst-fire laser through a prism, causing targets to burst into fire.
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Battery/xenoborg_burstfire.rsi

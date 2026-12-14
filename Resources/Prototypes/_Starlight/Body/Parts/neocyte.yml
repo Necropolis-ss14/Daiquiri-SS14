@@ -1,7 +1,7 @@
 - type: entity
   id: PartNeocyte
   parent: [BaseItem, BasePart]
-  name: часть тела неоцита
+  name: neocyte body part
   abstract: true
   components:
   - type: Extractable
@@ -16,7 +16,7 @@
 
 - type: entity
   id: TorsoNeocyte
-  name: туловище неоцита
+  name: neocyte torso
   parent: [PartNeocyte, BaseTorso]
   components:
   - type: Sprite
@@ -34,7 +34,7 @@
 
 - type: entity
   id: HeadNeocyte
-  name: голова неоцита
+  name: neocyte head
   parent: [PartNeocyte, BaseHead]
   components:
   - type: Sprite
@@ -52,7 +52,7 @@
 
 - type: entity
   id: LeftArmNeocyte
-  name: левая рука неоцита
+  name: left neocyte arm
   parent: [BaseNeocyteArmLeft, PartNeocyte, BaseLeftArm]
   components:
   - type: Sprite
@@ -61,7 +61,7 @@
 
 - type: entity
   id: RightArmNeocyte
-  name: правая рука неоцита
+  name: right neocyte arm
   parent: [BaseNeocyteArmRight, PartNeocyte, BaseRightArm]
   components:
   - type: Sprite
@@ -70,7 +70,7 @@
 
 - type: entity
   id: LeftHandNeocyte
-  name: левая кисть неоцита
+  name: left neocyte hand
   parent: [BaseNeocyteHandLeft, PartNeocyte, BaseLeftHand]
   components:
   - type: Sprite
@@ -79,7 +79,7 @@
 
 - type: entity
   id: RightHandNeocyte
-  name: правая кисть неоцита
+  name: right neocyte hand
   parent: [BaseNeocyteHandRight, PartNeocyte, BaseRightHand]
   components:
   - type: Sprite
@@ -88,7 +88,7 @@
 
 - type: entity
   id: LeftLegNeocyte
-  name: левая нога неоцита
+  name: left neocyte leg
   parent: [BaseNeocyteLegLeft, PartNeocyte, BaseLeftLeg]
   components:
   - type: Sprite
@@ -97,7 +97,7 @@
 
 - type: entity
   id: RightLegNeocyte
-  name: правая нога неоцита
+  name: right neocyte leg
   parent: [BaseNeocyteLegRight, PartNeocyte, BaseRightLeg]
   components:
   - type: Sprite
@@ -106,7 +106,7 @@
 
 - type: entity
   id: LeftFootNeocyte
-  name: левая стопа неоцита
+  name: left neocyte foot
   parent: [BaseNeocyteFootLeft, PartNeocyte, BaseLeftFoot]
   components:
   - type: Sprite
@@ -115,7 +115,7 @@
 
 - type: entity
   id: RightFootNeocyte
-  name: правая стопа неоцита
+  name: right neocyte foot
   parent: [BaseNeocyteFootRight, PartNeocyte, BaseRightFoot]
   components:
   - type: Sprite
@@ -126,7 +126,7 @@
 
 - type: entity
   id: TorsoNeoVulpkanin
-  name: туловище нео-вульпканина
+  name: neo-vulpkanin torso
   parent: TorsoNeocyte
   components:
   - type: Sprite
@@ -135,7 +135,7 @@
 
 - type: entity
   id: HeadNeoVulpkanin
-  name: голова нео-вульпканина
+  name: neo-vulpkanin head
   parent: HeadNeocyte
   components:
   - type: Sprite
@@ -144,7 +144,7 @@
 
 - type: entity
   id: LeftArmNeoVulpkanin
-  name: левая рука нео-вульпканина
+  name: left neo-vulpkanin arm
   parent: LeftArmNeocyte
   components:
   - type: Sprite
@@ -153,7 +153,7 @@
 
 - type: entity
   id: RightArmNeoVulpkanin
-  name: правая рука нео-вульпканина
+  name: right neo-vulpkanin arm
   parent: RightArmNeocyte
   components:
   - type: Sprite
@@ -162,7 +162,7 @@
 
 - type: entity
   id: LeftHandNeoVulpkanin
-  name: левая кисть нео-вульпканина
+  name: left neo-vulpkanin hand
   parent: LeftHandNeocyte
   components:
   - type: Sprite
@@ -171,7 +171,7 @@
 
 - type: entity
   id: RightHandNeoVulpkanin
-  name: правая кисть нео-вульпканина
+  name: right neo-vulpkanin hand
   parent: RightHandNeocyte
   components:
   - type: Sprite
@@ -182,7 +182,7 @@
 
 - type: entity
   id: LeftHandNeoVox
-  name: левая кисть нео-вокса
+  name: left neo-vox hand
   parent: LeftHandNeocyte
   components:
   - type: Sprite
@@ -191,7 +191,7 @@
 
 - type: entity
   id: RightHandNeoVox
-  name: правая кисть нео-вокса
+  name: right neo-vox hand
   parent: RightHandNeocyte
   components:
   - type: Sprite
@@ -200,7 +200,7 @@
 
 - type: entity
   id: LeftFootNeoVox
-  name: левая стопа нео-вокса
+  name: left neo-vox foot
   parent: LeftFootNeocyte
   components:
   - type: Sprite
@@ -209,7 +209,7 @@
 
 - type: entity
   id: RightFootNeoVox
-  name: правая стопа нео-вокса
+  name: right neo-vox foot
   parent: RightFootNeocyte
   components:
   - type: Sprite

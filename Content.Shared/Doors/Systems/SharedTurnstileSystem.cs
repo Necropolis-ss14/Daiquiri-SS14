@@ -121,9 +121,9 @@ public abstract partial class SharedTurnstileSystem : EntitySystem
         var rotateAngle = rot.ToWorldVec().ToAngle();
 
         var diff = Math.Abs(approachAngle - rotateAngle);
-        diff %= Math.Tau;
+        diff %= Math.Tau; // Starlight-edit
         if (diff > Math.PI)
-            diff = Math.Tau - diff;
+            diff = Math.Tau - diff; // Starlight-edit
 
         return diff < Math.PI / 4;
     }

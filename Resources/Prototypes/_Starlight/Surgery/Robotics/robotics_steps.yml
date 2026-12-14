@@ -1,0 +1,378 @@
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepRemoveScrews
+  name: Выкрутить винты
+  components:
+  - type: SurgeryStep
+    tools:
+    - type: ScrewdriverSurgery
+  - type: Sprite
+    sprite: Objects/Tools/screwdriver.rsi
+    state: screwdriver-map
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepRestoreScrews
+  name: Вкрутить винты
+  components:
+  - type: SurgeryStep
+    tools:
+    - type: ScrewdriverSurgery
+  - type: Sprite
+    sprite: Objects/Tools/screwdriver.rsi
+    state: screwdriver-map
+
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepRemoveInnerScrews
+  name: Выкрутить внутренние винты
+  components:
+  - type: SurgeryStep
+    duration: 5
+    tools:
+    - type: ScrewdriverSurgery
+  - type: Sprite
+    sprite: Objects/Tools/screwdriver.rsi
+    state: screwdriver-map
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepRestoreInnerScrews
+  name: Вкрутить внутренние винты
+  components:
+  - type: SurgeryStep
+    duration: 4
+    tools:
+    - type: ScrewdriverSurgery
+  - type: Sprite
+    sprite: Objects/Tools/screwdriver.rsi
+    state: screwdriver-map
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepExposeCoolantChannels
+  name: Открыть охлаждающие каналы
+  components:
+  - type: SurgeryStep
+    duration: 4
+    tools:
+    - type: WirecutterSurgery
+  - type: Sprite
+    sprite: Objects/Tools/wirecutters.rsi
+    state: cutters-map
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepConnectCoolantChannels
+  name: Соединить охлаждающие каналы
+  components:
+  - type: SurgeryStep
+    duration: 5
+    tools:
+    - type: WrenchSurgery
+  - type: Sprite
+    sprite: Objects/Tools/wrench.rsi
+    state: icon
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepUnweldJoints
+  name: Разварить соединения
+  components:
+  - type: SurgeryStep
+    tools:
+    - type: WelderSurgery
+  - type: Sprite
+    sprite: Objects/Tools/welder.rsi
+    state: icon
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepWeldJoints
+  name: Заварить соединения
+  components:
+  - type: SurgeryStep
+    tools:
+    - type: WelderSurgery
+  - type: Sprite
+    sprite: Objects/Tools/welder.rsi
+    state: icon
+  - type: SurgeryClearProgress
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepPryPlating
+  name: Отжать внешнюю обшивку
+  components:
+  - type: SurgeryStep
+    tools:
+    - type: CrowbarSurgery
+  - type: Sprite
+    sprite: Objects/Tools/crowbar.rsi
+    state: icon
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepPositionPlating
+  name: Установить обшивку на место
+  components:
+  - type: SurgeryStep
+  - type: Sprite
+    sprite: Objects/Materials/Sheets/metal.rsi
+    state: plasteel
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepExposeWiringConnections
+  name: Открыть проводные соединения
+  components:
+  - type: SurgeryStep
+    duration: 4
+    tools:
+    - type: ScrewdriverSurgery
+  - type: Sprite
+    sprite: Objects/Tools/screwdriver.rsi
+    state: screwdriver-map
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepConnectWiringConnections
+  name: Соединить проводные соединения
+  components:
+  - type: SurgeryStep
+    duration: 5
+    tools:
+    - type: WirecutterSurgery
+  - type: Sprite
+    sprite: Objects/Tools/wirecutters.rsi
+    state: cutters-map
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepUnboltNuts
+  name: Открутить гайки
+  components:
+  - type: SurgeryStep
+    tools:
+    - type: WrenchSurgery
+  - type: Sprite
+    sprite: Objects/Tools/wrench.rsi
+    state: icon
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepRobotAmputation
+  name: Отварить конечность
+  components:
+  - type: SurgeryStep
+    duration: 16
+    tools:
+    - type: WelderSurgery
+  - type: Sprite
+    sprite: Objects/Tools/welder.rsi
+    state: icon
+  - type: SurgeryStepAmputationEffect
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepUnweldSkull
+  name: Отварить череп
+  components:
+    - type: SurgeryStep
+      duration: 20
+      tools:
+      - type: WelderSurgery
+    - type: Sprite
+      sprite: Objects/Tools/welder.rsi
+      state: icon
+    - type: SurgeryStepAmputationEffect
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepRemoveInnerPlating
+  name: Снять внутреннюю обшивку
+  components:
+  - type: SurgeryStep
+    duration: 2
+    tools:
+    - type: WelderSurgery
+  - type: Sprite
+    sprite: Objects/Tools/welder.rsi
+    state: icon
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepPrepareImplantSiteCavityRobot
+  name: Подготовить место для импланта
+  components:
+  - type: SurgeryStep
+    duration: 4
+    tools:
+    - type: ScrewdriverSurgery
+  - type: Sprite
+    sprite: Objects/Tools/screwdriver.rsi
+    state: screwdriver-map
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepRemoveItemCavityRobot
+  name: Извлечь предмет
+  components:
+  - type: SurgeryStep
+    duration: 6
+    tools:
+    - type: ScrewdriverSurgery
+  - type: Sprite
+    sprite: Objects/Tools/screwdriver.rsi
+    state: screwdriver-map
+  - type: SurgeryStepOrganExtract
+    organ:
+    - type: Item
+    slot: cavity
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepCutOpticWire
+  name: Перерезать оптический провод
+  components:
+  - type: SurgeryStep
+    duration: 3
+    tools:
+    - type: WirecutterSurgery
+  - type: Sprite
+    sprite: Objects/Tools/wirecutters.rsi
+    state: cutters-map
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepRemoveEyeImplantRobot
+  name: Извлечь имплант глаза
+  components:
+  - type: SurgeryStep
+    duration: 3
+    tools:
+    - type: ScrewdriverSurgery
+  - type: SurgeryStepOrganExtract
+    organ:
+    - type: EyeImplant
+    slot: eye_implant # Starlight
+  - type: Sprite
+    sprite: Objects/Tools/screwdriver.rsi
+    state: screwdriver-map
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepPrepareImplantSiteEyesRobot
+  name: Подготовить место для импланта
+  components:
+  - type: SurgeryStep
+    duration: 2
+    tools:
+    - type: ScrewdriverSurgery
+  - type: Sprite
+    sprite: Objects/Tools/screwdriver.rsi
+    state: screwdriver-map
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepConnectOpticWire
+  name: Соединить оптический провод
+  components:
+  - type: SurgeryStep
+    duration: 4
+    tools:
+    - type: WirecutterSurgery
+  - type: Sprite
+    sprite: Objects/Tools/wirecutters.rsi
+    state: cutters-map
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepRemoveEyesRobot
+  name: Извлечь глаз
+  components:
+  - type: SurgeryStep
+    duration: 3
+    tools:
+    - type: ScrewdriverSurgery
+  - type: SurgeryStepOrganExtract
+    organ:
+    - type: OrganEyes
+    slot: eyes # Starlight
+  - type: Sprite
+    sprite: Objects/Tools/screwdriver.rsi
+    state: screwdriver-map
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepDisconnectModulator
+  name: Отсоединить голосовой модулятор
+  components:
+  - type: SurgeryStep
+    duration: 2
+    tools:
+    - type: WirecutterSurgery
+  - type: Sprite
+    sprite: Objects/Tools/wirecutters.rsi
+    state: cutters-map
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepUnscrewModulator
+  name: Выкрутить голосовой модулятор
+  components:
+  - type: SurgeryStep
+    duration: 3
+    tools:
+    - type: ScrewdriverSurgery
+  - type: SurgeryStepOrganExtract
+    organ:
+    - type: OrganTongue
+    slot: tongue # Starlight
+  - type: Sprite
+    sprite: Objects/Tools/screwdriver.rsi
+    state: screwdriver-map
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepScrewModulator
+  name: Вкрутить голосовой модулятор
+  components:
+  - type: SurgeryStep
+    duration: 2
+    tools:
+    - type: ScrewdriverSurgery
+  - type: Sprite
+    sprite: Objects/Tools/screwdriver.rsi
+    state: screwdriver-map
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepConnectModulator
+  name: Подсоединить голосовой модулятор
+  components:
+  - type: SurgeryStep
+    duration: 3
+    tools:
+    - type: WirecutterSurgery
+  - type: Sprite
+    sprite: Objects/Tools/wirecutters.rsi
+    state: cutters-map
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SurgeryStepPositionModulator
+  name: Установить голосовой модулятор
+  components:
+  - type: SurgeryStep
+    duration: 2
+    tools:
+    - type: Item # Starlight
+    bodyRemove:
+    - type: Muted
+  - type: SurgeryItemSizeCondition # Starlight
+    size: Small # Starlight
+  - type: SurgeryStepOrganInsert
+    slot: tongue
+  - type: Sprite
+    sprite: _Starlight/Mobs/Species/IPC/organs.rsi
+    state: tongue

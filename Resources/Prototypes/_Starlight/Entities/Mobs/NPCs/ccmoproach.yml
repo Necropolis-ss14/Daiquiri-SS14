@@ -2,7 +2,7 @@
   id: CCMoproachGlasses
   parent: ClothingEyesGlassesCentComm
   categories: [HideSpawnMenu]
-  description: Очки офицера ЦК, совместимые с таракамолями. К сожалению, они намертво прилипают к их морде.
+  description: CentComm officer glasses that are compatible with mothroaches. Unfortunately as a result, these are stuck to their face.
   components:
     - type: Unremoveable
 
@@ -21,8 +21,8 @@
   parent: MobMoproach
   id: MobCCMoproach
   suffix: Jani ERT
-  name: таракамоль ЦК
-  description: Таракамоль, специально обученный тонкостям уборки лучшими специалистами NanoTrasen.
+  name: cc moproach
+  description: A moproach specially trained in the ways of janitorial duties by the best NT has to offer.
   components:
     - type: CanEscapeInventory
       baseResistTime: 2 # better at escaping grasps
@@ -85,8 +85,8 @@
 - type: entity
   parent: MoproachCubeWrapped
   id: CCMoproachCubeWrapped
-  name: куб швабракана ЦК
-  description: Просто добавь воды! *стрекочет*
+  name: cc moproach cube
+  description: Just add water! *chitters*
   components:
     - type: SpawnItemsOnUse
       items:

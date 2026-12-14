@@ -1,8 +1,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseNanoTrasenContraband]
   id: ClothingHeadHatCapNtrep
-  name: кепка представителя НаноТрейзен
-  description: Кепка правосудия над командованием!
+  name: nt representative cap
+  description: The cap of justice over command!
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/ntrep.rsi
@@ -12,8 +12,8 @@
 - type: entity
   parent: [ ClothingHeadBase, BaseBlueShieldContraband ]
   id: ClothingHeadHatBeretBlueShield
-  name: берет блюшилда
-  description: Этот берет завершает наряд любого истинного офицера синего щита.
+  name: blueshield beret
+  description: This beret completes the outfit of any true Blueshield Officer.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/blueshield.rsi
@@ -23,8 +23,8 @@
 - type: entity
   parent: [ ClothingHeadBaseSummer, BaseBlueShieldContraband ]
   id: ClothingHeadHatBlueShieldSheriff
-  name: шляпа охотника за головами блюшилда
-  description: На случай, если ваши подопечные не желают быть найденными.
+  name: blueshield bounty hunter's hat
+  description: For when your charges do not wish to be tracked down.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/BSO_Bounty_Hunter_hat.rsi
@@ -37,8 +37,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatBeretChemist
-  name: берет химика
-  description: Оранжевый берет. Защитник лысых голов повсюду.
+  name: chemistry beret
+  description: An orange beret. Defender of bald heads everywhere.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/beret_chemist.rsi
@@ -53,8 +53,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadNurseHatChemist
-  name: сестринская шапка химика
-  description: Я вообще-то врач, знаете ли.
+  name: chemistry nurse hat
+  description: I'm technically a doctor, you know.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/nursehat_chemist.rsi
@@ -70,8 +70,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatTruckerChemist
-  name: кепка дальнобойщика химика
-  description: Мою химическую колесницу не остановить!
+  name: chemistry trucker hat
+  description: My chemical chariot cannot be stopped!
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/truckershat_chemist.rsi
@@ -81,8 +81,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatFishCapChemist
-  name: рыбацкая кепка химика
-  description: Ловят ли механические невесты рыбу в химических разливах?
+  name: chemistry fishing cap
+  description: Do mechanical brides fish in chemical spills?
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/fishcap_chemist.rsi
@@ -92,8 +92,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseSecurityContraband]
   id: ClothingHeadHatBeretCorpsman
-  name: берет санитара
-  description: Потеря этой шапки считается поводом для понижения. Шутка, но сослуживцы-корпсмены вас высмеют.
+  name: corpsman's beret
+  description: Losing this hat is considered grounds for demotion. Kidding, though you will be ridiculed by your fellow corpsmans.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/beret_corpsman.rsi
@@ -103,8 +103,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseSecurityContraband]
   id: ClothingHeadNurseHatBrigmedic
-  name: медицинская шапка бригмедика
-  description: Для тех долгих ночей на смене.
+  name: brigmedic's medbay hat
+  description: For those long nights on the shift.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/nursehat_brigmedic.rsi
@@ -120,8 +120,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseSecurityContraband]
   id: ClothingHeadNurseHatCorpsman
-  name: медицинская шапка санитара
-  description: Достаточно тёмная, чтобы скрыть и кровь, и слёзы.
+  name: corpsman's traumabay hat
+  description: Dark enough to hide blood and tears alike.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/nursehat_corpsman.rsi
@@ -137,8 +137,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadNurseHatOfLife
-  name: сестринская шапка жизни
-  description: Шапка, символизирующая радость и позитив нашей жизни.
+  name: nurse hat of life
+  description: A hat that symbolizes the joy and positivity of our life.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/nursehatoflife.rsi
@@ -154,8 +154,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatDutyOfficer
-  name: кепка дежурного офицера
-  description: Я единственное, что может защитить эту станцию от хаоса.
+  name: duty officer's cap
+  description: I'm the only thing that can protect this station from chaos.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/dutyofficer_hat.rsi
@@ -170,8 +170,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatBeretDutyOfficer
-  name: берет дежурного офицера
-  description: Тёмно-красный берет в стиле смотрителя. Неплохо, неплохо.
+  name: duty officer's beret
+  description: A dark-red beret themed after the warden's. Not bad, not bad.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/beret_dutyofficer.rsi
@@ -186,8 +186,8 @@
 - type: entity
   parent: [ClothingHeadBaseSummer, BaseCommandContraband]
   id: ClothingHeadHatSheriffHat
-  name: шерифская шляпа главы службы безопасности
-  description: Полдень.
+  name: head of security's sheriff hat
+  description: It's high noon.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/sheriffhat.rsi
@@ -203,8 +203,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseSecurityContraband]
   id: ClothingHeadDeputyHat
-  name: шляпа заместителя
-  description: эль десперадос...
+  name: deputy's hat
+  description: El desperados...
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/deputy_hat.rsi
@@ -221,8 +221,8 @@
 - type: entity
   parent: [ClothingHeadBaseWinter, BaseSovietContraband]
   id: ClothingHeadHatUshankaAlt
-  name: ушанка СНКВД
-  description: Исчезновения полностью добровольны, товарищ.
+  name: SNKVD ushanka
+  description: Disappearances are entirely voluntary, tovarisch.
   components:
     - type: Contraband # Blimpuf
       tier: Tier3
@@ -240,8 +240,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseSovietContraband]
   id: ClothingHeadHatSovietAdmiralHat
-  name: шапка советского адмирала
-  description: Эта шляпа явно принадлежит кому-то очень важному.
+  name: soviet admiral hat
+  description: This hat clearly belongs to someone very important.
   components:
     - type: Contraband # Blimpuf
       tier: Tier3
@@ -258,8 +258,8 @@
 - type: entity
   parent: ClothingHeadBaseSummer
   id: ClothingHeadHatBrimHat
-  name: широкополая шляпа
-  description: Держи это чёртово солнце подальше от глаз.
+  name: wide brimmed hat
+  description: Keep that bloody sun out of your eyes.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/brim_hat.rsi
@@ -273,8 +273,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatFeatheredHat
-  name: шляпа с перьями
-  description: Эти улицы твои.
+  name: feathered hat
+  description: You own theses streets.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/feather_hat.rsi
@@ -288,8 +288,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatTVHead
-  name: голова-телевизор
-  description: На этикетке сказано, что вы будете выглядеть как настоящий Tumblr-соблазнитель. Что это вообще значит?
+  name: tv head
+  description: The label says it will make you look like a true Tumblr sexyman. What does that even mean?
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/tv_head.rsi
@@ -303,8 +303,8 @@
 - type: entity
   parent: ClothingHeadBase # Hat, not an actual helmet
   id: ClothingHeadHelmetSilverMusician
-  name: легендарный серебряный шлем
-  description: Старый серебряный шлем знаменитого музыкального дуэта. Ещё разок?
+  name: legendary silver helm
+  description: The old silver helm of the famous musician duo. One more time?
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/daft_punk_silver.rsi
@@ -341,8 +341,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHoney
-  name: медовая шляпа-блин
-  description: Шляпа в форме золотых блинчиков, политых мёдом, создаёт тёплый и милый образ.
+  name: honey pancake hat
+  description: Hat shaped like golden pancakes drizzled with honey, creating a warm and delightful look.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/pancake.rsi
@@ -352,8 +352,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadBase0121
-  name: позолоченная широкополая шляпа
-  description: Кремово-белая широкополая шляпа с большими белыми перьями и золотой отделкой.
+  name: wide-brimmed gilded hat
+  description: A cream-white wide-brimmed hat with large white feathers and golden trim.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/belpero.rsi
@@ -363,8 +363,8 @@
 - type: entity
   parent: [ClothingHeadBase]
   id: ClothingHeadHatTophatBig
-  name: большой цилиндр
-  description: Эта шляпа явно принадлежит кому-то очень, очень важному.
+  name: big tophat
+  description: This hat clearly belongs to someone very, very important.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Hats/tophatbig.rsi
@@ -378,8 +378,8 @@
 - type: entity
   parent: [ClothingHeadHatTophatBig]
   id: ClothingHeadHatTophatBigWhite
-  name: большой цилиндр
-  description: Эта шляпа явно принадлежит кому-то очень, очень важному.
+  name: big tophat
+  description: This hat clearly belongs to someone very, very important.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Hats/tophatbigcolorable.rsi
@@ -389,8 +389,8 @@
 - type: entity
   parent: [ClothingHeadHatTophat]
   id: ClothingHeadHatTophatBrass
-  name: заводной цилиндр
-  description: Эта шляпа привлекает внимание своими вертящимися штуковинами!
+  name: clockwork tophat
+  description: This hat draws attention with it's whirly gizmos!
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Hats/tophatbrass.rsi
@@ -407,8 +407,8 @@
 - type: entity
   parent: [ClothingHeadBaseSummer]
   id: ClothingHeadHatStrawHatWide
-  name: широкая соломенная шляпа
-  description: Делает вас загадочным.
+  name: wide straw hat
+  description: Makes you look mysterious.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Hats/widestrawhat.rsi
@@ -423,8 +423,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatNTRTophat
-  name: цилиндр представителя НТ
-  description: Щегольской чёрный цилиндр ручной работы для представителя NanoTrasen. Выглядит дорого.
+  name: nt rep tophat
+  description: A fancy black tophat, handmade for the NanoTrasen Rep. It looks expensive.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/ntr_tophat.rsi
@@ -443,8 +443,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatNTREliteTophat
-  name: элитный цилиндр представителя НТ
-  description: Дорогой чёрный цилиндр. Золотое тиснение спереди с логотипом NanoTrasen, достойно представителя НТ.
+  name: nt rep elite tophat
+  description: An expensive looking black tophat. the gold embossing on the front shows the NanoTrasen logo, fitting for an NT rep.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/ntr_elite_tophat.rsi
@@ -463,8 +463,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatCCberet
-  name: берет ЦК
-  description: Зелёный берет, как любой другой, только зелёный, и вам его нельзя.
+  name: CentComm beret
+  description: A green beret, like any other beret but green and you can't have it.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/CC_beret.rsi
@@ -478,8 +478,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatCapCentcommCMD
-  name: кепка Центрального медицинского дивизиона
-  description: Светло-синяя кепка, слишком крутая для тебя, член экипажа.
+  name: Central Medical Division cap
+  description: A light blue cap, that's too cool for you crewmate.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommcapCMD.rsi
@@ -493,8 +493,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatCapCentcommCRD
-  name: кепка Центрального научного дивизиона
-  description: Светло-фиолетовая кепка, слишком крутая для тебя, член экипажа.
+  name: Central Research Division cap
+  description: A light purple cap, that's too cool for you crewmate.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommcapCRD.rsi
@@ -508,8 +508,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatCapCentcommCAD
-  name: кепка Центрального административного дивизиона
-  description: Синяя кепка, слишком крутая для тебя, член экипажа.
+  name: Central Administration Division cap
+  description: A blue cap, that's too cool for you crewmate.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommcapCAD.rsi
@@ -523,8 +523,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatCapCentcommCCD
-  name: кепка Центрального грузового дивизиона
-  description: Оранжевая кепка, слишком крутая для тебя, член экипажа.
+  name: Central Cargo Division cap
+  description: An orange cap, that's too cool for you crewmate.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommcapCCD.rsi
@@ -538,8 +538,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatCapCentcommCSOD
-  name: кепка Центрального дивизиона спецопераций
-  description: Розовая кепка, слишком крутая для тебя, член экипажа.
+  name: Central Special Operations Division cap
+  description: A pink cap, that's too cool for you crewmate.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommcapCSOD.rsi
@@ -553,8 +553,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatCapCentcommCID
-  name: кепка Центрального разведывательного дивизиона
-  description: Фиолетовая кепка, слишком крутая для тебя, член экипажа.
+  name: Central Intelligence Division cap
+  description: A purple cap, that's too cool for you crewmate.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommcapCID.rsi
@@ -568,8 +568,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatCapCentcommCSD
-  name: кепка Центрального дивизиона безопасности
-  description: Красная кепка, слишком крутая для тебя, член экипажа.
+  name: Central Security Division cap
+  description: A red cap, that's too cool for you crewmate.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommcapCSD.rsi
@@ -583,8 +583,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatCapCentcommCED
-  name: кепка Центрального инженерного дивизиона
-  description: Жёлтая кепка, слишком крутая для тебя, член экипажа.
+  name: Central Engineering Division cap
+  description: A yellow cap, that's too cool for you crewmate.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommcapCED.rsi
@@ -598,8 +598,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatBountyCentcommCMD
-  name: шляпа охотника за головами Центрального медицинского дивизиона
-  description: Шерифская шляпа в фирменных цветах Центрального медицинского дивизиона, один взгляд может заставить тайдера дважды подумать перед проникновением на брифинг.
+  name: Central Medical Division bounty hunter hat
+  description: A sheriff's hat in the signature Central Medical Division's colors, one look at this might make a tider think twice from sneaking into debrief.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommbountyCMD.rsi
@@ -613,8 +613,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatBountyCentcommCRD
-  name: шляпа охотника за головами Центрального научного дивизиона
-  description: Шерифская шляпа в фирменных цветах Центрального научного дивизиона, один взгляд может заставить тайдера дважды подумать перед проникновением на брифинг.
+  name: Central Research Division bounty hunter hat
+  description: A sheriff's hat in the signature Central Research Division's colors, one look at this might make a tider think twice from sneaking into debrief.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommbountyCRD.rsi
@@ -628,8 +628,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatBountyCentcommCAD
-  name: шляпа охотника за головами Центрального административного дивизиона
-  description: Шерифская шляпа в фирменных цветах Центрального административного дивизиона, один взгляд может заставить тайдера дважды подумать перед проникновением на брифинг.
+  name: Central Administration Division bounty hunter hat
+  description: A sheriff's hat in the signature Central Administration Division's colors, one look at this might make a tider think twice from sneaking into debrief.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommbountyCAD.rsi
@@ -643,8 +643,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatBountyCentcommCCD
-  name: шляпа охотника за головами Центрального грузового дивизиона
-  description: Шерифская шляпа в фирменных цветах Центрального грузового дивизиона, один взгляд может заставить тайдера дважды подумать перед проникновением на брифинг.
+  name: Central Cargo Division bounty hunter hat
+  description: A sheriff's hat in the signature Central Cargo Division's colors, one look at this might make a tider think twice from sneaking into debrief.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommbountyCCD.rsi
@@ -658,8 +658,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatBountyCentcommCSOD
-  name: шляпа охотника за головами Центрального дивизиона спецопераций
-  description: Шерифская шляпа в фирменных цветах Центрального дивизиона спецопераций, один взгляд может заставить тайдера дважды подумать перед проникновением на брифинг.
+  name: Central Special Operations Division bounty hunter hat
+  description: A sheriff's hat in the signature Central Special Operations Division's colors, one look at this might make a tider think twice from sneaking into debrief.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommbountyCSOD.rsi
@@ -673,8 +673,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatBountyCentcommCID
-  name: шляпа охотника за головами Центрального разведывательного дивизиона
-  description: Шерифская шляпа в фирменных цветах Центрального разведывательного дивизиона, один взгляд может заставить тайдера дважды подумать перед проникновением на брифинг.
+  name: Central Intelligence Division bounty hunter hat
+  description: A sheriff's hat in the signature Central Intelligence Division's colors, one look at this might make a tider think twice from sneaking into debrief.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommbountyCID.rsi
@@ -688,8 +688,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatBountyCentcommCSD
-  name: шляпа охотника за головами Центрального дивизиона безопасности
-  description: Шерифская шляпа в фирменных цветах Центрального дивизиона безопасности, один взгляд может заставить тайдера дважды подумать перед проникновением на брифинг.
+  name: Central Security Division bounty hunter hat
+  description: A sheriff's hat in the signature Central Security Division's colors, one look at this might make a tider think twice from sneaking into debrief.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommbountyCSD.rsi
@@ -703,8 +703,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatBountyCentcommCED
-  name: шляпа охотника за головами Центрального инженерного дивизиона
-  description: Шерифская шляпа в фирменных цветах Центрального инженерного дивизиона, один взгляд может заставить тайдера дважды подумать перед проникновением на брифинг.
+  name: Central Engineering Division bounty hunter hat
+  description: A sheriff's hat in the signature Central Engineering Division's colors, one look at this might make a tider think twice from sneaking into debrief.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommbountyCED.rsi
@@ -718,8 +718,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatBeretCentcommCMD
-  name: берет Центрального медицинского дивизиона
-  description: Светло-синий берет, как любой другой, вам его нельзя.
+  name: Central Medical Division beret
+  description: A light blue beret, like any other beret, you can't have it.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommberetCMD.rsi
@@ -733,8 +733,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatBeretCentcommCRD
-  name: берет Центрального научного дивизиона
-  description: Светло-фиолетовый берет, как любой другой, вам его нельзя.
+  name: Central Research Division beret
+  description: A light purple beret, like any other beret, you can't have it.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommberetCRD.rsi
@@ -748,8 +748,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatBeretCentcommCAD
-  name: берет Центрального административного дивизиона
-  description: Синий берет, как любой другой, вам его нельзя.
+  name: Central Administration Division beret
+  description: A blue beret, like any other beret, you can't have it.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommberetCAD.rsi
@@ -763,8 +763,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatBeretCentcommCCD
-  name: берет Центрального грузового дивизиона
-  description: Оранжевый берет, как любой другой, вам его нельзя.
+  name: Central Cargo Division beret
+  description: An orange beret, like any other beret, you can't have it.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommberetCCD.rsi
@@ -778,8 +778,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatBeretCentcommCSOD
-  name: берет Центрального дивизиона спецопераций
-  description: Розовый берет, как любой другой, вам его нельзя.
+  name: Central Special Operations Division beret
+  description: A pink beret, like any other beret, you can't have it.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommberetCSOD.rsi
@@ -793,8 +793,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatBeretCentcommCID
-  name: берет Центрального разведывательного дивизиона
-  description: Фиолетовый берет, как любой другой, вам его нельзя.
+  name: Central Intelligence Division beret
+  description: A purple beret, like any other beret, you can't have it.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommberetCID.rsi
@@ -808,8 +808,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatBeretCentcommCSD
-  name: берет Центрального дивизиона безопасности
-  description: Красный берет, как любой другой, вам его нельзя.
+  name: Central Security Division beret
+  description: A red beret, like any other beret, you can't have it.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommberetCSD.rsi
@@ -823,8 +823,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatBeretCentcommCED
-  name: берет Центрального инженерного дивизиона
-  description: Жёлтый берет, как любой другой, вам его нельзя.
+  name: Central Engineering Division beret
+  description: A yellow beret, like any other beret, you can't have it.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/centcommberetCED.rsi
@@ -838,8 +838,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCentcommContraband]
   id: ClothingHeadHatCCSheriffhat
-  name: шерифская шляпа центрального командования
-  description: Шерифская шляпа в фирменных цветах ЦК, один взгляд может заставить тайдера дважды подумать перед проникновением на брифинг.
+  name: central command sheriff's hat
+  description: A sheriff's hat in the signature CC colors, one look at this might make a tider think twice from sneaking into debrief.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/CC_Bounty_Hunter_hat.rsi
@@ -849,8 +849,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatBeretCargo
-  name: берет грузчика
-  description: Берет с эмблемой отдела карго. Доставляйте ящики со стилем.
+  name: cargo beret
+  description: A beret with the cargo department's insignia. Deliver crates in style.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/cargo_beret.rsi
@@ -868,8 +868,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatBeretCargoFormal
-  name: торжественный берет грузчика
-  description: Отличительный берет с эмблемой отдела карго. Для лучших из карго.
+  name: formal cargo beret
+  description: A distinguished beret with the cargo department's insignia. Reserved for cargo's finest.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/cargo_beret_formal.rsi
@@ -887,8 +887,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseSalvageContraband]
   id: ClothingHeadHatBeretSalvageMercBrown
-  name: коричневый берет утилизатора
-  description: Коричневый берет.
+  name: brown scrapper beret
+  description: A brown beret.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/salvage-brown.rsi
@@ -902,8 +902,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseSalvageContraband]
   id: ClothingHeadHatBeretSalvageMercGreen
-  name: зелёный берет утилизатора
-  description: Зелёный берет.
+  name: green scrapper beret
+  description: A green beret.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/salvage-green.rsi
@@ -917,8 +917,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseSalvageContraband]
   id: ClothingHeadHatBeretSalvageMercPurple
-  name: фиолетовый берет утилизатора
-  description: Фиолетовый берет.
+  name: purple scrapper beret
+  description: A purple beret.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/salvage-purple.rsi
@@ -932,8 +932,8 @@
 - type: entity
   parent: [BaseTSFContraband, ClothingHeadBase]
   id: ClothingHeadHatBeretTSF
-  name: берет ТСФ
-  description: Берет морпехов Транс-Солнечной Федерации.
+  name: tsf beret
+  description: A beret worn by marines of the Trans-Solar Federation.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/beret_tsf.rsi
@@ -943,8 +943,8 @@
 - type: entity
   parent: [BaseTSFContraband, ClothingHeadBase]
   id: ClothingHeadHatBeretTSFElite
-  name: берет MARSOC
-  description: Берет младших офицеров Командования специальных операций морпехов Транс-Солнечной Федерации.
+  name: MARSOC beret
+  description: A beret worn by junior officers of the Trans-Solar Federation's Marine Special Operations Command.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/beret_tsfelite.rsi
@@ -954,8 +954,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: RedRegaliaHat
-  name: красная парадная шляпа
-  description: Щегольская красная шляпа, какую носил бы мафиозо.
+  name: red regalia Hat
+  description: A fancy red hat like a mafiaoso would wear.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/red_regalia.rsi
@@ -965,8 +965,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseNanoTrasenContraband]
   id: ClothingHeadHatBeretNCTBlack
-  name: берет тренера НТ
-  description: Берет наставников и тренеров команды карьерного обучения. Этот чёрный!
+  name: nt career trainer's beret
+  description: A beret worn by the mentors and trainers of the Career Training Team. This one is black!
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/beret_nct_black.rsi
@@ -976,7 +976,7 @@
 - type: entity
   parent: ClothingHeadHatBeretNCTBlack
   id: ClothingHeadHatBeretNCTGreen
-  description: Берет наставников и тренеров команды карьерного обучения. Этот зелёный!
+  description: A beret worn by the mentors and trainers of the Career Training Team. This one is green!
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/beret_nct_green.rsi
@@ -986,8 +986,8 @@
 - type: entity
   parent: [ClothingHeadBaseSummer, BaseNanoTrasenContraband]
   id: ClothingHeadHatDrilltrainer
-  name: шляпа инструктора
-  description: Широкополая шляпа в духе сержанта-строевика, которую носят карьерные тренеры, чтобы нести знания и наставлять новичков с классическим стилем.
+  name: campaign hat
+  description: A wide-brimmed campaign hat with a drill sergeant feel, worn by Career Trainers to project knowledge and guide new employees with classic style.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/drilltrainer.rsi
@@ -997,8 +997,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseTSFContraband]
   id: ClothingHeadHatRetroOfficer
-  name: кепка офицера ТСФ
-  description: Фуражка правоохранительного дивизиона Транс-Солнечной Федерации. Этот миротворческий головной убор символизирует власть ТСФ в известном космосе.
+  name: tsf officer's cap
+  description: A peaked cap from the Trans Solar Federation's law enforcement division. This peacekeeping headgear symbolizes TSF authority across known space.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Hats/retro_officer_cap.rsi
@@ -1008,8 +1008,8 @@
 - type: entity
   parent: ClothingHeadHatWizard
   id: ClothingHeadHatWitchyHat
-  name: ведьмина шляпа
-  description: Ведьмина шляпа-вики-вики!
+  name: witchy hat
+  description: Wicky-wicky-witchy hat!
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Hats/witchyhat.rsi
@@ -1020,8 +1020,8 @@
 - type: entity
   parent: ClothingHeadHatRedwizard # Parents red since red wizard hat sprite base
   id: ClothingHeadHatYellowwizard
-  name: жёлтая шляпа волшебника
-  description: Странная жёлтая шляпа, явно принадлежащая могущественному магу.
+  name: yellow wizard hat
+  description: A strange-looking yellow hat that most certainly belongs to a powerful magic-user.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Hats/wizard_yellow.rsi
@@ -1031,8 +1031,8 @@
 - type: entity
   parent: ClothingHeadHatWizard # Parents blue since blue wizard hat sprite base
   id: ClothingHeadHatGreenwizard
-  name: зелёная шляпа волшебника
-  description: Странная зелёная шляпа, явно принадлежащая могущественному магу.
+  name: green wizard hat
+  description: A strange-looking green hat that most certainly belongs to a powerful magic-user.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Hats/wizard_green.rsi
@@ -1042,8 +1042,8 @@
 - type: entity
   parent: ClothingHeadHatWizard # Parents blue since blue wizard hat sprite base
   id: ClothingHeadHatPurplewizard
-  name: фиолетовая шляпа волшебника
-  description: Странная фиолетовая шляпа, явно принадлежащая могущественному магу.
+  name: purple wizard hat
+  description: A strange-looking purple hat that most certainly belongs to a powerful magic-user.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Hats/wizard_purple.rsi
@@ -1053,8 +1053,8 @@
 - type: entity
   parent: ClothingHeadHatWizard # Parents blue since blue wizard hat sprite base
   id: ClothingHeadHatOrangewizard
-  name: оранжевая шляпа волшебника
-  description: Странная оранжевая шляпа, явно принадлежащая могущественному магу.
+  name: orange wizard hat
+  description: A strange-looking orange hat that most certainly belongs to a powerful magic-user.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Hats/wizard_orange.rsi
@@ -1064,8 +1064,8 @@
 - type: entity
   parent: ClothingHeadHatWizardBase # Parents base since no hamster sprite
   id: ClothingHeadHatPeachwizard
-  name: персиковая шляпа волшебника
-  description: Странная персиковая шляпа, явно принадлежащая могущественному магу.
+  name: peach wizard hat
+  description: A strange-looking peach hat that most certainly belongs to a powerful magic-user.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Hats/wizard_peach.rsi
@@ -1081,8 +1081,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatBunnyGang
-  name: шляпа заячьей банды
-  description: Шляпа тайной группы наёмников-зайчиков.
+  name: Bunny Gang Hat
+  description: The hat of a secretive group of bunny mercenaries.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/bunnygang.rsi
@@ -1092,8 +1092,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatBeretPrison
-  name: тюремный берет
-  description: Наименее любимый головной убор преступников.
+  name: prison beret
+  description: A criminal's least favorite headwear.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Hats/beret_prison.rsi
@@ -1111,8 +1111,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatBeretGunnerySergeant
-  name: "берет сержанта-инструктора"
-  description: "Берет, который носит сержант-инструктор."
+  name: gunnery sergeant beret
+  description: A beret worn by the Gunnery Sergeant
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Hats/beret_gunnery_sergeant.rsi
@@ -1130,8 +1130,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatSergeantDrillHat
-  name: "строевая шляпа сержанта"
-  description: "Чтобы курсанты знали, кого бояться."
+  name: sergeant drill hat
+  description: So the cadets know who to fear
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Hats/sergeant_drill_hat.rsi
@@ -1149,8 +1149,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCommandContraband]
   id: ClothingHeadHatBeretCaptain
-  name: берет капитана
-  description: Тесный берет, от которого задумаешься, точно ли головная боль от экипажа.
+  name: captain's beret
+  description: A tight fitting beret that leaves you questioning if the headache is really from the crew.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/beret_captain.rsi
@@ -1166,8 +1166,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatPastelFrill
-  name: пастельный головной убор с рюшами
-  description: Милый розовый головной убор с оборками и кружевом.
+  name: pastel frill headpiece # Alternative Clothing Catalog
+  description: A pretty pink headpiece with frills and lace.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/pastel_frill_headpiece.rsi
@@ -1177,8 +1177,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatGothicFrill
-  name: готический головной убор с рюшами
-  description: Милый чёрный головной убор с оборками и кружевом.
+  name: gothic frill headpiece # Alternative Clothing Catalog
+  description: A pretty black headpiece with frills and lace.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/gothic_frill_headpiece.rsi
@@ -1188,8 +1188,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatFloppyBunny
-  name: висячие заячьи уши
-  description: Пара висячих заячьих ушей с пирсингом.
+  name: floppy bunny ears # Alternative Clothing Catalog
+  description: A pair of floppy bunny ears with piercings.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/floppy_bunny_ears_black.rsi
@@ -1199,8 +1199,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatFloppyBunnyWhite
-  name: белые висячие заячьи уши
-  description: Пара висячих заячьих ушей с пирсингом.
+  name: white floppy bunny ears # Alternative Clothing Catalog
+  description: A pair of floppy bunny ears with piercings.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/floppy_bunny_ears_white.rsi
@@ -1210,8 +1210,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatFroggyHat
-  name: лягушачья шапка
-  description: Лягушачья шляпа — лягушачья, шляпа. Что ещё сказать?
+  name: froggy hat # Alternative Clothing Catalog
+  description: A froggy hat - is froggy, is hat. What more is there to say?
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/froggy_hat.rsi
@@ -1221,8 +1221,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHatKittyHat
-  name: шапка с кошачьими ушками
-  description: Чёрная котошапка с болтающимися помпонами.
+  name: kitty hat # Alternative Clothing Catalog
+  description: A black cat hat, with dangly pom poms.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/kitty_hat.rsi
@@ -1232,8 +1232,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadLittleAngelEars
-  name: пернатые ушки маленького ангела
-  description: Пара ангельских перьевых ушек, сочетается с остальным набором!
+  name: little angel feathered ears # Alternative Clothing Catalog
+  description: A pair of angelic feathered ears, matches with the rest of the set!
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/little_angel_ears.rsi
@@ -1243,8 +1243,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadLittleDevilHorns
-  name: рожки маленького дьявола
-  description: Пара дьявольских рожек, сочетается с остальным набором!
+  name: little devil horns # Alternative Clothing Catalog
+  description: A pair of devilish horns, matches with the rest of the set!
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/little_devil_horns.rsi
@@ -1254,8 +1254,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseCommandContraband]
   id: ClothingHeadHatBeretRD
-  name: берет научного руководителя
-  description: Хороший берет, если бы не шрамы множества экспериментов.
+  name: research director's beret
+  description: A nice beret were it not tainted by the scars of many experiments.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/beret_rd.rsi
@@ -1271,8 +1271,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseNanoTrasenContraband]
   id: ClothingHeadHatBeretMagistrate
-  name: берет магистрата
-  description: Берет на случай, когда парик совсем не спасает.
+  name: magistrate's beret
+  description: A beret for when a wig really doesn't cut it.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/beret_magistrate.rsi
@@ -1288,8 +1288,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseNanoTrasenContraband]
   id: ClothingHeadHatBeretNTR
-  name: берет представителя НаноТрейзен
-  description: Украшенный берет, вручаемый лучшим бумажным работникам НТ.
+  name: NanoTrasen representative's beret
+  description: A decorated beret awarded to the best paperpushers in NT.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Hats/beret_ntr.rsi

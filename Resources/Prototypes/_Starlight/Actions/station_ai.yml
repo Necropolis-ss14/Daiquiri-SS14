@@ -3,8 +3,8 @@
 - type: entity
   parent: BaseMentalAction
   id: ActionStationAiOpenPDA
-  name: Открыть КПК
-  description: Открывает ваш личный цифровой помощник.
+  name: Open PDA
+  description: Opens your personal data assistant.
   components:
   - type: Action
     icon:
@@ -16,8 +16,8 @@
 - type: entity
   parent: BaseMentalAction
   id: ActionAIShunt
-  name: Перенос
-  description: Перенестись в корпус борга с установленным интерфейсом ИИ.
+  name: Shunt
+  description: Shunt into a borg chassis with a AI interface installed.
   components:
     - type: Action
       icon:
@@ -40,8 +40,8 @@
 - type: entity
   parent: BaseMentalAction
   id: ActionAIRemoteControl
-  name: Удалённое управление
-  description: Удалённо управлять переносным корпусом или интерфейсом, не переносясь в него.
+  name: Remote Control
+  description: Remotely control an entity without shunting into it.
   components:
     - type: Action
       useDelay: 1
@@ -61,8 +61,8 @@
 - type: entity
   parent: BaseMentalAction
   id: ActionAIUnShunt
-  name: Отмена переноса
-  description: Отключиться от корпуса/интерфейса, вернувшись в ядро.
+  name: UnShunt
+  description: Disengage from the chassis/interface returning to your core.
   components:
     - type: Action
       useDelay: 1
@@ -77,7 +77,7 @@
 - type: entity
   parent: BaseMentalAction
   id: ActionAIReconnectShunt
-  name: Переподключить шунт
+  name: Reconnect Shunt
   description: Reconnect to the last chassis or interface you shunted into.
   components:
     - type: Action
@@ -90,8 +90,8 @@
 - type: entity
   parent: BaseAction
   id: ActionAIWarp
-  name: Прыжок
-  description: Открыть список экипажа и локаций для перемещения.
+  name: Warp
+  description: Open a list of crew and locations to warp to.
   components:
     - type: Action
       priority: 3
@@ -105,7 +105,7 @@
 - type: entity
   parent: BaseAction
   id: ActionSurvCameraLights
-  name: Переключить подсветку камер
+  name: Toggle camera lights
   description: Enable surveillance camera lights near wherever you're viewing.
   components:
   - type: Action

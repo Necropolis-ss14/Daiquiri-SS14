@@ -1,7 +1,7 @@
 # Contraband
 - type: microwaveMealRecipe
   id: RecipeDreamingCake
-  name: Рецепт мечтательного торта
+  name: Broken-Dreams Cake Recipe
   result: FoodResomiCake
   time: 25
   reagents:
@@ -25,7 +25,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeBakedVulpkanin
-  name: Рецепт запечённого вульпакина
+  name: baked vulpkanin recipe
   result: FoodBakedVulpkaninPlate
   time: 15
   reagents:
@@ -39,7 +39,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeFoodFriedfelionoid
-  name: Рецепт фелионида по-кентуккийски
+  name: kentucky fried felionoid recipe
   result: FoodFriedfelionoid
   time: 10
   reagents:
@@ -65,7 +65,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeFoodFriedRodentia
-  name: Рецепт родентии по-кентуккийски
+  name: kentucky fried rodentia recipe
   result: FoodFriedRodentia
   time: 10
   reagents:
@@ -78,7 +78,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeFoodCookedlizard
-  name: Рецепт вулканического взрыва
+  name: Volcanic explosion recipe
   result: FoodCookedLizardPlate
   time: 20
   reagents:
@@ -106,7 +106,7 @@
 
 - type: deepFryingRecipe
   id: KFFAlternative
-  name: Фелионид по-кентуккийски
+  name: Kentucky Fried Felionoid
   result: FoodFriedfelionoid
   time: 30
   ingredient: MobFelionoid
@@ -114,7 +114,7 @@
 
 - type: deepFryingRecipe
   id: KFRAlternative
-  name: Родентия по-кентуккийски
+  name: Kentucky Fried Rodentia
   result: FoodFriedRodentia
   time: 30
   ingredient: MobRodentia
@@ -122,7 +122,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeFoodCookedShadekinCore
-  name: Рецепт спагетти из ядра
+  name: core spaghetti
   result: FoodCookedShadekinCore
   time: 10
   group: Pasta
@@ -133,7 +133,7 @@
 # a deliberately annoying recipe for a fairly dangerous dish:
 - type: microwaveMealRecipe
   id: RecipeStewSoupBlinding # yes the name is backward, this is consistent with the original
-  name: рецепт слепящего рагу
+  name: blinding stew recipe
   result: FoodSoupStewBlinding
   time: 29 # good luck getting this timing perfect
   deviceType: Stove
@@ -146,7 +146,7 @@
 # cake
 - type: microwaveMealRecipe
   id: RecipeMothCake
-  name: Рецепт хлопкового торта
+  name: cotton cake recipe
   result: FoodCottonCake
   time: 15
   group: Cake
@@ -155,7 +155,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeSpacemanCake
-  name: Рецепт торта космонавта
+  name: spaceman's cake recipe
   result: FoodCakeSpaceman
   time: 5
   group: Cake
@@ -167,7 +167,7 @@
 # pizza
 - type: microwaveMealRecipe
   id: RecipeNutribrickPizza
-  name: Рецепт нутрипиццы
+  name: nutribrick pizza recipe
   result: FoodPizzaNutribrick
   time: 30
   group: Pizza
@@ -179,7 +179,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeWrapperPizza
-  name: Рецепт пиццы в обёртке
+  name: wrapper pizza recipe
   result: FoodPizzaWrapper
   time: 30
   group: Pizza
@@ -192,7 +192,7 @@
 # misc
 - type: microwaveMealRecipe
   id: RecipeBeefStroganoff
-  name: Рецепт бефстроганова
+  name: beef stroganoff recipe
   result: FoodStroganoff
   time: 20
   group: Savory
@@ -210,7 +210,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeBeefStroganoffCookedCutlets
-  name: Рецепт бефстроганова с готовыми котлетами
+  name: beef stroganoff with cooked cutlets recipe
   result: FoodStroganoff
   time: 20
   group: Savory
@@ -228,7 +228,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeCharcuterie
-  name: Рецепт мясной нарезки
+  name: charcuterie recipe
   result: FoodCharcuterie
   time: 5
   group: Savory
@@ -240,7 +240,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeKhlahKalash
-  name: Рецепт хлав-калаш
+  name: khlav kalash recipe
   result: FoodMealKhlavKalash
   time: 5
   group: Savory
@@ -252,7 +252,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeHaggis
-  name: Рецепт хаггиса
+  name: haggis recipe
   result: FoodHaggis
   time: 15
   group: Savory
@@ -263,7 +263,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeBlackPudding
-  name: Рецепт кровяной колбасы
+  name: black pudding recipe
   result: FoodBlackPudding
   time: 15
   group: Savory
@@ -274,7 +274,7 @@
 
 - type: deepFryingRecipe
   id: TP14RecipePenguinNugget
-  name: tp14-deep-fry-recipe-penguin-nuggets
+  name: penguin nugget recipe
   result: FoodBakedNugget
   time: 20
   ingredient: FoodMeatPenguinCutlet
@@ -282,7 +282,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeEggBoiled
-  name: Рецепт варёного яйца
+  name: boiled egg recipe
   result: FoodEggBoiled
   time: 5
   group: Breakfast
@@ -292,7 +292,7 @@
 # Plain Donuts
 - type: deepFryingRecipe
   id: RecipeDonut
-  name: tp14-deep-fry-recipe-plain-donut
+  name: plain donut
   result: FoodDonutPlain
   time: 10
   ingredient: FoodDoughRope
@@ -300,7 +300,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeMeatDonut
-  name: Мясной пончик
+  name: meat donut
   result: FoodDonutMeat
   time: 5
   group: Dessert
@@ -310,7 +310,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutChocolate
-  name: Шоколадный пончик
+  name: chocolate donut
   result: FoodDonutChocolate
   time: 5
   group: Dessert
@@ -320,7 +320,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutApple
-  name: Яблочный пончик
+  name: apple donut
   result: FoodDonutApple
   time: 5
   group: Dessert
@@ -330,7 +330,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutBungo
-  name: Пончик бунго
+  name: bungo donut
   result: FoodDonutBungo
   time: 5
   group: Dessert
@@ -340,7 +340,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutBluePumpkin
-  name: Пончик с синей тыквой
+  name: blue pumpkin donut
   result: FoodDonutBluePumpkin
   time: 5
   group: Dessert
@@ -350,7 +350,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutPink
-  name: Розовый пончик
+  name: pink donut
   result: FoodDonutPink
   time: 5
   group: Dessert
@@ -361,7 +361,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutCaramel
-  name: Карамельный пончик
+  name: caramel donut
   result: FoodDonutCaramel
   time: 5
   group: Dessert
@@ -373,7 +373,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutSweetpea
-  name: Пончик с душистым горошком
+  name: sweetpea donut
   result: FoodDonutSweetpea
   time: 5
   group: Dessert
@@ -383,7 +383,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutSpaceman
-  name: Пончик-космонавт
+  name: spaceman donut
   result: FoodDonutSpaceman
   time: 5
   group: Dessert
@@ -394,7 +394,7 @@
 # Jelly Donuts
 - type: microwaveMealRecipe
   id: RecipeDonutJellyPlain
-  name: Пончик с джемом
+  name: jelly donut
   result: FoodDonutJellyPlain
   time: 5
   group: Dessert
@@ -404,7 +404,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutJellyApple
-  name: Яблочный пончик с джемом
+  name: apple jelly donut
   result: FoodDonutJellyApple
   time: 5
   group: Dessert
@@ -414,7 +414,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutJellyBungo
-  name: Пончик бунго с джемом
+  name: bungo jelly donut
   result: FoodDonutJellyBungo
   time: 5
   group: Dessert
@@ -424,7 +424,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutJellyBluePumpkin
-  name: Пончик с синей тыквой и джемом
+  name: blue pumpkin jelly donut
   result: FoodDonutJellyBluePumpkin
   time: 5
   group: Dessert
@@ -434,7 +434,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutJellyChocolate
-  name: Шоколадный пончик с джемом
+  name: chocolate jelly donut
   result: FoodDonutJellyChocolate
   time: 5
   group: Dessert
@@ -444,7 +444,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutJellySweetpea
-  name: Пончик с душистым горошком и джемом
+  name: sweetpea jelly donut
   result: FoodDonutJellySweetpea
   time: 5
   group: Dessert
@@ -454,7 +454,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutJellySpaceman
-  name: Пончик-космонавт с джемом
+  name: spaceman jelly donut
   result: FoodDonutJellySpaceman
   time: 5
   group: Dessert
@@ -464,7 +464,7 @@
 
 - type: microwaveMealRecipe # Kasern
   id: RecipeDonutJellyPink
-  name: Розовый пончик с джемом
+  name: pink jelly donut
   result: FoodDonutJellyPink
   time: 5
   group: Dessert
@@ -475,7 +475,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeDonutJellyCaramel
-  name: Карамельный пончик с джемом
+  name: caramel jelly donut
   result: FoodDonutJellyCaramel
   time: 5
   group: Dessert
@@ -488,7 +488,7 @@
 # candies
 - type: microwaveMealRecipe
   id: RecipeLollipopPlain
-  name: Рецепт обычного леденца
+  name: plain lollipop recipe
   result: FoodLollipopPlain
   time: 15
   reagents:
@@ -498,7 +498,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeLollipopSwirl
-  name: Рецепт витого леденца
+  name: swirl lollipop recipe
   result: FoodSnackSwirlLollipop
   time: 5
   group: Dessert
@@ -508,7 +508,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeHardCandy
-  name: Рецепт леденца
+  name: hard candy recipe
   result: FoodSnackHardCandyOpen
   time: 5
   deviceType: Oven
@@ -518,7 +518,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeCandyApple
-  name: Рецепт яблока в ириске
+  name: toffee apple recipe
   result: FoodSnackCandyApple
   time: 10
   group: Dessert
@@ -529,7 +529,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeVanillaIceCream
-  name: Ванильное мороженое
+  name: vanilla ice cream
   result: FoodVanillaIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -542,7 +542,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeChocolateIceCream
-  name: Шоколадное мороженое
+  name: chocolate ice cream
   result: FoodChocolateIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -555,7 +555,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeStrawberryIceCream
-  name: Клубничное мороженое
+  name: strawberry ice cream
   result: FoodStrawberryIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -568,7 +568,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeMintIceCream
-  name: Мятное мороженое с шоколадом
+  name: mint chocolate chip ice cream
   result: FoodMintChocolateIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -582,7 +582,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeCoffeeIceCream
-  name: Кофейное мороженое
+  name: coffee ice cream
   result: FoodCoffeeIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -595,7 +595,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeSnowcreamIceCream
-  name: Снежное мороженое
+  name: snowcream ice cream
   result: FoodSnowcreamIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -608,7 +608,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeSherbetIceCream
-  name: Мороженое-щербет
+  name: sherbet ice cream
   result: FoodSherbetIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -624,7 +624,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeBananaSplitIceCream
-  name: Мороженое банановый шплит
+  name: banana split ice cream
   result: FoodBananaSplitIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -639,7 +639,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeOrangeSwirlIceCream
-  name: Апельсиновое мороженое с завитком
+  name: orange swirl ice cream
   result: FoodOrangeSwirlIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -653,7 +653,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeBlueberryIceCream
-  name: Черничное мороженое
+  name: blueberry ice cream
   result: FoodBlueberryIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -667,7 +667,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeNeapolitanIceCream
-  name: Неаполитанское мороженое
+  name: neapolitan ice cream
   result: FoodNeapolitanIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -681,7 +681,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeSaltedCaramelIceCream
-  name: Мороженое с солёной карамелью
+  name: salted caramel ice cream
   result: FoodSaltedCaramelIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -695,7 +695,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeRockyRoadIceCream
-  name: Мороженое каменистая дорога
+  name: rocky road ice cream
   result: FoodRockyRoadIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -709,7 +709,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeMatchaIceCream
-  name: Мороженое с матчей
+  name: matcha ice cream
   result: FoodMatchaIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -722,7 +722,7 @@
 
 - type: microwaveMealRecipe
   id: RecipePistachioIceCream
-  name: Фисташковое мороженое
+  name: pistachio ice cream
   result: FoodPistachioIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -735,7 +735,7 @@
 
 - type: microwaveMealRecipe
   id: RecipePeanutButterIceCream
-  name: Мороженое с арахисовой пастой
+  name: peanut butter ice cream
   result: FoodPeanutButterIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -749,7 +749,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeCherryIceCream
-  name: Вишнёвое мороженое
+  name: cherry ice cream
   result: FoodCherryIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -762,7 +762,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeAppleCinnamonIceCream
-  name: Яблочное мороженое с корицей
+  name: apple cinnamon ice cream
   result: FoodAppleCinnamonIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -776,7 +776,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeGoldAppleCinnamonIceCream
-  name: Золотое яблочное мороженое с корицей
+  name: gold apple cinnamon ice cream
   result: FoodGoldAppleCinnamonIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -790,7 +790,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeHolyMelonIceCream
-  name: Мороженое со святой дыней
+  name: holy melon ice cream
   result: FoodHolyMelonIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -803,7 +803,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeRainbowHighIceCream
-  name: Радужное мороженое
+  name: rainbow high ice cream
   result: FoodRainbowHighIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -816,7 +816,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeMeatIceCream
-  name: Мясное мороженое
+  name: meat ice cream
   result: FoodMeatIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -829,7 +829,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeWehIceCream
-  name: Мороженое Вэх
+  name: weh ice cream
   result: FoodWehIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -843,7 +843,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeSpaceDragonIceCream
-  name: Мороженое с космическим драконом
+  name: space dragon ice cream
   result: FoodSpaceDragonIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -857,7 +857,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeSilkThreadIceCream
-  name: Мороженое с шёлковой нитью
+  name: silk thread ice cream
   result: FoodMothSilkIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -870,7 +870,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeInterdimensionalIceCream
-  name: Межпространственное мороженое Наполеон
+  name: interdimensional napoleon ice cream
   result: FoodDimensionalIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -884,7 +884,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeOmnizineIceCream
-  name: Мороженое с омнизином
+  name: omnizine ice cream
   result: FoodOmnizineIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -898,7 +898,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeMeanGirlIceCream
-  name: Мороженое плохой девчонки
+  name: mean girl ice cream
   result: FoodMeanGirlIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -913,7 +913,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeHewIceCream
-  name: Мороженое Хью
+  name: hew ice cream
   result: FoodHewIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -926,7 +926,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeFluffyBoyIceCream
-  name: Мороженое пушистика
+  name: fluffy boy ice cream
   result: FoodFluffyBoyIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -940,7 +940,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeLeaderIceCream
-  name: Лидерское мороженое
+  name: leader ice cream
   result: FoodLeaderIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -954,7 +954,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeTeslaIceCream
-  name: Мороженое Тесла
+  name: tesla ice cream
   result: FoodTeslaIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -969,7 +969,7 @@
 #dumplings
 - type: microwaveMealRecipe
   id: RecipePelmeni
-  name: пельмени
+  name: pelmeni
   result: FoodPelmeni
   time: 15
   group: Savory
@@ -984,7 +984,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeEmpanadas
-  name: эмпанадас
+  name: empanadas
   result: FoodEmpanadas
   time: 15
   group: Savory
@@ -997,7 +997,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeCrabRangoons
-  name: Крабовые рангуны
+  name: crab rangoons
   result: FoodCrabRangoons
   time: 15
   group: Savory
@@ -1011,7 +1011,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeKarelianPastries
-  name: Карельские пирожки
+  name: karelian pastries
   result: FoodKarelianPastries
   time: 15
   group: Savory
@@ -1026,7 +1026,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeBananaIceCream
-  name: Банановое мороженое
+  name: banana ice cream
   result: FoodBananaIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -1039,7 +1039,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeClownIceCream
-  name: Клоунское мороженое
+  name: clown ice cream
   result: FoodClownIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -1053,7 +1053,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeCoconutIceCream
-  name: Кокосовое мороженое
+  name: coconut ice cream
   result: FoodCoconutIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -1066,7 +1066,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeIanIceCream
-  name: Мороженое Яна
+  name: ian ice cream
   result: FoodIanIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -1080,7 +1080,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeNTIceCream
-  name: Мороженое НаноТрейзен
+  name: NanoTrasen ice cream
   result: FoodNTIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -1095,7 +1095,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeNTMarineIceCream
-  name: Мороженое морпеха НаноТрейзен
+  name: NanoTrasen marine ice cream
   result: FoodNTMarineIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -1110,7 +1110,7 @@
 
 - type: microwaveMealRecipe
   id: RecipePineappleIceCream
-  name: Ананасовое мороженое
+  name: pineapple ice cream
   result: FoodPineappleIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -1123,7 +1123,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeRisingSunIceCream
-  name: Мороженое восходящего солнца
+  name: rising sun ice cream
   result: FoodRisingSunIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -1138,7 +1138,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeRockyOreIceCream
-  name: Мороженое с рудой
+  name: rocky ore ice cream
   result: FoodRockyOreIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -1152,7 +1152,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeStunBatonIceCream
-  name: Мороженое-дубинка
+  name: stun baton ice cream
   result: FoodStunBatonIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -1166,7 +1166,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeSyndieLandIceCream
-  name: Мороженое Синдиленда
+  name: syndie-land ice cream
   result: FoodSyndieLandIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -1181,7 +1181,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeTiramisuIceCream
-  name: Тирамису-мороженое
+  name: tiramisu ice cream
   result: FoodTiramisuIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -1196,7 +1196,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeUraniumIceCream
-  name: Урановое мороженое
+  name: uranium ice cream
   result: FoodUraniumIceCream
   deviceType: IceCreamMaker
   time: 5
@@ -1209,7 +1209,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeVoxIceCream
-  name: Мороженое воксов
+  name: vox ice cream
   result: FoodVoxIceCream
   deviceType: IceCreamMaker
   time: 5

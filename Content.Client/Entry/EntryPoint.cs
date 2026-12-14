@@ -87,7 +87,7 @@ namespace Content.Client.Entry
         [Dependency] private INullLinkPlayerRolesManager _nullLinkPlayerRolesManager = default!; //NullLink
         [Dependency] private INullLinkPlayerResourcesManager _nullLinkResourcesManager = default!; //NullLink
         [Dependency] private ISharedNullLinkPlayerRolesReqManager _sharedNullLinkPlayer = default!; //NullLink
-[Dependency] private ClientFeedbackManager _feedbackManager = null!;
+        [Dependency] private ClientFeedbackManager _feedbackManager = null!;
         #region Starlight
         [Dependency] private PreWrittenDocumentManager _documentManager = default!;
         [Dependency] private IClientAchievementManager _achievementManager = default!;
@@ -218,9 +218,11 @@ namespace Content.Client.Entry
             _sharedNullLinkPlayer.Initialize();
             // NullLink end
 
+// Starlight-start
             _achievementManager.Initialize();
             _graphicsQuality.Initialize();
             _vinylGrants.Initialize();
+            // Starlight-end
 
             // Disable engine-default viewport since we use our own custom viewport control.
             _userInterfaceManager.MainViewport.Visible = false;

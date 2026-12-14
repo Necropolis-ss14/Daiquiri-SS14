@@ -117,9 +117,6 @@ public abstract partial class SharedStasisFrozenSystem : EntitySystem
         args.Cancel();
     }
 
-    /// <summary>
-    /// Updates the entity's movement state.
-    /// </summary>
     private void OnShutdown(Entity<StasisFrozenComponent> ent, ref ComponentShutdown args)
         => _blocker.UpdateCanMove(ent);
 

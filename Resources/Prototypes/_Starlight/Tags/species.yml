@@ -24,7 +24,13 @@
   id: Elf
 
 - type: Tag
+  id: Felinid
+
+- type: Tag
   id: Felionoid
+
+- type: Tag
+  id: IPC
 
 - type: Tag
   id: Lagomorph
@@ -49,6 +55,3 @@
 
 - type: Tag
   id: XenoEmotes
-
-- type: Tag
-  id: Felinid
