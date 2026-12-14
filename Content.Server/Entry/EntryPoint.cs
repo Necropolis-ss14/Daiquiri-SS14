@@ -102,6 +102,7 @@ namespace Content.Server.Entry
         [Dependency] private ISharedNullLinkPlayerRolesReqManager _sharedNullLinkPlayerRolesReq = default!;
         [Dependency] private INullLinkEventBusManager _nullLinkEventBus = default!;
         [Dependency] private INullLinkPlayerManager _nullLinkPlayerManager = default!;
+        [Dependency] private ISharedNullLinkPlayerResourcesManager _nullLinkResources = default!;
 #endregion Nulllink
         [Dependency] private ServerFeedbackManager _feedbackManager = null!;
         private DiscordOnlineStatusSystem _discordOnlineStatus = default!;
@@ -213,6 +214,7 @@ namespace Content.Server.Entry
             _sharedNullLinkPlayerRolesReq.Initialize();
             _nullLinkEventBus.Initialize();
             _nullLinkPlayerManager.Initialize();
+            _nullLinkResources.Initialize();
             // NullLink end
         }
 

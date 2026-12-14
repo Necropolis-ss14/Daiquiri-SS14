@@ -22,4 +22,7 @@ public sealed partial class StarlightCCVars
 
     public static readonly CVarDef<string> DiscordAdminAutoLogWebhook =
         CVarDef.Create("discord.admin_autolog", string.Empty, CVar.SERVERONLY);
+
+    public static readonly CVarDef<string> DiscordCreditsWebhook =
+        CVarDef.Create("discord.credits_webhook", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL);
 }

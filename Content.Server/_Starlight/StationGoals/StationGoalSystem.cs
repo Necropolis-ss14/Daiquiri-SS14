@@ -465,7 +465,7 @@ public sealed partial class StationGoalSystem : EntitySystem
                 || !departments.Any(d => d.Roles.Contains(job.Value)))
                 continue;
 
-            if (!_playerResources.TryUpdateResource(session, "credits", goal.PersonalReward))
+            if (!_playerResources.TryUpdateResource(session, "credits", goal.PersonalReward, source: "Награда за цель станции"))
                 continue;
 
             var message = Loc.GetString("station-goal-reward-message", ("amount", goal.PersonalReward), ("goal", name));

@@ -14,7 +14,7 @@ public sealed partial class DamnationActionDeductCredits : DamnationAction
         if (!_playerResources.TryGetResource(victim.Owner, "credits", out var balance) || balance < Amount || balance < 0)
             return false;
 
-        return _playerResources.TryUpdateResource(victim.Owner, "credits", -Amount);
+        return _playerResources.TryUpdateResource(victim.Owner, "credits", -Amount, source: "Дьявол (списание)");
     }
 
     public override void ResolveIoC()

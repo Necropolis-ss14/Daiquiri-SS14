@@ -5838,7 +5838,9 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
             });
             row.AddChild(new Label
             {
-                Text = entry.Name,
+                Text = isAdmin && !string.Equals(entry.Name, entry.CKey, StringComparison.OrdinalIgnoreCase)
+                    ? $"{entry.Name} ({entry.CKey})"
+                    : entry.Name,
                 HorizontalExpand = true,
                 FontOverride = _smallPixelFont,
                 FontColorOverride = string.Equals(entry.CKey, current, StringComparison.OrdinalIgnoreCase)

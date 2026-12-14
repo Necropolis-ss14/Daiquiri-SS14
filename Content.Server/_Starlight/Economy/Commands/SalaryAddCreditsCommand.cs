@@ -31,7 +31,7 @@ public sealed partial class SalaryAddCreditsCommand : LocalizedEntityCommands
             return;
         }
 
-        if (!_resources.TryUpdateResource(player, "credits", amount))
+        if (!_resources.TryUpdateResource(player, "credits", amount, source: "Админ-начисление"))
         {
             shell.WriteError($"Could not update credits for {player.Name}.");
             return;

@@ -242,7 +242,7 @@ namespace Content.Server.VendingMachines
                 {
                     if (_playerResources.TryGetResource(buyerUid, "credits", out var balance) && balance >= price) // Double-check sufficient funds
                     {
-                        _playerResources.TryUpdateResource(buyerUid, "credits", -price);
+                        _playerResources.TryUpdateResource(buyerUid, "credits", -price, source: "Покупка в торговом автомате");
                         vendComponent.DebitApplied = true;
                         Popup.PopupEntity(Loc.GetString("vending-machine-debited", ("price", price), ("balance", balance -= price)), uid, buyerUid);
                         SendBalanceUpdate(uid, buyerUid, (int)(balance -= price)!);

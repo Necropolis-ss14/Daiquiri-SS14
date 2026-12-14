@@ -34,7 +34,7 @@ public abstract partial class SharedBorgSwitchableTypeSystem
                 if (!_playerResources.TryGetResource(ent.Owner, "credits", out var balance) || balance < subtype.Price)
                     return false;
 
-                _playerResources.TryUpdateResource(ent.Owner, "credits", -subtype.Price.Value);
+                _playerResources.TryUpdateResource(ent.Owner, "credits", -subtype.Price.Value, source: "Смена типа борга");
             }
         }
 

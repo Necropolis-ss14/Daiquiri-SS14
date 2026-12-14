@@ -102,7 +102,7 @@ public sealed partial class ColdBerriesCartridgeSystem : EntitySystem
             return;
         }
 
-        if (!_playerResources.TryUpdateResource(session, CreditsResource, -product.Price))
+        if (!_playerResources.TryUpdateResource(session, CreditsResource, -product.Price, source: "Покупка ColdBerries"))
         {
             SendState(loader, session, false, "coldberries-error-insufficient");
             return;
@@ -145,7 +145,7 @@ public sealed partial class ColdBerriesCartridgeSystem : EntitySystem
             QueueDel(parcel);
             QueueDel(item);
 
-            _playerResources.TryUpdateResource(session, CreditsResource, product.Price);
+            _playerResources.TryUpdateResource(session, CreditsResource, product.Price, source: "Возврат ColdBerries");
             SendState(loader, session, false, "coldberries-error-unavailable");
             return;
         }

@@ -32,7 +32,7 @@ public abstract partial class SharedStasisFrozenSystem : EntitySystem
         SubscribeLocalEvent<StasisFrozenComponent, ThrowAttemptEvent>(OnCancellableAttempt);
         SubscribeLocalEvent<StasisFrozenComponent, InteractionAttemptEvent>(OnInteractAttempt);
         SubscribeLocalEvent<StasisFrozenComponent, ComponentStartup>(OnStartup);
-        SubscribeLocalEvent<StasisFrozenComponent, ComponentShutdown>(UpdateCanMove);
+        SubscribeLocalEvent<StasisFrozenComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<StasisFrozenComponent, UpdateCanMoveEvent>(OnUpdateCanMove);
         SubscribeLocalEvent<StasisFrozenComponent, PullAttemptEvent>(OnPullAttempt);
         SubscribeLocalEvent<StasisFrozenComponent, AttackAttemptEvent>(OnCancellableAttempt);
@@ -120,6 +120,9 @@ public abstract partial class SharedStasisFrozenSystem : EntitySystem
     /// <summary>
     /// Updates the entity's movement state.
     /// </summary>
+    private void OnShutdown(Entity<StasisFrozenComponent> ent, ref ComponentShutdown args)
+        => _blocker.UpdateCanMove(ent);
+
     private void UpdateCanMove(EntityUid uid, StasisFrozenComponent component, EntityEventArgs args)
     {
         _blocker.UpdateCanMove(uid);

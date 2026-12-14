@@ -1,3 +1,5 @@
+using System.IO;
+using System.Text.Json;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.CartridgeLoader;
@@ -5,7 +7,10 @@ using Content.Shared._Daiquiri.CartridgeLoader.Cartridges;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.Database;
 using Robust.Server.Player;
+using Robust.Shared.ContentPack;
+using Robust.Shared.Log;
 using Robust.Shared.Player;
+using Robust.Shared.Utility;
 
 namespace Content.Server._Daiquiri.CartridgeLoader.Cartridges;
 
@@ -17,6 +22,23 @@ public sealed partial class SnakeCartridgeSystem : EntitySystem
     [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private IAdminManager _adminManager = default!;
     [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private IResourceManager _res = default!;
+
+    private static readonly ISawmill Sawmill = Logger.GetSawmill("snakehub");
+    private static readonly ResPath SnakeSavePath = new("/snakehub.json");
+
+    private sealed class SnakeSaveDto
+    {
+        public List<SnakeScoreDto> Scores { get; set; } = new();
+        public Dictionary<string, string> Names { get; set; } = new();
+    }
+
+    private sealed class SnakeScoreDto
+    {
+        public string CKey { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
+        public int Score { get; set; }
+    }
 
     private static readonly List<SnakeScoreEntry> Scores = new()
     {
@@ -33,6 +55,7 @@ public sealed partial class SnakeCartridgeSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+        LoadScores();
         SubscribeLocalEvent<SnakeCartridgeComponent, CartridgeMessageEvent>(OnUiMessage);
     }
 
@@ -86,6 +109,7 @@ public sealed partial class SnakeCartridgeSystem : EntitySystem
 
             _adminLogger.Add(LogType.Action, LogImpact.Low,
                 $"{ToPrettyString(actor)} set SnakeHub score {score} ({session.Name}, name: {name})");
+            SaveScores();
         }
 
         SendState(loader, session);
@@ -100,6 +124,7 @@ public sealed partial class SnakeCartridgeSystem : EntitySystem
         if (index >= 0)
             Scores[index] = new SnakeScoreEntry(session.Name, name, Scores[index].Score);
 
+        SaveScores();
         SendState(loader, session);
     }
 
@@ -117,6 +142,7 @@ public sealed partial class SnakeCartridgeSystem : EntitySystem
 
         var removed = Scores[index];
         Scores.RemoveAt(index);
+        SaveScores();
         _adminLogger.Add(LogType.Action, LogImpact.Low,
             $"{ToPrettyString(actor)} deleted SnakeHub score {removed.CKey}: {removed.Score}");
         SendState(loader, session);
@@ -140,5 +166,55 @@ public sealed partial class SnakeCartridgeSystem : EntitySystem
         if (name.Length > MaxNameLength)
             name = name[..MaxNameLength];
         return name;
+    }
+
+    private void LoadScores()
+    {
+        try
+        {
+            if (!_res.UserData.Exists(SnakeSavePath))
+                return;
+
+            using var stream = _res.UserData.Open(SnakeSavePath, FileMode.Open, FileAccess.Read, FileShare.Read);
+            using var reader = new StreamReader(stream);
+            var saved = JsonSerializer.Deserialize<SnakeSaveDto>(reader.ReadToEnd());
+            if (saved == null)
+                return;
+
+            Scores.Clear();
+            foreach (var dto in saved.Scores)
+                Scores.Add(new SnakeScoreEntry(dto.CKey, dto.Name, dto.Score));
+            Scores.Sort((a, b) => b.Score.CompareTo(a.Score));
+
+            Names.Clear();
+            foreach (var (ckey, name) in saved.Names)
+                Names[ckey] = name;
+
+            Sawmill.Info($"Loaded SnakeHub scores ({Scores.Count}).");
+        }
+        catch (Exception e)
+        {
+            Sawmill.Error($"Failed to load SnakeHub scores: {e}");
+        }
+    }
+
+    private void SaveScores()
+    {
+        try
+        {
+            var dto = new SnakeSaveDto();
+            foreach (var entry in Scores)
+                dto.Scores.Add(new SnakeScoreDto { CKey = entry.CKey, Name = entry.Name, Score = entry.Score });
+            foreach (var (ckey, name) in Names)
+                dto.Names[ckey] = name;
+
+            using var stream = _res.UserData.Open(SnakeSavePath, FileMode.Create, FileAccess.Write, FileShare.None);
+            using var writer = new StreamWriter(stream);
+            writer.Write(JsonSerializer.Serialize(dto, new JsonSerializerOptions { WriteIndented = true }));
+        }
+        catch (Exception e)
+        {
+            Sawmill.Error($"Failed to save SnakeHub scores: {e}");
+        }
     }
 }

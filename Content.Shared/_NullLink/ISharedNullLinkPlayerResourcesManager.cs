@@ -13,9 +13,9 @@ public interface ISharedNullLinkPlayerResourcesManager
 
     bool TrySetResource(ICommonSession session, string id, double value, bool skipNullLink = false);
 
-    bool TryUpdateResource(EntityUid uid, string id, double value, bool skipNullLink = false);
+    bool TryUpdateResource(EntityUid uid, string id, double value, bool skipNullLink = false, string source = "");
 
-    bool TryUpdateResource(ICommonSession session, string id, double value, bool skipNullLink = false);
+    bool TryUpdateResource(ICommonSession session, string id, double value, bool skipNullLink = false, string source = "");
 
     bool TrySetResources(EntityUid uid, Dictionary<string, double> value);
 
