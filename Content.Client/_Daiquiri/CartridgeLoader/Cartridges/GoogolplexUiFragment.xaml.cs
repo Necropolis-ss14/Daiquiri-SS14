@@ -183,7 +183,8 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
 
     private static readonly string[] StarWayColumnHeaders = { "Отделы", "Службы", "Станция" };
 
-    private const int SnakeGridSize = 16;
+    private const int SnakeGridWidth = 36;
+    private const int SnakeGridHeight = 16;
     private const int SnakeCellSize = 13;
     private const int SnakeBaseTickMs = 180;
     private const int SnakeMinTickMs = 80;
@@ -199,7 +200,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
     private LineEdit _snakeNameInput = null!;
     private Button _snakeStartButton = null!;
     private BoxContainer _snakeLeaderboard = null!;
-    private readonly PanelContainer[,] _snakeCells = new PanelContainer[SnakeGridSize, SnakeGridSize];
+    private readonly PanelContainer[,] _snakeCells = new PanelContainer[SnakeGridWidth, SnakeGridHeight];
     private readonly List<(int X, int Y)> _snakeBody = new();
     private (int X, int Y) _snakeDir = (1, 0);
     private (int X, int Y) _snakePendingDir = (1, 0);
@@ -5301,15 +5302,15 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
 
         _snakeGrid = new GridContainer
         {
-            Columns = SnakeGridSize,
+            Columns = SnakeGridWidth,
             HSeparationOverride = 0,
             VSeparationOverride = 0,
             Margin = new Thickness(4),
         };
 
-        for (var y = 0; y < SnakeGridSize; y++)
+        for (var y = 0; y < SnakeGridHeight; y++)
         {
-            for (var x = 0; x < SnakeGridSize; x++)
+            for (var x = 0; x < SnakeGridWidth; x++)
             {
                 var cell = new PanelContainer
                 {
@@ -5609,8 +5610,8 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         _snakePaused = false;
         _snakeScore = 0;
         _snakeBody.Clear();
-        var cx = SnakeGridSize / 2;
-        var cy = SnakeGridSize / 2;
+        var cx = SnakeGridWidth / 2;
+        var cy = SnakeGridHeight / 2;
         for (var i = 0; i < 4; i++)
             _snakeBody.Add((cx - i, cy));
         _snakeDir = (1, 0);
@@ -5631,8 +5632,8 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         _snakePaused = false;
         _snakeScore = 0;
         _snakeBody.Clear();
-        var cx = SnakeGridSize / 2;
-        var cy = SnakeGridSize / 2;
+        var cx = SnakeGridWidth / 2;
+        var cy = SnakeGridHeight / 2;
         for (var i = 0; i < 4; i++)
             _snakeBody.Add((cx - i, cy));
         _snakeDir = (1, 0);
@@ -5648,7 +5649,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
     {
         for (var attempt = 0; attempt < 1000; attempt++)
         {
-            _snakeFood = (_snakeRandom.Next(SnakeGridSize), _snakeRandom.Next(SnakeGridSize));
+            _snakeFood = (_snakeRandom.Next(SnakeGridWidth), _snakeRandom.Next(SnakeGridHeight));
             if (!_snakeBody.Contains(_snakeFood))
                 return;
         }
@@ -5779,9 +5780,9 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
 
     private void RenderSnake()
     {
-        for (var y = 0; y < SnakeGridSize; y++)
+        for (var y = 0; y < SnakeGridHeight; y++)
         {
-            for (var x = 0; x < SnakeGridSize; x++)
+            for (var x = 0; x < SnakeGridWidth; x++)
                 _snakeCells[x, y].PanelOverride = (x + y) % 2 == 0 ? _snakeEmptyA : _snakeEmptyB;
         }
 
@@ -5884,7 +5885,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
 
     private static bool SnakeInBounds((int X, int Y) cell)
     {
-        return cell.X >= 0 && cell.X < SnakeGridSize && cell.Y >= 0 && cell.Y < SnakeGridSize;
+        return cell.X >= 0 && cell.X < SnakeGridWidth && cell.Y >= 0 && cell.Y < SnakeGridHeight;
     }
 
     private void AddSnakeSiteEntry()
