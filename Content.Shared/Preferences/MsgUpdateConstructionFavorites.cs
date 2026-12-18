@@ -11,6 +11,8 @@ namespace Content.Shared.Preferences;
 /// </summary>
 public sealed class MsgUpdateConstructionFavorites : NetMessage
 {
+    private const int MaxFavorites = 4096;
+
     public override MsgGroups MsgGroup => MsgGroups.Command;
 
     public List<ProtoId<ConstructionPrototype>> Favorites = [];
@@ -18,10 +20,17 @@ public sealed class MsgUpdateConstructionFavorites : NetMessage
     public override void ReadFromBuffer(NetIncomingMessage buffer, IRobustSerializer serializer)
     {
         var length = buffer.ReadVariableInt32();
+        if (length < 0 || length > MaxFavorites)
+            throw new InvalidOperationException($"Invalid construction favorites count: {length}");
+
         Favorites.Clear();
         for (var i = 0; i < length; i++)
         {
-            Favorites.Add(new ProtoId<ConstructionPrototype>(buffer.ReadString()));
+            var favorite = buffer.ReadString();
+            if (string.IsNullOrEmpty(favorite))
+                throw new InvalidOperationException("Invalid construction favorite prototype id.");
+
+            Favorites.Add(new ProtoId<ConstructionPrototype>(favorite));
         }
     }
 

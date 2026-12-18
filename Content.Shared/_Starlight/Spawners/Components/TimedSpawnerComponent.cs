@@ -56,6 +56,9 @@ public sealed partial class TimedSpawnerComponent : Component, ISerializationHoo
     {
         if (MinimumEntitiesSpawned > MaximumEntitiesSpawned)
             throw new ArgumentException("MaximumEntitiesSpawned can't be lower than MinimumEntitiesSpawned!");
+
+        if (IntervalSeconds <= TimeSpan.Zero)
+            IntervalSeconds = TimeSpan.FromSeconds(60);
     }
 
     /// <summary>
