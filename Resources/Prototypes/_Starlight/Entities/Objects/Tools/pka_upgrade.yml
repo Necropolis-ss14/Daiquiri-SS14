@@ -20,10 +20,10 @@
   - type: GunUpgradeDamage
     damage:
       types:
-        Slash: 5
-        Piercing: 5
+        Slash: 10
+        Piercing: 10
   - type: GunUpgradeFireRate
-    coefficient: .7
+    coefficient: .8
 
 - type: entity
   id: PKAUpgradeDamageStruct
@@ -46,8 +46,7 @@
   - type: GunUpgradeDamage
     damageMultiplier:
       types:
-        Blunt: 0.25
-        Structural: 2.5
+        Structural: 4
   - type: GunUpgradeFireRate
     coefficient: .7
 
@@ -72,14 +71,11 @@
   - type: GunUpgradeDamage
     damage:
       types:
-        Caustic: 8
-        Structural: 5
+        Caustic: 15
     damageMultiplier:
       types:
-        Blunt: 0.15
+        Structural: 1.5
   - type: GunUpgradeSpeed
-    coefficient: .7
-  - type: GunUpgradeFireRate
     coefficient: .7
 
 - type: entity
@@ -184,12 +180,7 @@
   - type: GunUpgradeFireRate
     coefficient: 3
   - type: GunUpgradeSpeed
-    coefficient: .9
-  - type: GunUpgradeDamage
-    damageMultiplier:
-      types:
-        Blunt: 0.9
-        Structural: .9
+    coefficient: .8
 
 - type: entity
   id: PKAUpgradeFireRateAdv
