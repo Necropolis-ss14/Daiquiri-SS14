@@ -225,6 +225,12 @@ namespace Content.Server.Connection
                 return;
             }
 
+            if (!rateExempt && PerUserRateLimitDeny(e.UserId) is { } userReason)
+            {
+                e.Deny(new NetDenyReason(userReason, new Dictionary<string, object>()));
+                return;
+            }
+
             // starlight end
             var deny = await ShouldDeny(e, addr); // Starlight
             var userId = e.UserId;
