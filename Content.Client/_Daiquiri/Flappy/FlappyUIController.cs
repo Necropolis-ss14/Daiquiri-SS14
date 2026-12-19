@@ -47,7 +47,7 @@ public sealed partial class FlappyUIController : UIController
     public void ShowGame(int gameId, float durationSeconds, float startDelaySeconds, Action<int, bool> onScore)
     {
         CloseGame();
-        var popup = new FlappyPopup(gameId, durationSeconds, startDelaySeconds, onScore);
+        var popup = new FlappyPopup(gameId, durationSeconds, startDelaySeconds, onScore, CloseGame);
         _popup = popup;
 
         var container = _popupContainer;

@@ -24,7 +24,7 @@ public sealed class FlappyPopup : Control
     private readonly Label _timeLeftText;
     private readonly ProgressBar _timeBar;
 
-    public FlappyPopup(int gameId, float durationSeconds, float startDelaySeconds, Action<int, bool> onScore)
+    public FlappyPopup(int gameId, float durationSeconds, float startDelaySeconds, Action<int, bool> onScore, Action onClose)
     {
         GameId = gameId;
         MinWidth = 300;
@@ -42,10 +42,24 @@ public sealed class FlappyPopup : Control
         };
         AddChild(root);
 
-        root.AddChild(new Label
+        var titleRow = new BoxContainer
+        {
+            Orientation = BoxContainer.LayoutOrientation.Horizontal,
+        };
+        var title = new Label
         {
             Text = Loc.GetString("flappy-window-title"),
-        });
+            HorizontalExpand = true,
+        };
+        var closeButton = new TextureButton
+        {
+            StyleClasses = { "windowCloseButton" },
+            VerticalAlignment = VAlignment.Center,
+        };
+        closeButton.OnPressed += _ => onClose();
+        titleRow.AddChild(title);
+        titleRow.AddChild(closeButton);
+        root.AddChild(titleRow);
 
         _board = new FlappyBoardControl(durationSeconds, startDelaySeconds, onScore)
         {
@@ -170,7 +184,6 @@ public sealed class FlappyBoardControl : Control
     private enum BoardState
     {
         Countdown,
-        Ready,
         Playing,
         Dying,
         GameOver,
@@ -255,7 +268,7 @@ public sealed class FlappyBoardControl : Control
             if (_countdown > 0f)
                 return;
             _countdown = 0f;
-            _state = BoardState.Ready;
+            StartRun();
             return;
         }
 
@@ -264,13 +277,6 @@ public sealed class FlappyBoardControl : Control
         {
             TimeLeft = 0f;
             FinishTimeUp();
-            return;
-        }
-
-        if (_state == BoardState.Ready)
-        {
-            _birdY = BoardHeight * 0.42f + MathF.Sin(_elapsed * 4f) * 6f;
-            _birdAngle = 0f;
             return;
         }
 
@@ -420,14 +426,6 @@ public sealed class FlappyBoardControl : Control
 
     private void Tap()
     {
-        if (_state is BoardState.Countdown or BoardState.Ready)
-        {
-            _countdown = 0f;
-            StartRun();
-            Flap();
-            return;
-        }
-
         if (_state == BoardState.Playing)
         {
             Flap();
@@ -718,14 +716,7 @@ public sealed class FlappyBoardControl : Control
             DrawCenteredText(handle, _bigFont, "GET READY", width / 2f, 104f, 1f, Color.White, PipeOutline);
             var seconds = (int) Math.Ceiling(Math.Max(0f, _countdown));
             DrawCenteredText(handle, _midFont, $"STARTING IN {seconds}", width / 2f, 138f, 1f, Color.White, PipeOutline);
-            DrawCenteredText(handle, _smallFont, "SPACE / CLICK", width / 2f, groundY - 36f, 1f, Color.White, PipeOutline);
-        }
-        else if (_state == BoardState.Ready)
-        {
-            DrawCenteredText(handle, _bigFont, "GET READY", width / 2f, 104f, 1f, Color.White, PipeOutline);
-            var pulse = 0.65f + 0.35f * MathF.Sin(_elapsed * 6f);
-            DrawCenteredText(handle, _midFont, "TAP TO START", width / 2f, 138f, 1f, Color.White.WithAlpha(pulse), PipeOutline);
-            DrawCenteredText(handle, _smallFont, "SPACE / CLICK", width / 2f, groundY - 36f, 1f, Color.White, PipeOutline);
+            DrawCenteredText(handle, _smallFont, "PLEASE WAIT", width / 2f, groundY - 36f, 1f, Color.White, PipeOutline);
         }
 
         if (_state == BoardState.GameOver)
