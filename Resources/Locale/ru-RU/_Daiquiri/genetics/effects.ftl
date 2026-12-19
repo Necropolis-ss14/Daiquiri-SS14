@@ -62,3 +62,20 @@ accent-elvis-words-replace-8 = мои пинки
 MutationTelepathy-window-title = Телепатическое сообщение
 MutationTelepathy-window-message = Сообщение
 MutationTelepathy-window-placeholder = Я в твоих стенах
+
+entity-effect-guidebook-speak = Вызывает непроизвольную речь
+entity-effect-guidebook-gib = Разрывает цель на части
+
+entity-effect-popup-martyrdom-blinded = Вас ослепляет фонтан крови!
+entity-effect-popup-martyrdom-borg-disabled = Ваши сенсоры отключены фонтаном крови!
+entity-effect-popup-convoke-void = {CAPITALIZE($entity)} утаскивает в пустоту, оставляя дыру на своём месте!
+
+tourettes-swear-1 = БЛЯТЬ
+tourettes-swear-2 = ССАТЬ
+tourettes-swear-3 = НАХУЙ
+tourettes-swear-4 = ПИЗДА
+tourettes-swear-5 = ХУЕСОС
+tourettes-swear-6 = УБЛЮДОК
+tourettes-swear-7 = СИСЬКИ
+tourettes-swear-8 = ГОЙДА
+tourettes-prefix-radio = ;

@@ -42,6 +42,7 @@ research-technology-bluespace-manipulation = Bluespace Manipulation
 research-technology-darkbreacher = Dark Breacher
 
 research-technology-basic-xenobiology = Basic Xenobiology
+research-technology-gene-engineering = Gene Engineering
 
 research-technology-combustion-turbines = Combustion turbines
 

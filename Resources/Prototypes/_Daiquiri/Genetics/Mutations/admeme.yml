@@ -17,3 +17,13 @@
   components:
   - type: Mutation
     instability: -40
+
+- type: entity
+  parent: BaseMutationAdmeme
+  id: MutationMouse
+  name: Mouse
+  description: Piep!
+  components:
+  - type: PolymorphMutation
+    prototypes:
+      Human: MutationMouse

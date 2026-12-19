@@ -1,4 +1,10 @@
 - type: emote
+  id: Twitch
+  name: chat-emote-name-twitch
+  category: General
+  chatMessages: ["chat-emote-msg-twitch"]
+
+- type: emote
   id: Flip
   name: chat-emote-name-flip
   category: Hands

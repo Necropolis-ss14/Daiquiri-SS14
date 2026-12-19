@@ -25,3 +25,4 @@ lobby-vinyl-newyear = Snowman
 lobby-vinyl-newyear-hint = Unlocked by a gift found under the New Year tree
 
 lobby-vinyl-nyan = Nyan Cat
+lobby-vinyl-nyan-hint = Welcome to the internet

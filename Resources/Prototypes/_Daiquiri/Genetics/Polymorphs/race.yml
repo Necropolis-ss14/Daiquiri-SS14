@@ -172,3 +172,17 @@
     revertOnDeath: false
     revertOnDelete: false
     inventory: Drop
+
+- type: polymorph
+  id: VoidMagnet
+  configuration:
+    entity: VoidMagnetPocket
+    transferName: false
+    inventory: None
+    forced: true
+    revertOnDeath: true
+    allowRepeatedMorphs: false
+    polymorphSound: /Audio/Magic/ethereal_enter.ogg
+    exitPolymorphSound: /Audio/Magic/ethereal_exit.ogg
+    duration: 10
+    effectProto: EffectDesynchronizer

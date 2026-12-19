@@ -1,7 +1,5 @@
 using System;
 using System.Linq;
-using System.Text;
-using Robust.Client.Graphics;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.GameObjects;
 using Robust.Shared.IoC;
@@ -75,29 +73,9 @@ public sealed partial class MarqueeLabel : Label
         Timer.Spawn(ScrollMs, () => Tick(generation));
     }
 
-    private float MeasureTextWidth()
-    {
-        var font = FontOverride;
-        if (font == null)
-        {
-            if (!TryGetStyleProperty<Font>(Label.StylePropertyFont, out var styleFont))
-                styleFont = UserInterfaceManager.ThemeDefaults.LabelFont;
-            font = styleFont;
-        }
-
-        var width = 0f;
-        foreach (var rune in _fullText.EnumerateRunes())
-        {
-            var metrics = font.GetCharMetrics(rune, UIScale);
-            if (metrics != null)
-                width += metrics.Value.Advance;
-        }
-        return width / UIScale;
-    }
-
     private void UpdateScroll()
     {
-        if (string.IsNullOrEmpty(_fullText) || Size.X <= 0f || MeasureTextWidth() <= Size.X + 0.5f)
+        if (string.IsNullOrEmpty(_fullText))
         {
             if (Text != _fullText)
                 Text = _fullText;

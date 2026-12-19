@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using Content.Shared.CartridgeLoader;
 using Content.Shared._Daiquiri.Lobby;
 using Robust.Server.Player;
+using Robust.Shared.Containers;
 using Robust.Shared.Enums;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
@@ -13,9 +15,13 @@ namespace Content.Server._Daiquiri.Lobby;
 /// </summary>
 public sealed partial class VinylGrantSystem : EntitySystem
 {
+    public const string NyanVinylId = "Nyan";
+    public const string GoogolplexPrototypeId = "GoogolplexCartridge";
+
     [Dependency] private IVinylGrants _grants = default!;
     [Dependency] private IPlayerManager _players = default!;
     [Dependency] private IServerNetManager _netMgr = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
 
     public override void Initialize()
     {
@@ -23,6 +29,7 @@ public sealed partial class VinylGrantSystem : EntitySystem
 
         _netMgr.RegisterNetMessage<MsgVinylGrants>();
         _players.PlayerStatusChanged += OnPlayerStatusChanged;
+        SubscribeLocalEvent<CartridgeComponent, CartridgeActivatedEvent>(OnCartridgeActivated);
     }
 
     public override void Shutdown()
@@ -36,6 +43,36 @@ public sealed partial class VinylGrantSystem : EntitySystem
     {
         if (e.NewStatus == SessionStatus.Connected)
             SendGrants(e.Session);
+    }
+
+    private void OnCartridgeActivated(EntityUid uid, CartridgeComponent component, CartridgeActivatedEvent args)
+    {
+        if (Prototype(uid)?.ID != GoogolplexPrototypeId)
+            return;
+
+        var session = GetSession(args.Loader);
+        if (session == null || _grants.HasGrant(session.UserId, NyanVinylId))
+            return;
+
+        Grant(session, NyanVinylId);
+    }
+
+    private ICommonSession? GetSession(EntityUid uid)
+    {
+        var current = uid;
+        while (true)
+        {
+            if (_players.TryGetSessionByEntity(current, out var session))
+                return session;
+
+            if (!_container.TryGetContainingContainer(current, out var container))
+                return null;
+
+            if (container.Owner == current)
+                return null;
+
+            current = container.Owner;
+        }
     }
 
     public void Grant(ICommonSession session, string vinylId)

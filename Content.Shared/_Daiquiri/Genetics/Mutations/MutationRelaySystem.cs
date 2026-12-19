@@ -12,6 +12,7 @@ using Content.Shared.Flash;
 using Content.Shared.Mobs;
 using Content.Shared.Speech;
 using Content.Shared.Weapons.Melee.Events;
+using Content.Shared._Daiquiri.Genetics.Speech;
 using Content.Shared._Starlight.Medical.Body.Events;
 
 namespace Content.Shared._Daiquiri.Genetics.Mutations;
@@ -31,6 +32,7 @@ public sealed class MutationRelaySystem : EntitySystem
         SubscribeLocalEvent<MutatableComponent, DamageModifyEvent>(RelayEvent);
         SubscribeLocalEvent<MutatableComponent, GetMeleeDamageEvent>(RelayEvent);
         SubscribeLocalEvent<MutatableComponent, AccentGetEvent>(RelayEvent);
+        SubscribeLocalEvent<MutatableComponent, SpeechFontOverrideEvent>(RelayEvent);
     }
 
     public void RelayEvent<T>(Entity<MutatableComponent> ent, ref T args) where T: notnull

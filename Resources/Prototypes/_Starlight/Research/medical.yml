@@ -339,7 +339,6 @@
   recipeUnlocks:
   - CloningConsoleComputerCircuitboard
   - CloningPodMachineCircuitboard
-  - MedicalScannerMachineCircuitboard
   technologyPrerequisites:
   - MeatManipulation # you need the biomass reclaimer after all
   radioChannels:

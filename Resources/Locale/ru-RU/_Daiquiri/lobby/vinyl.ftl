@@ -25,3 +25,4 @@ lobby-vinyl-newyear = Снеговик
 lobby-vinyl-newyear-hint = Открывается за подарок, найденный под новогодней ёлкой
 
 lobby-vinyl-nyan = Нян Кэт
+lobby-vinyl-nyan-hint = Добро пожаловать в интернет

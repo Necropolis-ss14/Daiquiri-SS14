@@ -135,7 +135,7 @@ public sealed partial class LobbyVinylWindow : DefaultWindow
             Disabled = !unlocked,
             MinSize = new Vector2(160f, 0f),
             HorizontalExpand = true,
-            ToolTip = unlocked ? null : LobbyVinyls.UnlockDescription(vinyl, _prototypes),
+            ToolTip = LobbyVinyls.UnlockDescription(vinyl, _prototypes),
         };
 
         var content = new BoxContainer

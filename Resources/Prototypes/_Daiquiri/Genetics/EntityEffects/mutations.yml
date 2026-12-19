@@ -108,4 +108,48 @@
   - !type:Knockdown
     time: 3
 
-# H.A.R.S.
+- type: entityEffect
+  id: MutationInternalMartyrdom
+  effects:
+  - !type:SpawnEntity
+    entity: ReactionFlash
+  - !type:RelayNearby
+    compName: MobState
+    range: 2
+    blacklist:
+      components:
+      - BorgChassis
+    effect: !type:NestedEffect
+      proto: StunBlindMob
+  - !type:RelayNearby
+    compName: BorgChassis
+    range: 2
+    effect: !type:NestedEffect
+      proto: ParalyzeBorg
+  - !type:Gib
+
+- type: entityEffect
+  id: StunBlindMob
+  effects:
+  - !type:PopupMessage
+    messages:
+    - entity-effect-popup-martyrdom-blinded
+  - !type:ModifyStatusEffect
+    effectProto: StatusEffectBlurryVision
+    time: 40
+  - !type:ModifyStatusEffect
+    effectProto: StatusEffectBlindness
+    time: 5
+  - !type:ModifyKnockdown
+    time: 2
+  - !type:ModifyParalysis
+    time: 2
+
+- type: entityEffect
+  id: ParalyzeBorg
+  effects:
+  - !type:PopupMessage
+    messages:
+    - entity-effect-popup-martyrdom-borg-disabled
+  - !type:ModifyParalysis
+    time: 6

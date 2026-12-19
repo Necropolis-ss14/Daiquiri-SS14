@@ -62,3 +62,20 @@ accent-elvis-words-replace-8 = my kicks
 MutationTelepathy-window-title = Telepathic Message
 MutationTelepathy-window-message = Message
 MutationTelepathy-window-placeholder = I am in your walls
+
+entity-effect-guidebook-speak = Causes involuntary speech
+entity-effect-guidebook-gib = Gibs the target
+
+entity-effect-popup-martyrdom-blinded = You are blinded by a shower of blood!
+entity-effect-popup-martyrdom-borg-disabled = Your sensors are disabled by a shower of blood!
+entity-effect-popup-convoke-void = {$entity} is dragged into the void, leaving a hole in {POSS-ADJ($entity)} place!
+
+tourettes-swear-1 = SHIT
+tourettes-swear-2 = PISS
+tourettes-swear-3 = FUCK
+tourettes-swear-4 = CUNT
+tourettes-swear-5 = COCKSUCKER
+tourettes-swear-6 = MOTHERFUCKER
+tourettes-swear-7 = TITS
+tourettes-swear-8 = GOIDA
+tourettes-prefix-radio = ;

@@ -125,6 +125,27 @@
     - type: Clumsy
 
 - type: entity
+  parent: [ BaseFreeMutation, BaseTriggerMutation ]
+  id: MutationTourettes
+  name: Tourette's Syndrome
+  description: A chronic twitch that forces the user to scream bad words.
+  components:
+  - type: RandomTrigger
+    prob: 0.05
+  - type: EntityEffectOnTrigger
+    effects:
+    - !type:RelayMutated
+      effect: !type:WeightedRandomEffect
+        children:
+        - effect: !type:Emote
+            emote: Twitch
+        - effect: !type:Speak
+            id: TourettesSwearing
+        - effect: !type:Speak
+            id: TourettesSwearing
+            prefix: tourettes-prefix-radio
+
+- type: entity
   parent: BaseMutation
   id: MutationMonkified
   name: Monkified
@@ -363,3 +384,34 @@
       effect: !type:NestedEffect
         probability: 0.15
         proto: MutationAcidicFleshPop
+
+- type: entity
+  parent: BaseMutation
+  id: MutationInternalMartyrdom
+  name: Internal Martyrdom
+  description: A mutation that makes the body destruct when near death. Not damaging, but very, VERY disorienting.
+  components:
+  - type: Mutation
+    instability: -40
+  - type: TriggerOnMobstateChange
+    mobState: [ Dead ]
+  - type: EntityEffectOnTrigger
+    effects:
+    - !type:RelayMutated
+      effect: !type:NestedEffect
+        proto: MutationInternalMartyrdom
+
+- type: entity
+  parent: BaseMutation
+  id: MutationFelinized
+  name: Felinized
+  description: Unknown
+  components:
+  - type: Mutation
+    instability: -10
+  - type: EffectsMutation
+    added:
+    - !type:Polymorph
+      prototype: MutationFelinid
+    removed:
+    - !type:RevertPolymorph

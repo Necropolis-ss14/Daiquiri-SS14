@@ -701,3 +701,75 @@
   - type: Mutator
     mutations:
     - MutationFireBreath
+
+- type: entity
+  parent: GeneticsMutator
+  id: MutationMutatorTourettes
+  suffix: Tourettes
+  components:
+  - type: Mutator
+    mutations:
+    - MutationTourettes
+
+- type: entity
+  parent: GeneticsMutator
+  id: MutationMutatorWacky
+  suffix: Wacky
+  components:
+  - type: Mutator
+    mutations:
+    - MutationWacky
+
+- type: entity
+  parent: GeneticsMutator
+  id: MutationMutatorVoidMagnet
+  suffix: VoidMagnet
+  components:
+  - type: Mutator
+    mutations:
+    - MutationVoidMagnet
+
+- type: entity
+  parent: GeneticsMutator
+  id: MutationMutatorInternalMartyrdom
+  suffix: InternalMartyrdom
+  components:
+  - type: Mutator
+    mutations:
+    - MutationInternalMartyrdom
+
+- type: entity
+  parent: GeneticsMutator
+  id: MutationMutatorMouse
+  suffix: Mouse
+  components:
+  - type: Mutator
+    mutations:
+    - MutationMouse
+
+- type: entity
+  parent: GeneticsMutator
+  id: MutationMutatorTelekinesis
+  suffix: Telekinesis
+  components:
+  - type: Mutator
+    mutations:
+    - MutationTelekinesis
+
+- type: entity
+  parent: GeneticsMutator
+  id: MutationMutatorElasticArms
+  suffix: ElasticArms
+  components:
+  - type: Mutator
+    mutations:
+    - MutationElasticArms
+
+- type: entity
+  parent: GeneticsMutator
+  id: MutationMutatorFelinized
+  suffix: Felinized
+  components:
+  - type: Mutator
+    mutations:
+    - MutationFelinized

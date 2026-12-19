@@ -50,6 +50,7 @@
   - OffsetCaneWood
   - JetInjector
   - VehicleWheelchairFolded
+  - MedicalScannerMachineCircuitboard #Starlight
 
 - type: latheRecipePack
   id: RollerBedsStatic
@@ -88,6 +89,7 @@
   - CondenserMachineCircuitBoard
   - HotplateMachineCircuitboard
   - ChemApprenticeMachineCircuitboard #SL
+  - MedicalScannerMachineCircuitboard #Starlight
 
 ## Dynamic
 
@@ -114,4 +116,3 @@
   - BiomassReclaimerMachineCircuitboard
   - CloningConsoleComputerCircuitboard #Starlight
   - CloningPodMachineCircuitboard #Starlight
-  - MedicalScannerMachineCircuitboard #Starlight

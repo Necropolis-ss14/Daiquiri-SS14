@@ -98,6 +98,16 @@
 
 - type: entity
   parent: BaseFreeMutation
+  id: MutationWacky
+  name: Wacky
+  description: You are not a clown. You are the entire circus.
+  components:
+  - type: SpeechFontOverride
+    font: LDFComicSans
+    sourceOnly: false
+
+- type: entity
+  parent: BaseFreeMutation
   id: MutationHeckaciousLarincks
   name: Heckacious Larincks
   description: duge what is WISH your words man...........

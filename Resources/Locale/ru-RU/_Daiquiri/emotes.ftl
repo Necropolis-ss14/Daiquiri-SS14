@@ -7,3 +7,5 @@ chat-emote-msg-flip = делает сальто!
 chat-emote-msg-spin = крутится!
 chat-emote-msg-jump = прыгает!
 chat-emote-msg-dance = танцует!
+chat-emote-name-twitch = Судорога
+chat-emote-msg-twitch = дёргается.
