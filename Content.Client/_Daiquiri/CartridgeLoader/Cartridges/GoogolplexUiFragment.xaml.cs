@@ -546,7 +546,8 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
             return;
         }
 
-        if (_lastAddress.StartsWith("lucky.nt", StringComparison.OrdinalIgnoreCase) ||
+        if (_lastAddress.StartsWith("luckpit.nt", StringComparison.OrdinalIgnoreCase) ||
+            _lastAddress.StartsWith("lucky.nt", StringComparison.OrdinalIgnoreCase) ||
             _lastAddress.StartsWith("casino.nt", StringComparison.OrdinalIgnoreCase))
         {
             ShowCasinoPage();
@@ -710,6 +711,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
             case "coldberries.nt":
                 ShowColdBerriesPage();
                 return;
+            case "luckpit.nt":
             case "lucky.nt":
             case "casino.nt":
                 ShowCasinoPage();
@@ -2374,7 +2376,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
 
         if (IsCasinoQuery(normalized))
         {
-            AddResult("lucky.nt",
+            AddResult("luckpit.nt",
                 _localization.GetString("casino-site-name"),
                 _localization.GetString("casino-site-name"),
                 _localization.GetString("casino-site-description"),
@@ -4860,8 +4862,10 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
     private static bool IsCasinoQuery(string normalized)
     {
         return normalized.Contains("casino") ||
+               normalized.Contains("luckpit") ||
                normalized.Contains("lucky") ||
                normalized.Contains("казино") ||
+               normalized.Contains("лакпит") ||
                normalized.Contains("лаки") ||
                normalized.Contains("слот") ||
                normalized.Contains("рулет") ||

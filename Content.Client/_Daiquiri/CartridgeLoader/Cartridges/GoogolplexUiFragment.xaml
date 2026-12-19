@@ -1530,7 +1530,7 @@
                                     <Control MinWidth="26"/>
                                     <Label Name="CasinoLogoLabel"
                                            Access="Public"
-                                           Text="LUCKY.NT"
+                                           Text="LUCKPIT"
                                            VerticalAlignment="Center"/>
                                     <cartridges:FitLabel Name="CasinoBalanceLabel"
                                                          Access="Public"

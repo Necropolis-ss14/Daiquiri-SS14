@@ -8,11 +8,12 @@ namespace Content.Server.Connection;
 
 public sealed partial class NetworkBackpressureSystem : EntitySystem
 {
-    private const float DisconnectAfterSeconds = 2.5f;
+    private const float DisconnectAfterSeconds = 4f;
+    private const float RecoverySeconds = 6f;
 
     [Dependency] private IPlayerManager _players = default!;
 
-    private readonly Dictionary<ICommonSession, float> _blockedFor = new();
+    private readonly Dictionary<ICommonSession, (float Blocked, float Clear)> _pressure = new();
 
     public override void Update(float frameTime)
     {
@@ -22,34 +23,34 @@ public sealed partial class NetworkBackpressureSystem : EntitySystem
 
         foreach (var session in _players.Sessions)
         {
-            if (session.Status != SessionStatus.InGame)
+            if (session.Status != SessionStatus.InGame || !session.Channel.IsConnected)
             {
-                _blockedFor.Remove(session);
+                _pressure.Remove(session);
                 continue;
             }
 
             var channel = session.Channel;
-            if (!channel.IsConnected)
-            {
-                _blockedFor.Remove(session);
-                continue;
-            }
-
             var blocked = !channel.CanSendImmediately(NetDeliveryMethod.Unreliable, 0) ||
-                          !channel.CanSendImmediately(NetDeliveryMethod.ReliableUnordered, 0);
+                          !channel.CanSendImmediately(NetDeliveryMethod.ReliableUnordered, 0) ||
+                          !channel.CanSendImmediately(NetDeliveryMethod.ReliableOrdered, 0);
 
-            if (!blocked)
+            _pressure.TryGetValue(session, out var state);
+            if (blocked)
             {
-                _blockedFor.Remove(session);
+                state.Blocked += frameTime;
+                state.Clear = 0f;
+                if (state.Blocked >= DisconnectAfterSeconds)
+                    (toDisconnect ??= new()).Add(session);
+                else
+                    _pressure[session] = state;
                 continue;
             }
 
-            _blockedFor.TryGetValue(session, out var blockedFor);
-            blockedFor += frameTime;
-            if (blockedFor >= DisconnectAfterSeconds)
-                (toDisconnect ??= new()).Add(session);
+            state.Clear += frameTime;
+            if (state.Clear >= RecoverySeconds)
+                _pressure.Remove(session);
             else
-                _blockedFor[session] = blockedFor;
+                _pressure[session] = state;
         }
 
         if (toDisconnect == null)
@@ -57,7 +58,7 @@ public sealed partial class NetworkBackpressureSystem : EntitySystem
 
         foreach (var session in toDisconnect)
         {
-            _blockedFor.Remove(session);
+            _pressure.Remove(session);
             Log.Warning($"Disconnecting {session.Name} ({session.UserId}) because its network send queue stayed full for {DisconnectAfterSeconds:0.0}s.");
             session.Channel.Disconnect("Network send queue overflow");
         }

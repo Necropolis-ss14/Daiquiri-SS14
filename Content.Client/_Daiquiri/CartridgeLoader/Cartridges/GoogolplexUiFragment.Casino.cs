@@ -1,12 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
+using System.Threading;
 using Content.Client.Resources;
 using Content.Shared._Daiquiri.CartridgeLoader.Cartridges;
 using Content.Shared.CartridgeLoader;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
+using Robust.Shared.Input;
+using Robust.Shared.IoC;
 using Robust.Shared.Maths;
 using Robust.Shared.Timing;
 using Color = Robust.Shared.Maths.Color;
@@ -29,79 +32,122 @@ public sealed partial class GoogolplexUiFragment
         "clover", "bar", "bell", "grape", "lemon", "cherry", "blank",
     };
 
-    private static readonly (string Id, int Multiplier)[] CasinoPaytable =
+    private static readonly (string Id, string Value)[] CasinoPaytable =
     {
-        ("clover", 300),
-        ("bar", 120),
-        ("bell", 60),
-        ("grape", 30),
-        ("lemon", 15),
-        ("cherry", 8),
+        ("clover", "×3"),
+        ("bar", "×2"),
+        ("bell", "×1.5"),
+        ("grape", "×1.5"),
+        ("lemon", "×0.5"),
+        ("cherry", "×0.5"),
     };
+
+    private static readonly string[] CasinoSpinSymbols =
+    {
+        "clover", "bar", "bell", "grape", "lemon", "cherry",
+    };
+
+    private static readonly (string Texture, string Name, string Multiplier)[] CasinoPatterns =
+    {
+        ("pattern_hor", "HOR", "×1"),
+        ("pattern_ver", "VER", "×1"),
+        ("pattern_diag", "DIAG", "×1"),
+        ("pattern_hor_l", "HOR-L", "×2"),
+        ("pattern_hor_xl", "HOR-XL", "×3"),
+        ("pattern_zig", "ZIG", "×4"),
+        ("pattern_zag", "ZAG", "×4"),
+        ("pattern_above", "ABOVE", "×7"),
+        ("pattern_below", "BELOW", "×7"),
+        ("pattern_eye", "EYE", "×8"),
+        ("pattern_jackpot", "JACKPOT", "×10"),
+    };
+
+    private const int CasinoReelCount = 5;
+    private const int CasinoRowCount = 3;
+    private const int CasinoSpinStopDelayMs = 1100;
+    private const int CasinoSpinStopStaggerMs = 330;
 
     private int _casinoBalance;
     private int _casinoCredits;
     private string _casinoTab = "slots";
     private int _casinoBet = 50;
-    private string[] _casinoReels = { "clover", "clover", "clover" };
+    private string[,] _casinoReels =
+    {
+        { "clover", "bar", "bell" },
+        { "grape", "lemon", "cherry" },
+        { "bell", "bar", "clover" },
+        { "cherry", "lemon", "grape" },
+        { "lemon", "bell", "bar" },
+    };
     private string _casinoResultText = string.Empty;
     private string _casinoResultColor = CasinoDefaultColor;
     private string _casinoResultGame = string.Empty;
     private int _casinoToastGeneration;
 
-    private readonly List<TextureRect> _casinoReelViews = new();
-    private TextureButton? _casinoLeverButton;
+    private readonly List<CasinoReelControl> _casinoReelViews = new();
+    private readonly List<(TextureRect Icon, Label Label)> _casinoPaytableViews = new();
+    private readonly List<(Label Bulb, Color Base)> _casinoBulbViews = new();
+    private CasinoLeverControl? _casinoLeverButton;
     private Button? _casinoSpinButton;
+    private Texture[]? _casinoLeverFrames;
+    private int _casinoPaytableAnimGeneration;
+    private float _casinoPaytableAnimPhase;
 
     private bool _casinoSlotsSpinning;
     private int _casinoSlotsGeneration;
     private bool _casinoSlotsPending;
-    private string[] _casinoPendingReels = { "clover", "clover", "clover" };
+    private string[,] _casinoPendingReels = new string[CasinoReelCount, CasinoRowCount];
     private int _casinoPendingBet;
     private int _casinoPendingPayout;
     private string _casinoPendingMessage = string.Empty;
     private string _casinoPendingResultText = string.Empty;
     private string _casinoPendingResultColor = CasinoDefaultColor;
-    private readonly bool[] _casinoReelUnlocked = new bool[3];
-    private readonly bool[] _casinoReelRevealed = new bool[3];
+    private readonly bool[] _casinoReelStopStarted = new bool[CasinoReelCount];
+    private readonly bool[] _casinoReelStopFinished = new bool[CasinoReelCount];
+    private long _casinoSpinAnimLastMs;
+    private long _casinoSlotsResultMs;
+    private IGameTiming? _casinoTiming;
+
+    private IGameTiming CasinoTiming => _casinoTiming ??= IoCManager.Resolve<IGameTiming>();
+    private long CasinoNowMs => (long) CasinoTiming.RealTime.TotalMilliseconds;
 
     private void SetupCasinoPage()
     {
         CasinoPage.PanelOverride = new StyleBoxFlat
         {
-            BackgroundColor = Color.FromHex("#07140E"),
+            BackgroundColor = Color.FromHex("#090606"),
         };
 
         CasinoHeader.PanelOverride = new StyleBoxFlat
         {
-            BackgroundColor = Color.FromHex("#0E3B28"),
-            BorderColor = Color.FromHex(CasinoAccentColor),
+            BackgroundColor = Color.FromHex("#140D0D"),
+            BorderColor = Color.FromHex("#FFB000"),
             BorderThickness = new Thickness(0, 0, 0, 2),
         };
 
         CasinoLogoLabel.FontOverride = _bigFont;
-        CasinoLogoLabel.FontColorOverride = Color.FromHex(CasinoDefaultColor);
+        CasinoLogoLabel.FontColorOverride = Color.FromHex("#FFB000");
 
         CasinoBalanceLabel.FontOverride = _smallPixelFont;
-        CasinoBalanceLabel.FontColorOverride = Color.FromHex("#FFE08A");
+        CasinoBalanceLabel.FontColorOverride = Color.FromHex("#FFD34E");
 
         CasinoCreditsLabel.FontOverride = _smallPixelFont;
-        CasinoCreditsLabel.FontColorOverride = Color.FromHex("#B8F5D0");
+        CasinoCreditsLabel.FontColorOverride = Color.FromHex("#8FD9A8");
 
         CasinoBackButton.TextureNormal = _resourceCache.GetTexture("/Textures/Interface/home.png");
-        CasinoBackButton.Modulate = Color.FromHex(CasinoDefaultColor);
+        CasinoBackButton.Modulate = Color.FromHex("#FFB000");
         CasinoBackButton.OnPressed += _ => ShowSearchPage();
 
         CasinoToast.PanelOverride = new StyleBoxFlat
         {
-            BackgroundColor = Color.FromHex("#123D2A"),
-            BorderColor = Color.FromHex(CasinoAccentColor),
+            BackgroundColor = Color.FromHex("#1E1210"),
+            BorderColor = Color.FromHex("#FFB000"),
             BorderThickness = new Thickness(1),
             ContentMarginLeftOverride = 6,
             ContentMarginRightOverride = 6,
         };
         CasinoToastLabel.FontOverride = _smallPixelFont;
-        CasinoToastLabel.FontColorOverride = Color.FromHex(CasinoDefaultColor);
+        CasinoToastLabel.FontColorOverride = Color.FromHex("#FFD34E");
         CasinoToast.Visible = false;
 
         CasinoTabs.Visible = false;
@@ -146,7 +192,7 @@ public sealed partial class GoogolplexUiFragment
         _isEmojiPickerOpen = false;
         StarWayEmojiPicker.Visible = false;
 
-        SetAddress("lucky.nt");
+        SetAddress("luckpit.nt");
         _casinoToastGeneration++;
         CasinoToast.Visible = false;
         _casinoResultText = string.Empty;
@@ -188,7 +234,6 @@ public sealed partial class GoogolplexUiFragment
                 return;
 
             BuildCasinoBankRow();
-            TryRevealCasinoSlots();
             return;
         }
 
@@ -225,10 +270,7 @@ public sealed partial class GoogolplexUiFragment
         {
             case "slots":
             {
-                var reels = state.Result.Split('|');
-                for (var i = 0; i < 3; i++)
-                    _casinoReels[i] = i < reels.Length ? NormalizeCasinoSymbol(reels[i]) : "blank";
-
+                ParseCasinoReels(state.Result, _casinoReels);
                 SetCasinoSlotsResult(state.Payout, state.Bet);
                 break;
             }
@@ -283,14 +325,13 @@ public sealed partial class GoogolplexUiFragment
 
     private void PrepareCasinoSlotsPending(CasinoUiState state)
     {
-        var reels = state.Result.Split('|');
-        for (var i = 0; i < 3; i++)
-            _casinoPendingReels[i] = i < reels.Length ? NormalizeCasinoSymbol(reels[i]) : "blank";
+        ParseCasinoReels(state.Result, _casinoPendingReels);
 
         _casinoPendingBet = state.Bet;
         _casinoPendingPayout = state.Payout;
         _casinoPendingMessage = state.Message;
         _casinoSlotsPending = true;
+        _casinoSlotsResultMs = CasinoNowMs;
 
         _casinoPendingResultText = state.Payout > state.Bet
             ? _localization.GetString("casino-slots-result-win", ("payout", state.Payout))
@@ -322,12 +363,16 @@ public sealed partial class GoogolplexUiFragment
         _casinoSlotsPending = false;
         _casinoResultText = string.Empty;
         _casinoResultGame = string.Empty;
+        _casinoSlotsResultMs = 0;
 
-        for (var i = 0; i < 3; i++)
+        for (var i = 0; i < CasinoReelCount; i++)
         {
-            _casinoReelUnlocked[i] = false;
-            _casinoReelRevealed[i] = false;
+            _casinoReelStopStarted[i] = false;
+            _casinoReelStopFinished[i] = false;
         }
+
+        foreach (var reel in _casinoReelViews)
+            reel.StartSpin();
 
         if (_casinoSpinButton != null)
         {
@@ -335,23 +380,13 @@ public sealed partial class GoogolplexUiFragment
             _casinoSpinButton.Text = _localization.GetString("casino-slots-spinning");
         }
 
-        var generation = ++_casinoSlotsGeneration;
-
         if (_casinoLeverButton != null)
-        {
-            _casinoLeverButton.TextureNormal = _resourceCache.GetTexture("/Textures/_Daiquiri/Googolplex/Casino/lever_down.png");
-            Timer.Spawn(TimeSpan.FromMilliseconds(280), () =>
-            {
-                if (generation == _casinoSlotsGeneration && _casinoLeverButton != null)
-                    _casinoLeverButton.TextureNormal = _resourceCache.GetTexture("/Textures/_Daiquiri/Googolplex/Casino/lever_up.png");
-            });
-        }
+            _casinoLeverButton.CanPull = false;
 
+        var generation = ++_casinoSlotsGeneration;
+        _casinoSpinAnimLastMs = CasinoNowMs;
+        Timer.Spawn(TimeSpan.FromMilliseconds(16), () => TickCasinoSlots(generation));
         SendCasinoMessage(CasinoUiAction.SpinSlots, _casinoBet);
-        Timer.Spawn(TimeSpan.FromMilliseconds(70), () => TickCasinoSlots(generation));
-        Timer.Spawn(TimeSpan.FromMilliseconds(720), () => UnlockCasinoReel(0, generation));
-        Timer.Spawn(TimeSpan.FromMilliseconds(1020), () => UnlockCasinoReel(1, generation));
-        Timer.Spawn(TimeSpan.FromMilliseconds(1400), () => UnlockCasinoReel(2, generation));
     }
 
     private void TickCasinoSlots(int generation)
@@ -359,62 +394,66 @@ public sealed partial class GoogolplexUiFragment
         if (!_casinoSlotsSpinning || generation != _casinoSlotsGeneration)
             return;
 
-        for (var i = 0; i < 3; i++)
-        {
-            if (_casinoReelUnlocked[i] || i >= _casinoReelViews.Count || _casinoReelViews[i] == null)
-                continue;
+        var now = CasinoNowMs;
+        var dt = Math.Clamp((now - _casinoSpinAnimLastMs) / 1000f, 0.001f, 0.05f);
+        _casinoSpinAnimLastMs = now;
 
-            var symbol = CasinoSlotIds[Random.Shared.Next(CasinoSlotIds.Length)];
-            _casinoReelViews[i]!.Texture = CasinoSymbolTexture(symbol);
+        var allFinished = _casinoSlotsPending && _casinoReelViews.Count > 0;
+        for (var i = 0; i < _casinoReelViews.Count && i < CasinoReelCount; i++)
+        {
+            var reel = _casinoReelViews[i];
+            if (!_casinoReelStopStarted[i] && _casinoSlotsPending &&
+                now - _casinoSlotsResultMs >= CasinoSpinStopDelayMs + i * CasinoSpinStopStaggerMs)
+            {
+                _casinoReelStopStarted[i] = true;
+                var finals = new[]
+                {
+                    _casinoPendingReels[i, 0],
+                    _casinoPendingReels[i, 1],
+                    _casinoPendingReels[i, 2],
+                };
+                reel.StopSpin(finals);
+            }
+
+            reel.Update(dt);
+
+            if (_casinoReelStopStarted[i] && !_casinoReelStopFinished[i] && reel.IsStopped)
+            {
+                _casinoReelStopFinished[i] = true;
+                PlayGoogolplexSound("/Audio/_Daiquiri/Casino/slot_stop.ogg", -5f);
+            }
+
+            if (!_casinoReelStopFinished[i])
+                allFinished = false;
         }
 
-        Timer.Spawn(TimeSpan.FromMilliseconds(65), () => TickCasinoSlots(generation));
-    }
-
-    private void UnlockCasinoReel(int index, int generation)
-    {
-        if (!_casinoSlotsSpinning || generation != _casinoSlotsGeneration)
-            return;
-
-        _casinoReelUnlocked[index] = true;
-        TryRevealCasinoSlots();
-    }
-
-    private void TryRevealCasinoSlots()
-    {
-        if (!_casinoSlotsSpinning || !_casinoSlotsPending)
-            return;
-
-        for (var i = 0; i < 3; i++)
+        if (allFinished)
         {
-            if (!_casinoReelUnlocked[i] || _casinoReelRevealed[i])
-                continue;
-
-            _casinoReelRevealed[i] = true;
-            if (i < _casinoReelViews.Count && _casinoReelViews[i] != null)
-                _casinoReelViews[i]!.Texture = CasinoSymbolTexture(_casinoPendingReels[i]);
-
-            PlayGoogolplexSound("/Audio/_Daiquiri/Casino/slot_stop.ogg", -5f);
+            FinishCasinoSlotsSpin();
+            return;
         }
 
-        if (!_casinoReelRevealed[0] || !_casinoReelRevealed[1] || !_casinoReelRevealed[2])
-            return;
-
-        FinishCasinoSlotsSpin();
+        Timer.Spawn(TimeSpan.FromMilliseconds(16), () => TickCasinoSlots(generation));
     }
 
     private void FinishCasinoSlotsSpin()
     {
         _casinoSlotsSpinning = false;
         _casinoSlotsPending = false;
-        _casinoReels = new[] { _casinoPendingReels[0], _casinoPendingReels[1], _casinoPendingReels[2] };
+        _casinoSlotsGeneration++;
+        for (var c = 0; c < CasinoReelCount; c++)
+        {
+            for (var r = 0; r < CasinoRowCount; r++)
+                _casinoReels[c, r] = _casinoPendingReels[c, r];
+        }
+
         _casinoResultGame = "slots";
         _casinoResultText = _casinoPendingResultText;
         _casinoResultColor = _casinoPendingResultColor;
 
         if (_casinoPendingPayout > _casinoPendingBet)
         {
-            var big = _casinoPendingPayout >= _casinoPendingBet * 20;
+            var big = _casinoPendingPayout >= _casinoPendingBet * 10;
             PlayGoogolplexSound(
                 big ? "/Audio/_Daiquiri/Casino/win_big.ogg" : "/Audio/_Daiquiri/Casino/win_small.ogg",
                 big ? -3f : -5f);
@@ -436,6 +475,32 @@ public sealed partial class GoogolplexUiFragment
 
         if (CasinoPage.Visible)
             BuildCasinoContent();
+    }
+
+    private static void ParseCasinoReels(string result, string[,] target)
+    {
+        var columns = result.Split('|');
+        var oldFormat = columns.Length == 3 && !result.Contains(',');
+
+        for (var c = 0; c < CasinoReelCount; c++)
+        {
+            var rows = !oldFormat && c < columns.Length ? columns[c].Split(',') : System.Array.Empty<string>();
+            for (var r = 0; r < CasinoRowCount; r++)
+            {
+                string? raw = null;
+                if (oldFormat)
+                {
+                    if (r == 1 && c < columns.Length)
+                        raw = columns[c];
+                }
+                else if (r < rows.Length)
+                {
+                    raw = rows[r];
+                }
+
+                target[c, r] = NormalizeCasinoSymbol(raw);
+            }
+        }
     }
 
     private static string NormalizeCasinoSymbol(string? id)
@@ -508,11 +573,11 @@ public sealed partial class GoogolplexUiFragment
         };
 
         button.Label.FontOverride = _smallPixelFont;
-        button.Label.FontColorOverride = active ? Color.FromHex("#1A1200") : Color.FromHex("#FFE9A8");
+        button.Label.FontColorOverride = active ? Color.FromHex("#1A0F05") : Color.FromHex("#FFE3A6");
         button.StyleBoxOverride = new StyleBoxFlat
         {
-            BackgroundColor = active ? Color.FromHex(activeColor ?? CasinoAccentColor) : Color.FromHex(CasinoButtonColor),
-            BorderColor = Color.FromHex(CasinoAccentColor),
+            BackgroundColor = active ? Color.FromHex(activeColor ?? "#E8A317") : Color.FromHex("#211614"),
+            BorderColor = Color.FromHex("#8A6A3A"),
             BorderThickness = new Thickness(1),
             ContentMarginLeftOverride = 8,
             ContentMarginRightOverride = 8,
@@ -588,11 +653,13 @@ public sealed partial class GoogolplexUiFragment
         foreach (var bet in CasinoBets)
         {
             var value = bet;
-            betRow.AddChild(MakeCasinoButton(value.ToString(), _casinoBet == value, () =>
+            var betButton = MakeCasinoButton(value.ToString(), _casinoBet == value, () =>
             {
                 _casinoBet = value;
                 BuildCasinoContent();
-            }));
+            });
+            betButton.Disabled = _casinoSlotsSpinning;
+            betRow.AddChild(betButton);
         }
 
         CasinoContent.AddChild(betRow);
@@ -622,20 +689,22 @@ public sealed partial class GoogolplexUiFragment
                 FontOverride = big ? _pixelFont : _smallPixelFont,
                 FontColorOverride = Color.FromHex(_casinoResultColor),
                 HorizontalAlignment = HAlignment.Center,
-                Margin = new Thickness(0, 8, 0, 0),
+                Margin = new Thickness(0, 4, 0, 0),
             });
         }
     }
 
-    private static Control MakeCasinoBulb(string color)
+    private Control MakeCasinoBulb(Color color)
     {
-        return new Label
+        var bulb = new Label
         {
             Text = "●",
             FontOverride = null,
-            FontColorOverride = Color.FromHex(color),
-            Margin = new Thickness(2, 0, 2, 0),
+            FontColorOverride = Color.FromHex("#2A2220"),
+            Margin = new Thickness(1, 0, 1, 0),
         };
+        _casinoBulbViews.Add((bulb, color));
+        return bulb;
     }
 
     private void BuildCasinoSlots()
@@ -645,31 +714,35 @@ public sealed partial class GoogolplexUiFragment
             HorizontalAlignment = HAlignment.Center,
             PanelOverride = new StyleBoxFlat
             {
-                BackgroundColor = Color.FromHex("#260B12"),
-                BorderColor = Color.FromHex(CasinoAccentColor),
+                BackgroundColor = Color.FromHex("#120A0A"),
+                BorderColor = Color.FromHex("#C89B3C"),
                 BorderThickness = new Thickness(3),
-                ContentMarginLeftOverride = 12,
-                ContentMarginRightOverride = 12,
-                ContentMarginTopOverride = 8,
-                ContentMarginBottomOverride = 10,
+                ContentMarginLeftOverride = 8,
+                ContentMarginRightOverride = 8,
+                ContentMarginTopOverride = 4,
+                ContentMarginBottomOverride = 6,
             },
         };
 
         var root = new BoxContainer
         {
             Orientation = LayoutOrientation.Vertical,
-            SeparationOverride = 8,
+            SeparationOverride = 3,
         };
 
+        _casinoBulbViews.Clear();
         var marquee = new BoxContainer
         {
             Orientation = LayoutOrientation.Horizontal,
             HorizontalAlignment = HAlignment.Center,
             SeparationOverride = 0,
-            Margin = new Thickness(0, 0, 0, 2),
         };
-        var bulbColors = new[] { "#FF5A5A", "#FFD43B", "#5CE08A", "#5AB8FF" };
-        for (var i = 0; i < 9; i++)
+        var bulbColors = new[]
+        {
+            Color.FromHex("#FF4B3E"), Color.FromHex("#FFB000"), Color.FromHex("#FFD34E"),
+            Color.FromHex("#7FD67A"), Color.FromHex("#53B8FF"),
+        };
+        for (var i = 0; i < 15; i++)
             marquee.AddChild(MakeCasinoBulb(bulbColors[i % bulbColors.Length]));
 
         root.AddChild(marquee);
@@ -678,94 +751,181 @@ public sealed partial class GoogolplexUiFragment
         {
             Orientation = LayoutOrientation.Horizontal,
             HorizontalAlignment = HAlignment.Center,
-            SeparationOverride = 12,
+            SeparationOverride = 8,
         };
+
+        var symbolTextures = new Dictionary<string, Texture>();
+        foreach (var id in CasinoSlotIds)
+            symbolTextures[id] = CasinoSymbolTexture(id);
 
         var reelsRow = new BoxContainer
         {
             Orientation = LayoutOrientation.Horizontal,
-            SeparationOverride = 6,
+            SeparationOverride = 3,
             VerticalAlignment = VAlignment.Center,
         };
 
-        for (var i = 0; i < 3; i++)
+        for (var c = 0; c < CasinoReelCount; c++)
         {
-            var reelPanel = new PanelContainer
+            var finals = new[]
             {
-                MinSize = new Vector2(80, 80),
-                PanelOverride = new StyleBoxFlat
-                {
-                    BackgroundColor = Color.FromHex("#F4E7C3"),
-                    BorderColor = Color.FromHex("#1A0F0A"),
-                    BorderThickness = new Thickness(3),
-                },
+                NormalizeCasinoSymbol(_casinoReels[c, 0]),
+                NormalizeCasinoSymbol(_casinoReels[c, 1]),
+                NormalizeCasinoSymbol(_casinoReels[c, 2]),
             };
-
-            var symbol = _casinoSlotsSpinning
-                ? CasinoSlotIds[Random.Shared.Next(CasinoSlotIds.Length)]
-                : NormalizeCasinoSymbol(_casinoReels[i]);
-            var image = new TextureRect
+            var reel = new CasinoReelControl(symbolTextures, CasinoSpinSymbols, finals)
             {
-                Texture = CasinoSymbolTexture(symbol),
-                Stretch = TextureRect.StretchMode.KeepAspectCentered,
-                HorizontalAlignment = HAlignment.Center,
                 VerticalAlignment = VAlignment.Center,
-                MinSize = new Vector2(56, 56),
-                MaxSize = new Vector2(56, 56),
             };
-            _casinoReelViews.Add(image);
-            reelPanel.AddChild(image);
-            reelsRow.AddChild(reelPanel);
+            _casinoReelViews.Add(reel);
+            reelsRow.AddChild(reel);
         }
 
-        middle.AddChild(reelsRow);
-
-        var canSpin = _casinoBalance >= _casinoBet;
-        var lever = new TextureButton
+        var reelsFrame = new PanelContainer
         {
-            TextureNormal = _resourceCache.GetTexture("/Textures/_Daiquiri/Googolplex/Casino/lever_up.png"),
             VerticalAlignment = VAlignment.Center,
-            Modulate = canSpin ? Color.White : Color.FromHex("#666666"),
+            PanelOverride = new StyleBoxFlat
+            {
+                BackgroundColor = Color.FromHex("#050707"),
+                BorderColor = Color.FromHex("#7A5C2E"),
+                BorderThickness = new Thickness(2),
+                ContentMarginLeftOverride = 0,
+                ContentMarginRightOverride = 0,
+                ContentMarginTopOverride = 0,
+                ContentMarginBottomOverride = 0,
+            },
+        };
+        reelsFrame.AddChild(reelsRow);
+        middle.AddChild(reelsFrame);
+
+        var canSpin = _casinoBalance >= _casinoBet && !_casinoSlotsSpinning;
+        var lever = new CasinoLeverControl(GetCasinoLeverFrames())
+        {
+            CanPull = canSpin,
+            VerticalAlignment = VAlignment.Center,
             ToolTip = _localization.GetString("casino-slots-lever"),
         };
-        lever.OnPressed += _ =>
+        lever.OnPulled += () =>
         {
             if (!_casinoSlotsSpinning)
                 StartCasinoSlotsSpin();
         };
-        lever.Disabled = !canSpin || _casinoSlotsSpinning;
         _casinoLeverButton = lever;
         middle.AddChild(lever);
 
-        root.AddChild(middle);
-
-        var paytable = new BoxContainer
+        var boards = new BoxContainer
         {
-            Orientation = LayoutOrientation.Horizontal,
-            HorizontalAlignment = HAlignment.Center,
-            SeparationOverride = 4,
+            Orientation = LayoutOrientation.Vertical,
+            SeparationOverride = 3,
+            VerticalAlignment = VAlignment.Center,
         };
 
-        foreach (var (id, multiplier) in CasinoPaytable)
+        _casinoPaytableViews.Clear();
+        var paytable = new GridContainer
         {
-            paytable.AddChild(new TextureRect
+            Columns = 3,
+            HorizontalAlignment = HAlignment.Center,
+            HSeparationOverride = 5,
+            VSeparationOverride = 1,
+        };
+
+        foreach (var (id, value) in CasinoPaytable)
+        {
+            var item = new BoxContainer
+            {
+                Orientation = LayoutOrientation.Horizontal,
+                SeparationOverride = 1,
+                VerticalAlignment = VAlignment.Center,
+            };
+            var icon = new TextureRect
             {
                 Texture = CasinoSymbolTexture(id),
                 Stretch = TextureRect.StretchMode.KeepAspectCentered,
-                MinSize = new Vector2(22, 22),
-                MaxSize = new Vector2(22, 22),
-            });
-            paytable.AddChild(new Label
+                MinSize = new Vector2(18, 18),
+                MaxSize = new Vector2(18, 18),
+            };
+            var label = new Label
             {
-                Text = $"×{multiplier}",
+                Text = value,
                 FontOverride = _smallPixelFont,
-                FontColorOverride = Color.FromHex("#FFE08A"),
+                FontColorOverride = Color.FromHex("#FFD34E"),
                 VerticalAlignment = VAlignment.Center,
-                Margin = new Thickness(0, 0, 6, 0),
-            });
+            };
+            item.AddChild(icon);
+            item.AddChild(label);
+            paytable.AddChild(item);
+            _casinoPaytableViews.Add((icon, label));
         }
 
-        root.AddChild(paytable);
+        var paytablePanel = new PanelContainer
+        {
+            PanelOverride = new StyleBoxFlat
+            {
+                BackgroundColor = Color.FromHex("#140D0B"),
+                BorderColor = Color.FromHex("#5E4530"),
+                BorderThickness = new Thickness(1),
+                ContentMarginLeftOverride = 4,
+                ContentMarginRightOverride = 4,
+                ContentMarginTopOverride = 2,
+                ContentMarginBottomOverride = 2,
+            },
+        };
+        paytablePanel.AddChild(paytable);
+        boards.AddChild(paytablePanel);
+        StartCasinoPaytableAnimation();
+
+        var patterns = new GridContainer
+        {
+            Columns = 3,
+            HorizontalAlignment = HAlignment.Center,
+            HSeparationOverride = 4,
+            VSeparationOverride = 1,
+        };
+
+        foreach (var (texture, name, multiplier) in CasinoPatterns)
+        {
+            var item = new BoxContainer
+            {
+                Orientation = LayoutOrientation.Horizontal,
+                SeparationOverride = 1,
+                VerticalAlignment = VAlignment.Center,
+                ToolTip = $"{name} {multiplier}",
+            };
+            item.AddChild(new TextureRect
+            {
+                Texture = _resourceCache.GetTexture($"/Textures/_Daiquiri/Googolplex/Casino/{texture}.png"),
+                Stretch = TextureRect.StretchMode.KeepAspectCentered,
+                MinSize = new Vector2(34, 19),
+                MaxSize = new Vector2(34, 19),
+            });
+            item.AddChild(new Label
+            {
+                Text = multiplier,
+                FontOverride = _smallPixelFont,
+                FontColorOverride = Color.FromHex("#FFD34E"),
+                VerticalAlignment = VAlignment.Center,
+            });
+            patterns.AddChild(item);
+        }
+
+        var patternsPanel = new PanelContainer
+        {
+            PanelOverride = new StyleBoxFlat
+            {
+                BackgroundColor = Color.FromHex("#140D0B"),
+                BorderColor = Color.FromHex("#5E4530"),
+                BorderThickness = new Thickness(1),
+                ContentMarginLeftOverride = 4,
+                ContentMarginRightOverride = 4,
+                ContentMarginTopOverride = 2,
+                ContentMarginBottomOverride = 2,
+            },
+        };
+        patternsPanel.AddChild(patterns);
+        boards.AddChild(patternsPanel);
+        middle.AddChild(boards);
+
+        root.AddChild(middle);
 
         var spinButton = MakeCasinoButton(
             _casinoSlotsSpinning
@@ -775,11 +935,14 @@ public sealed partial class GoogolplexUiFragment
             () =>
             {
                 if (!_casinoSlotsSpinning)
+                {
                     StartCasinoSlotsSpin();
+                    _casinoLeverButton?.PlayAutoPull();
+                }
             },
             expand: true,
-            activeColor: "#B8860B");
-        spinButton.MinHeight = 38;
+            activeColor: "#C8891A");
+        spinButton.MinHeight = 34;
         spinButton.Label.FontOverride = _pixelFont;
         spinButton.Disabled = _casinoSlotsSpinning || !canSpin;
         _casinoSpinButton = spinButton;
@@ -789,13 +952,56 @@ public sealed partial class GoogolplexUiFragment
         {
             Text = _localization.GetString("casino-slots-rules"),
             FontOverride = _smallPixelFont,
-            FontColorOverride = Color.FromHex("#8DB9A3"),
+            FontColorOverride = Color.FromHex("#A8946F"),
             HorizontalAlignment = HAlignment.Center,
-            Margin = new Thickness(0, 2, 0, 0),
         });
 
         cabinet.AddChild(root);
         CasinoContent.AddChild(cabinet);
+    }
+
+    private Texture[] GetCasinoLeverFrames()
+    {
+        if (_casinoLeverFrames != null)
+            return _casinoLeverFrames;
+
+        var frames = new Texture[36];
+        for (var i = 0; i < frames.Length; i++)
+            frames[i] = _resourceCache.GetTexture($"/Textures/_Daiquiri/Googolplex/Casino/lever_{i:00}.png");
+
+        _casinoLeverFrames = frames;
+        return frames;
+    }
+
+    private void StartCasinoPaytableAnimation()
+    {
+        _casinoPaytableAnimGeneration++;
+        _casinoPaytableAnimPhase = 0f;
+        TickCasinoPaytableAnimation(_casinoPaytableAnimGeneration);
+    }
+
+    private void TickCasinoPaytableAnimation(int generation)
+    {
+        if (generation != _casinoPaytableAnimGeneration || !CasinoPage.Visible)
+            return;
+
+        _casinoPaytableAnimPhase += 0.6f;
+        for (var i = 0; i < _casinoPaytableViews.Count; i++)
+        {
+            var (icon, label) = _casinoPaytableViews[i];
+            var wave = 0.5f + 0.5f * MathF.Cos(_casinoPaytableAnimPhase - i * 0.95f);
+            icon.Modulate = Color.InterpolateBetween(Color.FromHex("#9A9480"), Color.White, wave);
+            label.Modulate = Color.InterpolateBetween(Color.FromHex("#9A8446"), Color.White, wave);
+        }
+
+        for (var i = 0; i < _casinoBulbViews.Count; i++)
+        {
+            var (bulb, baseColor) = _casinoBulbViews[i];
+            var wave = 0.5f + 0.5f * MathF.Cos(_casinoPaytableAnimPhase * 2.6f - i * 0.75f);
+            bulb.FontColorOverride = Color.InterpolateBetween(Color.FromHex("#2A2220"), baseColor, wave);
+        }
+
+        Timer.Spawn(TimeSpan.FromMilliseconds(50), () => TickCasinoPaytableAnimation(generation));
     }
 
     private void BuildCasinoRoulette()
@@ -900,5 +1106,376 @@ public sealed partial class GoogolplexUiFragment
             HorizontalAlignment = HAlignment.Center,
             Margin = new Thickness(0, 6, 0, 0),
         });
+    }
+
+    private sealed class CasinoLeverControl : Control
+    {
+        private const float PullDistance = 76f;
+        private const float PullThreshold = 0.82f;
+        private const float SpringStiffness = 420f;
+        private const float SpringDamping = 22.5f;
+        private const float AutoPullDuration = 0.13f;
+
+        private readonly Texture[] _frames;
+        private readonly IGameTiming _timing = IoCManager.Resolve<IGameTiming>();
+        private float _progress;
+        private float _springVelocity;
+        private bool _dragging;
+        private bool _autoPulling;
+        private float _autoPullElapsed;
+        private float _dragStartY;
+        private bool _canPull = true;
+        private long _lastTickMs;
+        private CancellationTokenSource? _animationCts;
+
+        public event Action? OnPulled;
+
+        public bool CanPull
+        {
+            get => _canPull;
+            set
+            {
+                if (_canPull == value)
+                    return;
+
+                _canPull = value;
+                Modulate = value ? Color.White : Color.FromHex("#666666");
+                if (!value && _dragging)
+                {
+                    _dragging = false;
+                    StartSpringBack();
+                }
+            }
+        }
+
+        public CasinoLeverControl(Texture[] frames)
+        {
+            _frames = frames;
+            MouseFilter = MouseFilterMode.Stop;
+            MinSize = new Vector2(48, 120);
+            Modulate = Color.White;
+        }
+
+        public void PlayAutoPull()
+        {
+            StopAnimation();
+            _dragging = false;
+            _progress = 0f;
+            _springVelocity = 0f;
+            _autoPulling = true;
+            _autoPullElapsed = 0f;
+            StartAnimationLoop();
+        }
+
+        protected override Vector2 MeasureOverride(Vector2 availableSize)
+        {
+            return new Vector2(48, 120);
+        }
+
+        protected override void ExitedTree()
+        {
+            base.ExitedTree();
+            StopAnimation();
+        }
+
+        protected override void ControlFocusExited()
+        {
+            base.ControlFocusExited();
+            if (!_dragging)
+                return;
+
+            _dragging = false;
+            StartSpringBack();
+        }
+
+        protected override void KeyBindDown(GUIBoundKeyEventArgs args)
+        {
+            base.KeyBindDown(args);
+            if (args.Function != EngineKeyFunctions.UIClick || !CanPull || _dragging)
+                return;
+
+            StopAnimation();
+            _dragging = true;
+            _autoPulling = false;
+            _springVelocity = 0f;
+            _progress = 0.03f;
+            _dragStartY = GlobalPosition.Y + args.RelativePosition.Y;
+            args.Handle();
+        }
+
+        protected override void KeyBindUp(GUIBoundKeyEventArgs args)
+        {
+            base.KeyBindUp(args);
+            if (args.Function != EngineKeyFunctions.UIClick || !_dragging)
+                return;
+
+            _dragging = false;
+            var pulled = _progress >= PullThreshold && CanPull;
+            StartSpringBack();
+            args.Handle();
+            if (pulled)
+                OnPulled?.Invoke();
+        }
+
+        protected override void MouseMove(GUIMouseMoveEventArgs args)
+        {
+            base.MouseMove(args);
+            if (!_dragging || !CanPull)
+                return;
+
+            var delta = args.GlobalPosition.Y - _dragStartY;
+            _progress = Math.Clamp(0.03f + delta / PullDistance, 0f, 1f);
+        }
+
+        protected override void Draw(DrawingHandleScreen handle)
+        {
+            base.Draw(handle);
+            if (_frames.Length == 0)
+                return;
+
+            var index = GetFrameIndex(_progress);
+            handle.DrawTextureRect(_frames[index], PixelSizeBox);
+        }
+
+        private static int GetFrameIndex(float progress)
+        {
+            if (progress < 0f)
+                return Math.Clamp((int) MathF.Round((progress + 0.2f) / 0.04f), 0, 4);
+
+            return 5 + Math.Clamp((int) MathF.Round(progress * 30f), 0, 30);
+        }
+
+        private void StartSpringBack()
+        {
+            StopAnimation();
+            _autoPulling = false;
+            _springVelocity = 0f;
+            StartAnimationLoop();
+        }
+
+        private void StartAnimationLoop()
+        {
+            _lastTickMs = (long) _timing.RealTime.TotalMilliseconds;
+            var cts = new CancellationTokenSource();
+            _animationCts = cts;
+            Timer.SpawnRepeating(TimeSpan.FromMilliseconds(16), () => TickAnimation(cts.Token), cts.Token);
+        }
+
+        private void StopAnimation()
+        {
+            if (_animationCts == null)
+                return;
+
+            _animationCts.Cancel();
+            _animationCts.Dispose();
+            _animationCts = null;
+            _autoPulling = false;
+        }
+
+        private void TickAnimation(CancellationToken token)
+        {
+            if (token.IsCancellationRequested)
+                return;
+
+            var now = (long) _timing.RealTime.TotalMilliseconds;
+            var dt = Math.Clamp((now - _lastTickMs) / 1000f, 0.001f, 0.05f);
+            _lastTickMs = now;
+
+            if (_autoPulling)
+            {
+                _autoPullElapsed += dt;
+                var t = Math.Clamp(_autoPullElapsed / AutoPullDuration, 0f, 1f);
+                _progress = t * t * (3f - 2f * t);
+                if (t >= 1f)
+                {
+                    _autoPulling = false;
+                    _springVelocity = 0f;
+                }
+                return;
+            }
+
+            var remaining = dt;
+            while (remaining > 0f)
+            {
+                var step = MathF.Min(remaining, 0.01f);
+                var accel = -SpringStiffness * _progress - SpringDamping * _springVelocity;
+                _springVelocity += accel * step;
+                _progress += _springVelocity * step;
+                remaining -= step;
+            }
+
+            if (MathF.Abs(_progress) < 0.003f && MathF.Abs(_springVelocity) < 0.03f)
+            {
+                _progress = 0f;
+                _springVelocity = 0f;
+                _animationCts?.Cancel();
+            }
+        }
+    }
+
+    private sealed class CasinoReelControl : Control
+    {
+        private const float CellWidth = 42f;
+        private const float CellHeight = 42f;
+        private const float CellGap = 3f;
+        private const float CellStep = CellHeight + CellGap;
+        private const float ReelHeight = CellHeight * 3f + CellGap * 2f;
+        private const float SpinSpeed = 1050f;
+        private const float SpinAccelTime = 0.12f;
+        private const float SettleDuration = 0.30f;
+        private const int StripLength = 256;
+        private const int StripBase = 128;
+
+        private readonly Dictionary<string, Texture> _textures;
+        private readonly string[] _spinSymbols;
+        private readonly string[] _strip = new string[StripLength];
+        private string[] _finalSymbols;
+        private float _offset;
+        private float _spinTime;
+        private float _settleTime;
+        private float _settleFrom;
+        private float _settleTarget;
+        private bool _spinning;
+        private bool _settling;
+
+        public bool IsStopped => !_spinning;
+
+        public CasinoReelControl(Dictionary<string, Texture> textures, string[] spinSymbols, string[] finalSymbols)
+        {
+            _textures = textures;
+            _spinSymbols = spinSymbols;
+            _finalSymbols = (string[]) finalSymbols.Clone();
+            RectClipContent = true;
+            MinSize = new Vector2(CellWidth, ReelHeight);
+        }
+
+        public void StartSpin()
+        {
+            for (var i = 0; i < StripLength; i++)
+                _strip[i] = _spinSymbols[Random.Shared.Next(_spinSymbols.Length)];
+
+            _offset = 0f;
+            _spinTime = 0f;
+            _settleTime = 0f;
+            _spinning = true;
+            _settling = false;
+        }
+
+        public void StopSpin(string[] finalSymbols)
+        {
+            if (!_spinning || _settling)
+                return;
+
+            _finalSymbols = (string[]) finalSymbols.Clone();
+            var current = (int) MathF.Floor(_offset / CellStep);
+            var targetLogical = current + 5;
+            _strip[Mod(targetLogical)] = _finalSymbols[0];
+            _strip[Mod(targetLogical - 1)] = _finalSymbols[1];
+            _strip[Mod(targetLogical - 2)] = _finalSymbols[2];
+
+            _settleFrom = _offset;
+            _settleTarget = targetLogical * CellStep;
+            _settleTime = 0f;
+            _settling = true;
+        }
+
+        public void Update(float dt)
+        {
+            if (!_spinning)
+                return;
+
+            if (!_settling)
+            {
+                _spinTime += dt;
+                var speed = SpinSpeed * Math.Clamp(_spinTime / SpinAccelTime, 0f, 1f);
+                _offset += speed * dt;
+                return;
+            }
+
+            _settleTime += dt;
+            var t = Math.Clamp(_settleTime / SettleDuration, 0f, 1f);
+            if (t < 0.75f)
+            {
+                var x = t / 0.75f;
+                var eased = 1f - MathF.Pow(1f - x, 3f);
+                _offset = _settleFrom + (_settleTarget - _settleFrom) * eased;
+                return;
+            }
+
+            var bounce = (t - 0.75f) / 0.25f;
+            _offset = _settleTarget + 4f * MathF.Sin(bounce * MathF.PI) * (1f - bounce);
+            if (t >= 1f)
+            {
+                _offset = _settleTarget;
+                _spinning = false;
+                _settling = false;
+            }
+        }
+
+        private static int Mod(int index)
+        {
+            var m = (index + StripBase) % StripLength;
+            return m < 0 ? m + StripLength : m;
+        }
+
+        protected override Vector2 MeasureOverride(Vector2 availableSize)
+        {
+            return new Vector2(CellWidth, ReelHeight);
+        }
+
+        protected override void Draw(DrawingHandleScreen handle)
+        {
+            base.Draw(handle);
+            var scale = UIScale;
+            if (!(scale > 0f) || !float.IsFinite(scale))
+                scale = 1f;
+
+            var cellW = CellWidth * scale;
+            var cellH = CellHeight * scale;
+
+            if (!_spinning || !float.IsFinite(_offset))
+            {
+                for (var r = 0; r < 3; r++)
+                {
+                    var y = r * CellStep * scale;
+                    var rect = new UIBox2(0, y, cellW, y + cellH);
+                    DrawCell(handle, rect, _finalSymbols[r], scale);
+                }
+                return;
+            }
+
+            handle.DrawRect(PixelSizeBox, Color.FromHex("#1A0F0A"));
+
+            var start = (int) MathF.Floor(_offset / CellStep) + 1;
+            for (var k = 0; k < 8; k++)
+            {
+                var j = start - k;
+                var y = (_offset - j * CellStep) * scale;
+                if (y >= PixelSizeBox.Height || y + cellH <= 0f)
+                    continue;
+
+                var rect = new UIBox2(0, y, cellW, y + cellH);
+                DrawCell(handle, rect, _strip[Mod(j)], scale);
+            }
+        }
+
+        private void DrawCell(DrawingHandleScreen handle, UIBox2 rect, string symbol, float scale)
+        {
+            handle.DrawRect(rect, Color.FromHex("#5A4026"));
+            var border = 2f * scale;
+            var inner = new UIBox2(rect.Left + border, rect.Top + border, rect.Right - border, rect.Bottom - border);
+            handle.DrawRect(inner, Color.FromHex("#101715"));
+            var inner2 = new UIBox2(inner.Left + scale, inner.Top + scale, inner.Right - scale, inner.Bottom - scale);
+            handle.DrawRect(inner2, Color.FromHex("#17221E"));
+
+            if (!_textures.TryGetValue(symbol, out var texture))
+                return;
+
+            var symbolSize = 32f * scale;
+            var cx = (rect.Left + rect.Right) * 0.5f;
+            var cy = (rect.Top + rect.Bottom) * 0.5f;
+            var texRect = UIBox2.FromDimensions(cx - symbolSize * 0.5f, cy - symbolSize * 0.5f, symbolSize, symbolSize);
+            handle.DrawTextureRect(texture, texRect);
+        }
     }
 }

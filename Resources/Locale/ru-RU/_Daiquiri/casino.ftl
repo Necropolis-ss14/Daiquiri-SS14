@@ -1,5 +1,5 @@
-casino-site-name = Lucky.NT
-casino-site-description = Онлайн-казино станции: слоты Clover Pit.
+casino-site-name = LuckPit
+casino-site-description = Онлайн-казино станции: слоты LuckPit.
 
 casino-balance = Казино: { $amount } кр.
 casino-account = Счёт: { $amount } кр.
@@ -17,7 +17,7 @@ casino-slots-title = CLOVER PIT
 casino-slots-lever = Дёрнуть рычаг
 casino-slots-spinning = КРУТИТСЯ...
 casino-slots-spin = ДЁРНУТЬ ЗА РЫЧАГ — { $bet } кр.
-casino-slots-rules = Три в ряд: 🍀 ×300, BAR ×120, 🔔 ×60, 🍇 ×30, 🍋 ×15, 🍒 ×8. Две вишни ×2, одна вишня — возврат ставки.
+casino-slots-rules = 5×3: узор × стоимость символа.
 casino-slots-result-win = ВЫИГРЫШ: +{ $payout } кр.
 casino-slots-result-push = Ставка возвращена.
 casino-slots-result-lose = Мимо.

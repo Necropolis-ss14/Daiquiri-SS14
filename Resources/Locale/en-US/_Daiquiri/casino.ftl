@@ -1,5 +1,5 @@
-casino-site-name = Lucky.NT
-casino-site-description = Station online casino: Clover Pit slots.
+casino-site-name = LuckPit
+casino-site-description = Station online casino: LuckPit slots.
 
 casino-balance = Casino: { $amount } cr.
 casino-account = Account: { $amount } cr.
@@ -17,7 +17,7 @@ casino-slots-title = CLOVER PIT
 casino-slots-lever = Pull lever
 casino-slots-spinning = SPINNING...
 casino-slots-spin = PULL LEVER — { $bet } cr.
-casino-slots-rules = Three in a row: 🍀 ×300, BAR ×120, 🔔 ×60, 🍇 ×30, 🍋 ×15, 🍒 ×8. Two cherries ×2, one cherry returns your bet.
+casino-slots-rules = 5×3: pattern × symbol value.
 casino-slots-result-win = WIN: +{ $payout } cr.
 casino-slots-result-push = Bet returned.
 casino-slots-result-lose = No luck.

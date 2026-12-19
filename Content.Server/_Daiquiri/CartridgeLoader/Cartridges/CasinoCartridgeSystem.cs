@@ -23,9 +23,13 @@ public sealed partial class CasinoCartridgeSystem : EntitySystem
     private const int MaxBet = 10000;
     private const int MaxTransfer = 1000000;
 
-    private static readonly string[] SlotSymbols = { "clover", "bar", "bell", "grape", "lemon", "cherry", "blank" };
-    private static readonly int[] SlotWeights = { 1, 3, 5, 8, 12, 16, 25 };
-    private static readonly int[] SlotTriplePayouts = { 300, 120, 60, 30, 15, 8, 0 };
+    private const int SlotColumns = 5;
+    private const int SlotRows = 3;
+
+    private static readonly string[] SlotSymbols = { "clover", "bar", "bell", "grape", "lemon", "cherry" };
+    private static readonly int[] SlotWeights = { 2, 4, 7, 11, 17, 24 };
+    private static readonly float[] SlotValues = { 3f, 2f, 1.5f, 1.5f, 0.5f, 0.5f };
+    private static readonly (string Name, int Multiplier, int Mask)[] SlotPatterns = BuildSlotPatterns();
 
     private static readonly HashSet<int> RedNumbers = new()
     {
@@ -173,45 +177,191 @@ public sealed partial class CasinoCartridgeSystem : EntitySystem
         return true;
     }
 
+    private static (string Name, int Multiplier, int Mask)[] BuildSlotPatterns()
+    {
+        var patterns = new List<(string Name, int Multiplier, int Mask)>();
+
+        for (var r = 0; r < SlotRows; r++)
+        {
+            for (var c0 = 0; c0 < SlotColumns - 2; c0++)
+            {
+                var mask = 0;
+                for (var k = 0; k < 3; k++)
+                    mask |= 1 << ((c0 + k) * SlotRows + r);
+                patterns.Add(("HOR", 1, mask));
+            }
+
+            for (var c0 = 0; c0 < SlotColumns - 3; c0++)
+            {
+                var mask = 0;
+                for (var k = 0; k < 4; k++)
+                    mask |= 1 << ((c0 + k) * SlotRows + r);
+                patterns.Add(("HOR-L", 2, mask));
+            }
+
+            var fullRow = 0;
+            for (var c = 0; c < SlotColumns; c++)
+                fullRow |= 1 << (c * SlotRows + r);
+            patterns.Add(("HOR-XL", 3, fullRow));
+        }
+
+        for (var c = 0; c < SlotColumns; c++)
+        {
+            var mask = 0;
+            for (var r = 0; r < SlotRows; r++)
+                mask |= 1 << (c * SlotRows + r);
+            patterns.Add(("VER", 1, mask));
+        }
+
+        for (var c0 = 0; c0 < SlotColumns - 2; c0++)
+        {
+            var downRight = 0;
+            var downLeft = 0;
+            for (var k = 0; k < 3; k++)
+            {
+                downRight |= 1 << ((c0 + k) * SlotRows + k);
+                downLeft |= 1 << ((c0 + 2 - k) * SlotRows + k);
+            }
+            patterns.Add(("DIAG", 1, downRight));
+            patterns.Add(("DIAG", 1, downLeft));
+        }
+
+        var zig = 0;
+        var zag = 0;
+        var zigRows = new[] { 2, 1, 0, 1, 2 };
+        var zagRows = new[] { 0, 1, 2, 1, 0 };
+        for (var c = 0; c < SlotColumns; c++)
+        {
+            zig |= 1 << (c * SlotRows + zigRows[c]);
+            zag |= 1 << (c * SlotRows + zagRows[c]);
+        }
+        patterns.Add(("ZIG", 4, zig));
+        patterns.Add(("ZAG", 4, zag));
+
+        var above = (1 << (2 * SlotRows)) | (1 << (1 * SlotRows + 1)) | (1 << (3 * SlotRows + 1));
+        var below = (1 << (1 * SlotRows + 1)) | (1 << (3 * SlotRows + 1)) | (1 << (2 * SlotRows + 2));
+        for (var c = 0; c < SlotColumns; c++)
+        {
+            above |= 1 << (c * SlotRows + 2);
+            below |= 1 << (c * SlotRows);
+        }
+        patterns.Add(("ABOVE", 7, above));
+        patterns.Add(("BELOW", 7, below));
+
+        var eye = 0;
+        for (var c = 1; c <= 3; c++)
+        {
+            eye |= 1 << (c * SlotRows);
+            eye |= 1 << (c * SlotRows + 2);
+        }
+        eye |= 1 << (0 * SlotRows + 1) | 1 << (1 * SlotRows + 1);
+        eye |= 1 << (3 * SlotRows + 1) | 1 << (4 * SlotRows + 1);
+        patterns.Add(("EYE", 8, eye));
+
+        patterns.Add(("JACKPOT", 10, (1 << (SlotColumns * SlotRows)) - 1));
+        return patterns.ToArray();
+    }
+
     private void SpinSlots(EntityUid loader, ICommonSession session, int bet)
     {
         if (!TryTakeBet(loader, session, bet, "slots"))
             return;
 
-        var reels = new int[3];
-        for (var i = 0; i < 3; i++)
-            reels[i] = PickSlotSymbol();
-
-        var multiplier = 0;
-        if (reels[0] == reels[1] && reels[1] == reels[2])
+        var grid = new int[SlotColumns, SlotRows];
+        for (var c = 0; c < SlotColumns; c++)
         {
-            multiplier = SlotTriplePayouts[reels[0]];
+            for (var r = 0; r < SlotRows; r++)
+                grid[c, r] = PickSlotSymbol();
         }
-        else
+
+        Span<int> matchedIndex = stackalloc int[SlotPatterns.Length];
+        Span<int> matchedSymbol = stackalloc int[SlotPatterns.Length];
+        var matchedCount = 0;
+
+        for (var i = 0; i < SlotPatterns.Length; i++)
         {
-            var cherries = 0;
-            foreach (var reel in reels)
+            var pattern = SlotPatterns[i];
+            var first = true;
+            var symbol = -1;
+            var match = true;
+
+            for (var c = 0; c < SlotColumns && match; c++)
             {
-                if (reel == 5)
-                    cherries++;
+                for (var r = 0; r < SlotRows; r++)
+                {
+                    var bit = 1 << (c * SlotRows + r);
+                    if ((pattern.Mask & bit) == 0)
+                        continue;
+
+                    if (first)
+                    {
+                        symbol = grid[c, r];
+                        first = false;
+                    }
+                    else if (grid[c, r] != symbol)
+                    {
+                        match = false;
+                        break;
+                    }
+                }
             }
 
-            if (cherries == 2)
-                multiplier = 2;
-            else if (cherries == 1)
-                multiplier = 1;
+            if (!match || first)
+                continue;
+
+            matchedIndex[matchedCount] = i;
+            matchedSymbol[matchedCount] = symbol;
+            matchedCount++;
         }
 
-        var payout = bet * multiplier;
+        var totalScore = 0f;
+        var jackpot = false;
+
+        for (var i = 0; i < matchedCount; i++)
+        {
+            var pattern = SlotPatterns[matchedIndex[i]];
+            var suppressed = false;
+
+            for (var j = 0; j < matchedCount; j++)
+            {
+                if (i == j)
+                    continue;
+
+                var other = SlotPatterns[matchedIndex[j]];
+                if (other.Name == "JACKPOT")
+                    continue;
+
+                if (other.Mask != pattern.Mask && (pattern.Mask & other.Mask) == pattern.Mask)
+                {
+                    suppressed = true;
+                    break;
+                }
+            }
+
+            if (suppressed)
+                continue;
+
+            totalScore += pattern.Multiplier * SlotValues[matchedSymbol[i]];
+            if (pattern.Name == "JACKPOT")
+                jackpot = true;
+        }
+
+        var payout = (int) Math.Floor(bet * totalScore + 0.0001f);
         SetBalance(session, GetBalance(session) + payout);
 
         var message = payout > bet
-            ? multiplier >= 20 ? "casino-slots-jackpot" : "casino-slots-win"
+            ? jackpot || totalScore >= 10f ? "casino-slots-jackpot" : "casino-slots-win"
             : payout == bet ? "casino-slots-push" : "casino-slots-lose";
 
-        PlaySound(loader, "slot_spin", -11f);
+        PlaySound(loader, "slot_spin", -10f);
 
-        var result = $"{SlotSymbols[reels[0]]}|{SlotSymbols[reels[1]]}|{SlotSymbols[reels[2]]}";
+        var columns = new string[SlotColumns];
+        for (var c = 0; c < SlotColumns; c++)
+        {
+            columns[c] =
+                $"{SlotSymbols[grid[c, 0]]},{SlotSymbols[grid[c, 1]]},{SlotSymbols[grid[c, 2]]}";
+        }
+        var result = string.Join("|", columns);
         SendState(loader, session, true, message, "slots", result, bet, payout);
     }
 
