@@ -13,6 +13,7 @@ public sealed class CasinoUiState : BoundUserInterfaceState
     public readonly string Result;
     public readonly int Bet;
     public readonly int Payout;
+    public readonly string Combinations;
 
     public CasinoUiState(
         int balance,
@@ -22,7 +23,8 @@ public sealed class CasinoUiState : BoundUserInterfaceState
         string game = "",
         string result = "",
         int bet = 0,
-        int payout = 0)
+        int payout = 0,
+        string combinations = "")
     {
         Balance = balance;
         Credits = credits;
@@ -32,5 +34,6 @@ public sealed class CasinoUiState : BoundUserInterfaceState
         Result = result;
         Bet = bet;
         Payout = payout;
+        Combinations = combinations;
     }
 }

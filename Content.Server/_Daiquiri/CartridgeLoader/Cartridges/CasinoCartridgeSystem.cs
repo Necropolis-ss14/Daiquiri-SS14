@@ -20,8 +20,8 @@ public sealed partial class CasinoCartridgeSystem : EntitySystem
     private const string CreditsResource = "credits";
     private const string BalancesFile = "casino_balances.json";
     private const int MinBet = 10;
-    private const int MaxBet = 10000;
-    private const int MaxTransfer = 1000000;
+    private const int MaxBet = 100000;
+    private const int MaxTransfer = 100000000;
 
     private const int SlotColumns = 5;
     private const int SlotRows = 3;
@@ -316,6 +316,7 @@ public sealed partial class CasinoCartridgeSystem : EntitySystem
 
         var totalScore = 0f;
         var jackpot = false;
+        var combinations = new List<string>();
 
         for (var i = 0; i < matchedCount; i++)
         {
@@ -344,14 +345,23 @@ public sealed partial class CasinoCartridgeSystem : EntitySystem
             totalScore += pattern.Multiplier * SlotValues[matchedSymbol[i]];
             if (pattern.Name == "JACKPOT")
                 jackpot = true;
+            combinations.Add($"{SlotPatternIcon(pattern.Name)}:{pattern.Mask}");
         }
+
+        var comboString = jackpot
+            ? $"10:{(1 << (SlotColumns * SlotRows)) - 1}"
+            : string.Join(";", combinations);
 
         var payout = (int) Math.Floor(bet * totalScore + 0.0001f);
         SetBalance(session, GetBalance(session) + payout);
 
-        var message = payout > bet
-            ? jackpot || totalScore >= 10f ? "casino-slots-jackpot" : "casino-slots-win"
-            : payout == bet ? "casino-slots-push" : "casino-slots-lose";
+        var message = payout == 0
+            ? "casino-slots-lose"
+            : jackpot || totalScore >= 10f
+                ? "casino-slots-jackpot"
+                : payout == bet
+                    ? "casino-slots-push"
+                    : "casino-slots-win";
 
         PlaySound(loader, "slot_spin", -10f);
 
@@ -362,7 +372,25 @@ public sealed partial class CasinoCartridgeSystem : EntitySystem
                 $"{SlotSymbols[grid[c, 0]]},{SlotSymbols[grid[c, 1]]},{SlotSymbols[grid[c, 2]]}";
         }
         var result = string.Join("|", columns);
-        SendState(loader, session, true, message, "slots", result, bet, payout);
+        SendState(loader, session, true, message, "slots", result, bet, payout, comboString);
+    }
+
+    private static int SlotPatternIcon(string name)
+    {
+        return name switch
+        {
+            "HOR" => 0,
+            "VER" => 1,
+            "DIAG" => 2,
+            "HOR-L" => 3,
+            "HOR-XL" => 4,
+            "ZIG" => 5,
+            "ZAG" => 6,
+            "ABOVE" => 7,
+            "BELOW" => 8,
+            "EYE" => 9,
+            _ => 10,
+        };
     }
 
     private int PickSlotSymbol()
@@ -464,11 +492,12 @@ public sealed partial class CasinoCartridgeSystem : EntitySystem
         string game = "",
         string result = "",
         int bet = 0,
-        int payout = 0)
+        int payout = 0,
+        string combinations = "")
     {
         _cartridgeLoader.UpdateCartridgeUiState(
             loader,
-            new CasinoUiState(GetBalance(session), GetCredits(session), success, message, game, result, bet, payout));
+            new CasinoUiState(GetBalance(session), GetCredits(session), success, message, game, result, bet, payout, combinations));
     }
 
     private string? BalancesPath()

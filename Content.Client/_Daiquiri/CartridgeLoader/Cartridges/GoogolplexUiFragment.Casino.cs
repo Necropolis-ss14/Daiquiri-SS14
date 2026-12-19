@@ -24,7 +24,7 @@ public sealed partial class GoogolplexUiFragment
     private const string CasinoButtonColor = "#145239";
     private const string CasinoAccentColor = "#FFC42E";
 
-    private static readonly int[] CasinoBets = { 10, 25, 50, 100, 250, 500 };
+    private static readonly int[] CasinoBets = { 10, 25, 50, 100, 250, 500, 10000, 35000, 100000 };
     private static readonly int[] CasinoDeposits = { 100, 500, 1000, 2500 };
 
     private static readonly string[] CasinoSlotIds =
@@ -86,11 +86,18 @@ public sealed partial class GoogolplexUiFragment
 
     private readonly List<CasinoReelControl> _casinoReelViews = new();
     private readonly List<(TextureRect Icon, Label Label)> _casinoPaytableViews = new();
+    private readonly List<Control> _casinoPatternViews = new();
+    private readonly List<(int PatternIndex, int Mask)> _casinoCombos = new();
     private CasinoLeverControl? _casinoLeverButton;
     private Button? _casinoSpinButton;
     private Texture[]? _casinoLeverFrames;
     private float _casinoPaytableAnimPhase;
     private CancellationTokenSource? _casinoPaytableAnimCts;
+    private string _casinoPendingCombinations = string.Empty;
+    private int _casinoComboIndex;
+    private int _casinoLastComboSoundIndex = -1;
+    private long _casinoComboStartMs;
+    private const long CasinoComboDurationMs = 850;
 
     private bool _casinoSlotsSpinning;
     private int _casinoSlotsGeneration;
@@ -199,6 +206,7 @@ public sealed partial class GoogolplexUiFragment
         _casinoResultGame = string.Empty;
         _casinoTab = "slots";
         CancelCasinoSlotsSpin();
+        ClearCasinoComboAnimation();
 
         BuildCasinoTabs();
         BuildCasinoBankRow();
@@ -217,6 +225,7 @@ public sealed partial class GoogolplexUiFragment
             if (!state.Success || string.IsNullOrEmpty(state.Result))
             {
                 CancelCasinoSlotsSpin();
+                ClearCasinoComboAnimation();
                 UpdateCasinoHeader();
                 if (!CasinoPage.Visible)
                     return;
@@ -330,6 +339,7 @@ public sealed partial class GoogolplexUiFragment
         _casinoPendingBet = state.Bet;
         _casinoPendingPayout = state.Payout;
         _casinoPendingMessage = state.Message;
+        _casinoPendingCombinations = state.Combinations;
         _casinoSlotsPending = true;
         _casinoSlotsResultMs = CasinoNowMs;
 
@@ -361,6 +371,90 @@ public sealed partial class GoogolplexUiFragment
         StopCasinoSpinAnimation();
         _casinoPaytableAnimCts?.Cancel();
         _casinoPaytableAnimCts = null;
+        ClearCasinoComboAnimation();
+    }
+
+    private void ClearCasinoComboAnimation()
+    {
+        _casinoCombos.Clear();
+        _casinoComboIndex = 0;
+        _casinoLastComboSoundIndex = -1;
+        _casinoComboStartMs = 0;
+        foreach (var reel in _casinoReelViews)
+            reel.SetHighlight(0, 0f);
+        foreach (var view in _casinoPatternViews)
+            view.Modulate = Color.White;
+    }
+
+    private void StartCasinoComboAnimation()
+    {
+        _casinoCombos.Clear();
+        _casinoComboIndex = 0;
+        _casinoLastComboSoundIndex = -1;
+        _casinoComboStartMs = CasinoNowMs;
+
+        var parts = _casinoPendingCombinations.Split(';', StringSplitOptions.RemoveEmptyEntries);
+        foreach (var part in parts)
+        {
+            var kv = part.Split(':');
+            if (kv.Length != 2 ||
+                !int.TryParse(kv[0], out var patternIndex) ||
+                !int.TryParse(kv[1], out var mask) ||
+                mask == 0)
+            {
+                continue;
+            }
+
+            _casinoCombos.Add((patternIndex, mask));
+        }
+    }
+
+    private void UpdateCasinoCombos()
+    {
+        if (_casinoCombos.Count == 0)
+            return;
+
+        var now = CasinoNowMs;
+        while (_casinoComboIndex < _casinoCombos.Count &&
+               now - _casinoComboStartMs >= CasinoComboDurationMs)
+        {
+            _casinoComboIndex++;
+            _casinoComboStartMs += CasinoComboDurationMs;
+        }
+
+        if (_casinoComboIndex >= _casinoCombos.Count)
+        {
+            foreach (var reel in _casinoReelViews)
+                reel.SetHighlight(0, 0f);
+            foreach (var view in _casinoPatternViews)
+                view.Modulate = Color.White;
+            _casinoCombos.Clear();
+            _casinoComboIndex = 0;
+            return;
+        }
+
+        var combo = _casinoCombos[_casinoComboIndex];
+        if (_casinoLastComboSoundIndex != _casinoComboIndex)
+        {
+            _casinoLastComboSoundIndex = _casinoComboIndex;
+            PlayGoogolplexSound("/Audio/_Daiquiri/Casino/combo.ogg", -6f);
+        }
+
+        var t = Math.Clamp((now - _casinoComboStartMs) / (float) CasinoComboDurationMs, 0f, 1f);
+        var pulse = 0.35f + 0.65f * (0.5f + 0.5f * MathF.Sin(t * MathF.PI * 4f));
+
+        for (var c = 0; c < _casinoReelViews.Count && c < CasinoReelCount; c++)
+        {
+            var rowMask = (combo.Mask >> (c * CasinoRowCount)) & 0x7;
+            _casinoReelViews[c].SetHighlight(rowMask, pulse);
+        }
+
+        for (var i = 0; i < _casinoPatternViews.Count; i++)
+        {
+            _casinoPatternViews[i].Modulate = i == combo.PatternIndex
+                ? Color.InterpolateBetween(Color.FromHex("#FFD34E"), Color.White, pulse)
+                : Color.FromHex("#4A4038");
+        }
     }
 
     private void StartCasinoSlotsSpin()
@@ -386,6 +480,7 @@ public sealed partial class GoogolplexUiFragment
             _casinoReelStopFinished[i] = false;
         }
 
+        ClearCasinoComboAnimation();
         foreach (var reel in _casinoReelViews)
             reel.StartSpin();
 
@@ -468,16 +563,12 @@ public sealed partial class GoogolplexUiFragment
         _casinoResultText = _casinoPendingResultText;
         _casinoResultColor = _casinoPendingResultColor;
 
-        if (_casinoPendingPayout > _casinoPendingBet)
+        if (_casinoPendingPayout > 0)
         {
             var big = _casinoPendingPayout >= _casinoPendingBet * 10;
             PlayGoogolplexSound(
                 big ? "/Audio/_Daiquiri/Casino/win_big.ogg" : "/Audio/_Daiquiri/Casino/win_small.ogg",
                 big ? -3f : -5f);
-        }
-        else if (_casinoPendingPayout == _casinoPendingBet)
-        {
-            PlayGoogolplexSound("/Audio/_Daiquiri/Casino/slot_stop.ogg", -8f);
         }
         else
         {
@@ -488,10 +579,14 @@ public sealed partial class GoogolplexUiFragment
             _casinoPendingMessage,
             ("payout", _casinoPendingPayout),
             ("bet", _casinoPendingBet));
-        ShowCasinoToast(text, _casinoPendingPayout >= _casinoPendingBet);
+        ShowCasinoToast(text, _casinoPendingPayout > 0);
 
         if (CasinoPage.Visible)
+        {
+            StartCasinoComboAnimation();
             BuildCasinoContent();
+            UpdateCasinoCombos();
+        }
     }
 
     private static void ParseCasinoReels(string result, string[,] target)
@@ -654,10 +749,16 @@ public sealed partial class GoogolplexUiFragment
         _casinoLeverButton = null;
         _casinoSpinButton = null;
 
+        var betSection = new BoxContainer
+        {
+            Orientation = LayoutOrientation.Vertical,
+            SeparationOverride = 2,
+        };
         var betRow = new BoxContainer
         {
             Orientation = LayoutOrientation.Horizontal,
-            SeparationOverride = 6,
+            SeparationOverride = 4,
+            HorizontalAlignment = HAlignment.Center,
         };
         betRow.AddChild(new Label
         {
@@ -667,19 +768,31 @@ public sealed partial class GoogolplexUiFragment
             VerticalAlignment = VAlignment.Center,
         });
 
-        foreach (var bet in CasinoBets)
+        var betRow2 = new BoxContainer
         {
-            var value = bet;
+            Orientation = LayoutOrientation.Horizontal,
+            SeparationOverride = 4,
+            HorizontalAlignment = HAlignment.Center,
+        };
+
+        for (var i = 0; i < CasinoBets.Length; i++)
+        {
+            var value = CasinoBets[i];
             var betButton = MakeCasinoButton(value.ToString(), _casinoBet == value, () =>
             {
                 _casinoBet = value;
                 BuildCasinoContent();
             });
             betButton.Disabled = _casinoSlotsSpinning;
-            betRow.AddChild(betButton);
+            if (i < 5)
+                betRow.AddChild(betButton);
+            else
+                betRow2.AddChild(betButton);
         }
 
-        CasinoContent.AddChild(betRow);
+        betSection.AddChild(betRow);
+        betSection.AddChild(betRow2);
+        CasinoContent.AddChild(betSection);
 
         switch (_casinoTab)
         {
@@ -849,6 +962,7 @@ public sealed partial class GoogolplexUiFragment
         boards.AddChild(paytablePanel);
         StartCasinoPaytableAnimation();
 
+        _casinoPatternViews.Clear();
         var patterns = new GridContainer
         {
             Columns = 3,
@@ -881,6 +995,7 @@ public sealed partial class GoogolplexUiFragment
                 VerticalAlignment = VAlignment.Center,
             });
             patterns.AddChild(item);
+            _casinoPatternViews.Add(item);
         }
 
         var patternsPanel = new PanelContainer
@@ -946,7 +1061,7 @@ public sealed partial class GoogolplexUiFragment
         var cts = new CancellationTokenSource();
         _casinoPaytableAnimCts = cts;
         _casinoPaytableAnimPhase = 0f;
-        Timer.SpawnRepeating(TimeSpan.FromMilliseconds(50), () => TickCasinoPaytableAnimation(cts.Token), cts.Token);
+        Timer.SpawnRepeating(TimeSpan.FromMilliseconds(33), () => TickCasinoPaytableAnimation(cts.Token), cts.Token);
     }
 
     private void TickCasinoPaytableAnimation(CancellationToken token)
@@ -954,7 +1069,7 @@ public sealed partial class GoogolplexUiFragment
         if (token.IsCancellationRequested || !CasinoPage.Visible)
             return;
 
-        _casinoPaytableAnimPhase += 0.6f;
+        _casinoPaytableAnimPhase += 0.4f;
         for (var i = 0; i < _casinoPaytableViews.Count; i++)
         {
             var (icon, label) = _casinoPaytableViews[i];
@@ -962,6 +1077,8 @@ public sealed partial class GoogolplexUiFragment
             icon.Modulate = Color.InterpolateBetween(Color.FromHex("#9A9480"), Color.White, wave);
             label.Modulate = Color.InterpolateBetween(Color.FromHex("#9A8446"), Color.White, wave);
         }
+
+        UpdateCasinoCombos();
     }
 
     private void BuildCasinoRoulette()
@@ -1296,8 +1413,16 @@ public sealed partial class GoogolplexUiFragment
         private float _settleTarget;
         private bool _spinning;
         private bool _settling;
+        private int _highlightMask;
+        private float _highlightPulse;
 
         public bool IsStopped => !_spinning;
+
+        public void SetHighlight(int rowMask, float pulse)
+        {
+            _highlightMask = rowMask;
+            _highlightPulse = pulse;
+        }
 
         public CasinoReelControl(Dictionary<string, Texture> textures, string[] spinSymbols, string[] finalSymbols)
         {
@@ -1398,7 +1523,7 @@ public sealed partial class GoogolplexUiFragment
                 {
                     var y = r * CellStep * scale;
                     var rect = new UIBox2(0, y, cellW, y + cellH);
-                    DrawCell(handle, rect, _finalSymbols[r], scale);
+                    DrawCell(handle, rect, _finalSymbols[r], scale, (_highlightMask & (1 << r)) != 0, _highlightPulse);
                 }
                 return;
             }
@@ -1418,14 +1543,23 @@ public sealed partial class GoogolplexUiFragment
             }
         }
 
-        private void DrawCell(DrawingHandleScreen handle, UIBox2 rect, string symbol, float scale)
+        private void DrawCell(DrawingHandleScreen handle, UIBox2 rect, string symbol, float scale, bool highlight = false, float pulse = 0f)
         {
-            handle.DrawRect(rect, Color.FromHex("#5A4026"));
+            var borderColor = highlight
+                ? Color.InterpolateBetween(Color.FromHex("#FFB000"), Color.FromHex("#FFF4B0"), pulse)
+                : Color.FromHex("#5A4026");
+            handle.DrawRect(rect, borderColor);
             var border = 2f * scale;
             var inner = new UIBox2(rect.Left + border, rect.Top + border, rect.Right - border, rect.Bottom - border);
-            handle.DrawRect(inner, Color.FromHex("#101715"));
+            var innerColor = highlight
+                ? Color.InterpolateBetween(Color.FromHex("#3A2608"), Color.FromHex("#8A5E10"), pulse)
+                : Color.FromHex("#101715");
+            handle.DrawRect(inner, innerColor);
             var inner2 = new UIBox2(inner.Left + scale, inner.Top + scale, inner.Right - scale, inner.Bottom - scale);
-            handle.DrawRect(inner2, Color.FromHex("#17221E"));
+            var inner2Color = highlight
+                ? Color.InterpolateBetween(Color.FromHex("#4A320A"), Color.FromHex("#A67416"), pulse)
+                : Color.FromHex("#17221E");
+            handle.DrawRect(inner2, inner2Color);
 
             if (!_textures.TryGetValue(symbol, out var texture))
                 return;
@@ -1434,7 +1568,10 @@ public sealed partial class GoogolplexUiFragment
             var cx = (rect.Left + rect.Right) * 0.5f;
             var cy = (rect.Top + rect.Bottom) * 0.5f;
             var texRect = UIBox2.FromDimensions(cx - symbolSize * 0.5f, cy - symbolSize * 0.5f, symbolSize, symbolSize);
-            handle.DrawTextureRect(texture, texRect);
+            var modulate = highlight
+                ? Color.InterpolateBetween(Color.White, Color.FromHex("#FFF0A0"), pulse)
+                : (Color?) null;
+            handle.DrawTextureRect(texture, texRect, modulate);
         }
     }
 }
