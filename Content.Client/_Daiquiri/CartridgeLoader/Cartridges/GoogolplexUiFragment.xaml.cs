@@ -47,8 +47,6 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
     private readonly ILocalizationManager _localization = IoCManager.Resolve<ILocalizationManager>();
     private readonly IClientAdminManager _adminManager = IoCManager.Resolve<IClientAdminManager>();
     private readonly INullLinkPlayerResourcesManager _playerResources = IoCManager.Resolve<INullLinkPlayerResourcesManager>();
-    private readonly SharedAudioSystem _chessAudio =
-        IoCManager.Resolve<IEntityManager>().System<SharedAudioSystem>();
     private List<StarWayThreadEntry> _threadIndex = new();
     private Texture _starIcon = null!;
     private const int ChessCellSize = 28;
@@ -441,6 +439,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
 
         SetupChessPage();
         SetupColdBerriesPage();
+        SetupCasinoPage();
         SetupSnakePage();
         SetupMeBooksPage();
         SetupNTTimesPage();
@@ -544,6 +543,13 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         if (_lastAddress.StartsWith("coldberries.nt", StringComparison.OrdinalIgnoreCase))
         {
             ShowColdBerriesPage();
+            return;
+        }
+
+        if (_lastAddress.StartsWith("lucky.nt", StringComparison.OrdinalIgnoreCase) ||
+            _lastAddress.StartsWith("casino.nt", StringComparison.OrdinalIgnoreCase))
+        {
+            ShowCasinoPage();
             return;
         }
 
@@ -704,6 +710,10 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
             case "coldberries.nt":
                 ShowColdBerriesPage();
                 return;
+            case "lucky.nt":
+            case "casino.nt":
+                ShowCasinoPage();
+                return;
             case "snakehub.nt":
             case "snakehub.nt/play":
             case "snakehub.nt/leaderboard":
@@ -785,6 +795,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         ChessFriendPage.Visible = false;
         ChessBotPage.Visible = false;
         ColdBerriesPage.Visible = false;
+        CasinoPage.Visible = false;
         _snakePage.Visible = false;
         _meBooksPage.Visible = false;
         _ntTimesPage.Visible = false;
@@ -834,6 +845,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         ChessFriendPage.Visible = false;
         ChessBotPage.Visible = false;
         ColdBerriesPage.Visible = false;
+        CasinoPage.Visible = false;
         _snakePage.Visible = false;
         _meBooksPage.Visible = false;
         _ntTimesPage.Visible = false;
@@ -864,6 +876,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         ResultsPage.Visible = false;
         StarWayPage.Visible = false;
         ColdBerriesPage.Visible = false;
+        CasinoPage.Visible = false;
         _snakePage.Visible = false;
         _meBooksPage.Visible = false;
         _ntTimesPage.Visible = false;
@@ -910,6 +923,12 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
             "/Textures/_Daiquiri/Googolplex/coldberries.png",
             _localization.GetString("coldberries-site-description"),
             ShowColdBerriesPage);
+
+        AddSiteEntry(
+            _localization.GetString("casino-site-name"),
+            "/Textures/_Daiquiri/Googolplex/casino.png",
+            _localization.GetString("casino-site-description"),
+            ShowCasinoPage);
 
         AddSiteEntry(
             _localization.GetString("wetscrells-site-name"),
@@ -1914,21 +1933,13 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
                 : $"/Audio/Effects/Footsteps/wood{Random.Shared.Next(1, 6)}.ogg";
 
         var volume = lastMove.Length >= 5 ? -2f : captured ? -4f : -6f;
-        _chessAudio.PlayGlobal(
-            new SoundPathSpecifier(path),
-            Filter.Local(),
-            false,
-            AudioParams.Default.WithVolume(volume));
+        PlayGoogolplexSound(path, volume);
 
         if (string.Equals(status, "started", StringComparison.OrdinalIgnoreCase) &&
             _chessPosition != null &&
             _chessPosition.IsKingAttacked(_chessPosition.WhiteToMove))
         {
-            _chessAudio.PlayGlobal(
-                new SoundPathSpecifier("/Audio/Effects/alert.ogg"),
-                Filter.Local(),
-                false,
-                AudioParams.Default.WithVolume(-7f));
+            PlayGoogolplexSound("/Audio/Effects/alert.ogg", -7f);
         }
     }
 
@@ -1942,11 +1953,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
             _ => "/Audio/Effects/Arcade/gameover.ogg",
         };
 
-        _chessAudio.PlayGlobal(
-            new SoundPathSpecifier(path),
-            Filter.Local(),
-            false,
-            AudioParams.Default.WithVolume(-2f));
+        PlayGoogolplexSound(path, -2f);
     }
 
     private int PositionToDisplay(Vector2 position)
@@ -2304,6 +2311,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         ChessFriendPage.Visible = false;
         ChessBotPage.Visible = false;
         ColdBerriesPage.Visible = false;
+        CasinoPage.Visible = false;
         _snakePage.Visible = false;
         _meBooksPage.Visible = false;
         _ntTimesPage.Visible = false;
@@ -2362,6 +2370,16 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
                 _localization.GetString("coldberries-site-description"),
                 _resourceCache.GetTexture("/Textures/_Daiquiri/Googolplex/coldberries_icon.png"),
                 ShowColdBerriesPage);
+        }
+
+        if (IsCasinoQuery(normalized))
+        {
+            AddResult("lucky.nt",
+                _localization.GetString("casino-site-name"),
+                _localization.GetString("casino-site-name"),
+                _localization.GetString("casino-site-description"),
+                _resourceCache.GetTexture("/Textures/_Daiquiri/Googolplex/casino_icon.png"),
+                ShowCasinoPage);
         }
 
         if (IsNTTimesQuery(normalized))
@@ -2619,6 +2637,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         StarWayPage.Visible = false;
         SitesPage.Visible = false;
         ColdBerriesPage.Visible = false;
+        CasinoPage.Visible = false;
         _snakePage.Visible = false;
         _meBooksPage.Visible = false;
         _ntTimesPage.Visible = false;
@@ -2663,6 +2682,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         StarWayPage.Visible = false;
         SitesPage.Visible = false;
         ColdBerriesPage.Visible = false;
+        CasinoPage.Visible = false;
         _snakePage.Visible = false;
         _meBooksPage.Visible = false;
         _ntTimesPage.Visible = false;
@@ -2702,6 +2722,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         StarWayPage.Visible = false;
         SitesPage.Visible = false;
         ColdBerriesPage.Visible = false;
+        CasinoPage.Visible = false;
         _snakePage.Visible = false;
         _meBooksPage.Visible = false;
         _ntTimesPage.Visible = false;
@@ -2750,6 +2771,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         StarWayPage.Visible = false;
         SitesPage.Visible = false;
         ColdBerriesPage.Visible = false;
+        CasinoPage.Visible = false;
         _snakePage.Visible = false;
         _meBooksPage.Visible = false;
         _ntTimesPage.Visible = false;
@@ -3020,11 +3042,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
 
         if (!sameGame && state.InGame && !state.Searching && state.LastMove.Length == 0)
         {
-            _chessAudio.PlayGlobal(
-                new SoundPathSpecifier("/Audio/Effects/Arcade/newgame.ogg"),
-                Filter.Local(),
-                false,
-                AudioParams.Default.WithVolume(-5f));
+            PlayGoogolplexSound("/Audio/Effects/Arcade/newgame.ogg", -5f);
         }
 
         _chessSelectedIndex = -1;
@@ -4108,6 +4126,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         ResultsPage.Visible = false;
         SitesPage.Visible = false;
         ColdBerriesPage.Visible = false;
+        CasinoPage.Visible = false;
         _snakePage.Visible = false;
         _meBooksPage.Visible = false;
         _ntTimesPage.Visible = false;
@@ -4838,6 +4857,17 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
                normalized.Contains("ползун");
     }
 
+    private static bool IsCasinoQuery(string normalized)
+    {
+        return normalized.Contains("casino") ||
+               normalized.Contains("lucky") ||
+               normalized.Contains("казино") ||
+               normalized.Contains("лаки") ||
+               normalized.Contains("слот") ||
+               normalized.Contains("рулет") ||
+               normalized.Contains("ставк");
+    }
+
     private static bool IsColdBerriesQuery(string normalized)
     {
         return normalized.Contains("coldberries") ||
@@ -5038,6 +5068,8 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
 
         _coldBerriesBalance = (int) value;
         UpdateColdBerriesBalance();
+        _casinoCredits = (int) value;
+        UpdateCasinoHeader();
     }
 
     private void UpdateColdBerriesBalance()
@@ -5673,6 +5705,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         ChessFriendPage.Visible = false;
         ChessBotPage.Visible = false;
         ColdBerriesPage.Visible = false;
+        CasinoPage.Visible = false;
         ErrorPage.Visible = false;
         _meBooksPage.Visible = false;
         _ntTimesPage.Visible = false;
