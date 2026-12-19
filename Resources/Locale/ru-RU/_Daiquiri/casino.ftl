@@ -1,5 +1,5 @@
 casino-site-name = Lucky.NT
-casino-site-description = Онлайн-казино станции: слоты, рулетка, монетка и кости.
+casino-site-description = Онлайн-казино станции: слоты Clover Pit.
 
 casino-balance = Казино: { $amount } кр.
 casino-account = Счёт: { $amount } кр.
