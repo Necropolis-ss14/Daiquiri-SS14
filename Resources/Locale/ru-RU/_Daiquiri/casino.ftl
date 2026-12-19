@@ -3,9 +3,9 @@ casino-site-description = Онлайн-казино станции: слоты, 
 
 casino-balance = Казино: { $amount } кр.
 casino-account = Счёт: { $amount } кр.
-casino-bank-label = Счёт:
+casino-bank-label = Пополнить:
 casino-deposit-button = +{ $amount }
-casino-withdraw-button = Вывести всё
+casino-withdraw-button = Вывести
 casino-bet-label = Ставка:
 
 casino-tab-slots = Слоты
@@ -13,8 +13,11 @@ casino-tab-roulette = Рулетка
 casino-tab-coinflip = Монетка
 casino-tab-dice = Кости
 
-casino-slots-spin = КРУТИТЬ — { $bet } кр.
-casino-slots-rules = 3 в ряд: 7 ×300, BAR ×120, 🔔 ×60, 🍇 ×30, 🍋 ×15, 🍒 ×8. Две вишни ×2, одна вишня — возврат ставки.
+casino-slots-title = CLOVER PIT
+casino-slots-lever = Дёрнуть рычаг
+casino-slots-spinning = КРУТИТСЯ...
+casino-slots-spin = ДЁРНУТЬ ЗА РЫЧАГ — { $bet } кр.
+casino-slots-rules = Три в ряд: 🍀 ×300, BAR ×120, 🔔 ×60, 🍇 ×30, 🍋 ×15, 🍒 ×8. Две вишни ×2, одна вишня — возврат ставки.
 casino-slots-result-win = ВЫИГРЫШ: +{ $payout } кр.
 casino-slots-result-push = Ставка возвращена.
 casino-slots-result-lose = Мимо.

@@ -3,9 +3,9 @@ casino-site-description = Station online casino: slots, roulette, coinflip and d
 
 casino-balance = Casino: { $amount } cr.
 casino-account = Account: { $amount } cr.
-casino-bank-label = Account:
+casino-bank-label = Top up:
 casino-deposit-button = +{ $amount }
-casino-withdraw-button = Withdraw all
+casino-withdraw-button = Withdraw
 casino-bet-label = Bet:
 
 casino-tab-slots = Slots
@@ -13,8 +13,11 @@ casino-tab-roulette = Roulette
 casino-tab-coinflip = Coinflip
 casino-tab-dice = Dice
 
-casino-slots-spin = SPIN — { $bet } cr.
-casino-slots-rules = 3 in a row: 7 ×300, BAR ×120, 🔔 ×60, 🍇 ×30, 🍋 ×15, 🍒 ×8. Two cherries ×2, one cherry returns your bet.
+casino-slots-title = CLOVER PIT
+casino-slots-lever = Pull lever
+casino-slots-spinning = SPINNING...
+casino-slots-spin = PULL LEVER — { $bet } cr.
+casino-slots-rules = Three in a row: 🍀 ×300, BAR ×120, 🔔 ×60, 🍇 ×30, 🍋 ×15, 🍒 ×8. Two cherries ×2, one cherry returns your bet.
 casino-slots-result-win = WIN: +{ $payout } cr.
 casino-slots-result-push = Bet returned.
 casino-slots-result-lose = No luck.

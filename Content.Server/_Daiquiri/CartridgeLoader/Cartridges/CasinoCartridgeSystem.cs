@@ -23,7 +23,7 @@ public sealed partial class CasinoCartridgeSystem : EntitySystem
     private const int MaxBet = 10000;
     private const int MaxTransfer = 1000000;
 
-    private static readonly string[] SlotSymbols = { "seven", "bar", "bell", "grape", "lemon", "cherry", "blank" };
+    private static readonly string[] SlotSymbols = { "clover", "bar", "bell", "grape", "lemon", "cherry", "blank" };
     private static readonly int[] SlotWeights = { 1, 3, 5, 8, 12, 16, 25 };
     private static readonly int[] SlotTriplePayouts = { 300, 120, 60, 30, 15, 8, 0 };
 
@@ -210,14 +210,6 @@ public sealed partial class CasinoCartridgeSystem : EntitySystem
             : payout == bet ? "casino-slots-push" : "casino-slots-lose";
 
         PlaySound(loader, "slot_spin", -11f);
-        if (payout > bet && multiplier >= 20)
-            PlaySound(loader, "win_big", -3f);
-        else if (payout > bet)
-            PlaySound(loader, "win_small", -5f);
-        else if (payout == bet)
-            PlaySound(loader, "slot_stop", -7f);
-        else
-            PlaySound(loader, "lose", -9f);
 
         var result = $"{SlotSymbols[reels[0]]}|{SlotSymbols[reels[1]]}|{SlotSymbols[reels[2]]}";
         SendState(loader, session, true, message, "slots", result, bet, payout);
