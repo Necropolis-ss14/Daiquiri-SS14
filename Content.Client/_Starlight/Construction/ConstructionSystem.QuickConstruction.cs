@@ -8,7 +8,7 @@ namespace Content.Client.Construction;
 
 public sealed partial class ConstructionSystem
 {
-    [Dependency] private IPlacementManager _quickConstructionPlacementManager = null!;
+    [Dependency] private PlacementSystem _quickConstructionPlacementSystem = null!;
 
     public void StartQuickConstructionPlacement(ConstructionPrototype prototype)
     {
@@ -16,7 +16,7 @@ public sealed partial class ConstructionSystem
             return;
 
         EntityManager.System<RemoteConstructionPlacementSystem>().Clear();
-        _quickConstructionPlacementManager.BeginPlacing(
+        _quickConstructionPlacementSystem.BeginPlacing(
             new PlacementInformation { IsTile = false, PlacementOption = prototype.PlacementMode },
             new ConstructionPlacementHijack(this, prototype, isQuickConstruction: true));
     }
@@ -30,10 +30,10 @@ public sealed partial class ConstructionSystem
             return true;
         }
 
-        if (!_quickConstructionPlacementManager.IsActive || _quickConstructionPlacementManager.Eraser)
+        if (!_quickConstructionPlacementSystem.IsActive || _quickConstructionPlacementSystem.Eraser)
             return false;
 
-        if (_quickConstructionPlacementManager is not PlacementManager
+        if (_quickConstructionPlacementSystem is not PlacementSystem
             {
                 Hijack: ConstructionPlacementHijack { IsQuickConstruction: true } hijack
             })
@@ -43,7 +43,7 @@ public sealed partial class ConstructionSystem
             return true;
 
         var prototype = PrototypeManager.Index(mirror);
-        _quickConstructionPlacementManager.BeginPlacing(
+        _quickConstructionPlacementSystem.BeginPlacing(
             new PlacementInformation { IsTile = false, PlacementOption = prototype.PlacementMode },
             new ConstructionPlacementHijack(this, prototype, isQuickConstruction: true));
 

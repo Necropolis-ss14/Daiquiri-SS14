@@ -18,3 +18,5 @@
   - type: ChessCartridge
   - type: ColdBerriesCartridge
   - type: SnakeCartridge
+  - type: BookWriterCartridge
+  - type: NTTimesCartridge

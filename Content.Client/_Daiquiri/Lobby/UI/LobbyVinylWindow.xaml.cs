@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Numerics;
 using Content.Client._Starlight.Achievement;
@@ -26,6 +27,7 @@ public sealed partial class LobbyVinylWindow : DefaultWindow
     [Dependency] private IClientAchievementManager _achievements = default!;
     [Dependency] private JobRequirementsManager _playtime = default!;
     [Dependency] private IClientVinylGrants _vinylGrants = default!;
+    [Dependency] private IUserInterfaceManager _ui = default!;
 
     public LobbyVinylWindow()
     {
@@ -33,7 +35,38 @@ public sealed partial class LobbyVinylWindow : DefaultWindow
         IoCManager.InjectDependencies(this);
 
         VinylGrid.Columns = 4;
-        Resizable = false;
+        Resizable = true;
+        FitToScreen();
+    }
+
+    private void FitToScreen()
+    {
+        var screen = _ui.WindowRoot.Size;
+        if (screen.X <= 0f || screen.Y <= 0f)
+            return;
+
+        var avail = new Vector2(MathF.Max(200f, screen.X - 32f), MathF.Max(160f, screen.Y - 32f));
+        var size = new Vector2(MathF.Min(880f, avail.X), MathF.Min(560f, avail.Y));
+        MinSize = new Vector2(MathF.Min(360f, size.X), MathF.Min(240f, size.Y));
+        SetSize = size;
+        UpdateColumns(size.X);
+    }
+
+    private void UpdateColumns(float width)
+    {
+        var columns = Math.Clamp((int) ((width - 40f + 8f) / 168f), 1, 4);
+        if (VinylGrid.Columns != columns)
+            VinylGrid.Columns = columns;
+    }
+
+    protected override void Resized()
+    {
+        base.Resized();
+        if (VinylGrid == null)
+            return;
+        var width = Size.X > 0f ? Size.X : SetSize.X;
+        if (width > 0f)
+            UpdateColumns(width);
     }
 
     protected override void EnteredTree()
@@ -64,6 +97,11 @@ public sealed partial class LobbyVinylWindow : DefaultWindow
 
         var selected = _cfg.GetCVar(DaiquiriCCVars.LobbyVinyl);
         var playtime = _playtime.FetchOverallPlaytime();
+        if (!_prototypes.TryIndex<LobbyVinylPrototype>(selected, out var selectedProto)
+            || !LobbyVinyls.IsUnlocked(selectedProto, _achievements, playtime, _vinylGrants))
+        {
+            selected = LobbyVinyls.DefaultId;
+        }
 
         var vinyls = _prototypes.EnumeratePrototypes<LobbyVinylPrototype>()
             .OrderBy(UnlockRank)

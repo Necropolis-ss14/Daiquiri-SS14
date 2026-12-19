@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Content.Shared._Daiquiri.Lobby;
 using Robust.Server.Player;
 using Robust.Shared.Enums;
@@ -41,6 +42,20 @@ public sealed partial class VinylGrantSystem : EntitySystem
     {
         _grants.Grant(session.UserId, vinylId);
         SendGrants(session);
+    }
+
+    public int GrantAll(IEnumerable<ICommonSession> sessions, string vinylId)
+    {
+        var list = new List<ICommonSession>(sessions);
+        var userIds = new List<Guid>(list.Count);
+        foreach (var session in list)
+            userIds.Add(session.UserId);
+
+        _grants.GrantMany(userIds, vinylId);
+        foreach (var session in list)
+            SendGrants(session);
+
+        return list.Count;
     }
 
     private void SendGrants(ICommonSession session)

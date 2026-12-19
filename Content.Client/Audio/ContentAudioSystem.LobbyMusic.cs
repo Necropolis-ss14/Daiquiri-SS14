@@ -137,6 +137,7 @@ public sealed partial class ContentAudioSystem
     public bool LobbyMusicPaused => _lobbyPauseStarted != null;
     private TimeSpan? _lobbyPauseStarted;
     private float _lobbyPausePosition;
+    private bool _pausedForEmptyPool;
     private TimeSpan _lobbyTrackStartedAt;
 
     /// <summary>
@@ -205,12 +206,16 @@ public sealed partial class ContentAudioSystem
     /// <summary>
     /// Pause or resume the current lobby track, keeping autoplay timing intact.
     /// </summary>
-    public void SetLobbyMusicPaused(bool paused)
+    public void SetLobbyMusicPaused(bool paused, bool autoPause = false)
     {
         if (_lobbySoundtrackInfo == null)
             return;
         if (paused == LobbyMusicPaused)
+        {
+            if (paused)
+                _pausedForEmptyPool = autoPause;
             return;
+        }
 
         if (paused)
         {
@@ -226,6 +231,7 @@ public sealed partial class ContentAudioSystem
             {
                 // Dead audio device: keep pause state, stream gets rebuilt on resume.
             }
+            _pausedForEmptyPool = autoPause;
             _lobbyPauseStarted = _timing.RealTime;
         }
         else
@@ -233,14 +239,14 @@ public sealed partial class ContentAudioSystem
             // Daiquiri
             // entity: a long-paused source can be evicted from memory (OS pressure,
             // device sleep, driver cleanup) and StartPlaying won't revive it.
+            _pausedForEmptyPool = false;
             _lobbyPauseStarted = null;
             var file = _lobbySoundtrackInfo.Filename;
             var pos = _lobbyPausePosition;
             try
             {
                 EndLobbyMusicSilent();
-                PlaySoundtrack(file);
-                if (_lobbySoundtrackInfo != null)
+                if (PlaySoundtrack(file))
                 {
                     SeekLobbyTrack(pos);
                     return;
@@ -529,9 +535,19 @@ public sealed partial class ContentAudioSystem
     private void PauseIfPoolEmpty()
     {
         if (LocalPool() is { Length: > 0 })
+        {
+            if (_pausedForEmptyPool)
+            {
+                _pausedForEmptyPool = false;
+                if (_lobbySoundtrackInfo != null)
+                    SetLobbyMusicPaused(false);
+                else if (_state.CurrentState is LobbyState && _configManager.GetCVar(CCVars.LobbyMusicEnabled))
+                    StartLobbyMusic();
+            }
             return;
+        }
         if (_lobbySoundtrackInfo != null && !LobbyMusicPaused)
-            SetLobbyMusicPaused(true);
+            SetLobbyMusicPaused(true, autoPause: true);
     }
 
     /// <summary>
@@ -631,6 +647,9 @@ public sealed partial class ContentAudioSystem
             return;
         }
 
+        if (!CanPlaySoundtrack(filename))
+            return;
+
         EndLobbyMusic();
         PlaySoundtrack(filename);
     }
@@ -647,8 +666,19 @@ public sealed partial class ContentAudioSystem
             return;
         }
 
+        if (!CanPlaySoundtrack(filename))
+            return;
+
         EndLobbyMusic();
         PlaySoundtrack(filename);
+    }
+
+    private bool CanPlaySoundtrack(string filename)
+    {
+        if (_resourceCache.TryGetResource(new ResPath(filename), out AudioResource? _))
+            return true;
+        _sawmill.Warning($"Lobby soundtrack resource not found: {filename}");
+        return false;
     }
 
     /// <summary>
@@ -679,9 +709,14 @@ public sealed partial class ContentAudioSystem
 
         var current = _lobbySoundtrackInfo?.Filename;
         var index = current == null ? -1 : Array.IndexOf(pool, current);
-        var nextIndex = (index + direction + pool.Length) % pool.Length;
+        var nextIndex = index < 0
+            ? (direction >= 0 ? 0 : pool.Length - 1)
+            : (index + direction + pool.Length) % pool.Length;
 
-        PlayLobbyTrack(pool[nextIndex]);
+        if (!CanPlaySoundtrack(pool[nextIndex]))
+            return;
+        EndLobbyMusic();
+        PlaySoundtrack(pool[nextIndex]);
     }
 
     /// <summary>
@@ -832,10 +867,19 @@ public sealed partial class ContentAudioSystem
         }
 
         var track = GetResumeTrack(pool);
-        PlaySoundtrack(track);
+        if (PlaySoundtrack(track))
+        {
+            if (resume is { } previous && previous.Track == track)
+                SeekLobbyTrack(previous.Position);
+            return;
+        }
 
-        if (resume is { } previous && previous.Track == track)
-            SeekLobbyTrack(previous.Position);
+        if (TryPlayFromPool(pool, Array.IndexOf(pool, track) + 1)
+            && resume is { } fallbackPrevious
+            && _lobbySoundtrackInfo?.Filename == fallbackPrevious.Track)
+        {
+            SeekLobbyTrack(fallbackPrevious.Position);
+        }
     }
 
     /// <summary>
@@ -869,16 +913,32 @@ public sealed partial class ContentAudioSystem
         if (pool.Length == 0)
             return;
 
-        var track = randomize ? pool[Random.Shared.Next(pool.Length)] : GetResumeTrack(pool);
-        PlaySoundtrack(track);
+        var startIndex = randomize ? Random.Shared.Next(pool.Length) : Math.Max(0, Array.IndexOf(pool, GetResumeTrack(pool)));
+        TryPlayFromPool(pool, startIndex);
     }
 
-    private void PlaySoundtrack(string soundtrackFilename)
+    private bool TryPlayFromPool(string[] pool, int startIndex)
+    {
+        if (pool.Length == 0)
+            return false;
+
+        var normalized = ((startIndex % pool.Length) + pool.Length) % pool.Length;
+        for (var i = 0; i < pool.Length; i++)
+        {
+            var candidate = pool[(normalized + i) % pool.Length];
+            if (PlaySoundtrack(candidate))
+                return true;
+        }
+
+        return false;
+    }
+
+    private bool PlaySoundtrack(string soundtrackFilename)
     {
         if (!_resourceCache.TryGetResource(new ResPath(soundtrackFilename), out AudioResource? audio))
         {
             _sawmill.Warning($"Lobby soundtrack resource not found: {soundtrackFilename}");
-            return;
+            return false;
         }
 
         var volume = _lobbySoundtrackParams.Volume + SharedAudioSystem.GainToVolume(_configManager.GetCVar(CCVars.LobbyMusicVolume));
@@ -893,17 +953,19 @@ public sealed partial class ContentAudioSystem
             _sawmill.Warning(
                 $"Tried to play lobby soundtrack '{{Filename}}' using {nameof(SharedAudioSystem)}.{nameof(SharedAudioSystem.PlayGlobal)} but it returned default value of EntityUid!",
                 soundtrackFilename);
-            return;
+            return false;
         }
         var nextTrackOn = _timing.RealTime + audio.AudioStream.Length;
         _lobbySoundtrackInfo = new LobbySoundtrackInfo(soundtrackFilename, nextTrackOn, playResult.Value.Entity);
         _lobbyTrackStartedAt = _timing.RealTime;
         _lobbyPauseStarted = null;
+        _pausedForEmptyPool = false;
         LobbyTrackLengthSeconds = (float) audio.AudioStream.Length.TotalSeconds;
         _configManager.SetCVar(StarlightCCVars.LobbyLastTrack, soundtrackFilename);
 
         var lobbySongChangedEvent = new LobbySoundtrackChangedEvent(soundtrackFilename);
         _lobbySoundtrackChanged?.Invoke(lobbySongChangedEvent);
+        return true;
     }
 
     private void EndLobbyMusic()
@@ -916,6 +978,7 @@ public sealed partial class ContentAudioSystem
         _audio.Stop(_lobbySoundtrackInfo.MusicStreamEntityUid);
         _lobbySoundtrackInfo = null;
         _lobbyPauseStarted = null;
+        _pausedForEmptyPool = false;
         LobbyTrackLengthSeconds = null;
         var lobbySongChangedEvent = new LobbySoundtrackChangedEvent();
         _lobbySoundtrackChanged?.Invoke(lobbySongChangedEvent);
@@ -1020,7 +1083,8 @@ public sealed partial class ContentAudioSystem
 
         var nextSoundtrackFilename = GetNextSoundtrackFromPlaylist(_lobbySoundtrackInfo.Filename, pool);
         EndLobbyMusic();
-        PlaySoundtrack(nextSoundtrackFilename);
+        if (!PlaySoundtrack(nextSoundtrackFilename))
+            TryPlayFromPool(pool, Array.IndexOf(pool, nextSoundtrackFilename) + 1);
     }
 
     private static string GetNextSoundtrackFromPlaylist(string currentSoundtrackFilename, string[] playlist)

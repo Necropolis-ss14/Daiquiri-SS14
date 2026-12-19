@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Shared._Lavaland.Megafauna.Events;
 using Content.Shared._Lavaland.Movement;
+using Content.Shared._vg.TileMovement;
 using Content.Shared.Actions.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
@@ -59,7 +60,10 @@ public sealed partial class MegafaunaActionsSystem : EntitySystem
         if (HasComp<HierophantBeatComponent>(args.Target))
             RemComp<HierophantBeatComponent>(args.Target);
         else
+        {
             EnsureComp<HierophantBeatComponent>(args.Target);
+            EnsureComp<TileMovementComponent>(args.Target);
+        }
 
         args.Handled = true;
     }

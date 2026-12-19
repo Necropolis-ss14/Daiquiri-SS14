@@ -2,10 +2,10 @@
     xmlns="https://spacestation14.io"
     xmlns:ui="clr-namespace:Content.Client._Daiquiri.Lobby.UI"
     Title="{Loc 'lobby-vinyl-window-title'}"
-    MinSize="760 400"
+    MinSize="360 240"
     SetSize="880 560">
     <BoxContainer Orientation="Vertical" Margin="8 8 8 8" SeparationOverride="8">
-        <Label Text="{Loc 'lobby-vinyl-window-hint'}" />
+        <Label Text="{Loc 'lobby-vinyl-window-hint'}" ClipText="True" HorizontalAlignment="Stretch" />
         <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
             <GridContainer Name="VinylGrid" Columns="4" HorizontalExpand="True" HSeparationOverride="8" VSeparationOverride="8" />
         </ScrollContainer>

@@ -23,6 +23,7 @@ public sealed partial class LobbyUIController
     private PopOutWindow? _characterSetupWindow;
     private bool _characterSetupPoppedOut;
     private JobPrioritiesWindow? _jobPrioritiesWindow;
+    [Dependency] private IUserInterfaceManager _ui = default!;
 
     /// <summary>
     /// Opens the character editor in its own window, we reuse the one from the lobby for the sake of simplicity.
@@ -41,11 +42,21 @@ public sealed partial class LobbyUIController
         // detach the gui from it's parent (Most of the time the lobby)
         characterGui.Orphan();
 
+        var screen = _ui.WindowRoot.Size;
+        var windowSize = new Vector2(1280f, 760f);
+        var windowMin = new Vector2(640f, 420f);
+        if (screen.X > 0f && screen.Y > 0f)
+        {
+            var avail = new Vector2(MathF.Max(360f, screen.X - 32f), MathF.Max(260f, screen.Y - 32f));
+            windowSize = new Vector2(MathF.Min(windowSize.X, avail.X), MathF.Min(windowSize.Y, avail.Y));
+            windowMin = new Vector2(MathF.Min(windowMin.X, windowSize.X), MathF.Min(windowMin.Y, windowSize.Y));
+        }
+
         var window = new CharacterSetupWindow(characterGui, RequestCloseCharacterSetup)
         {
             Title = Loc.GetString("ghost-gui-character-editor-button"),
-            SetSize = new Vector2(1280, 760),
-            MinSize = new Vector2(1200, 680),
+            SetSize = windowSize,
+            MinSize = windowMin,
         };
 
         window.Contents.AddChild(characterGui);

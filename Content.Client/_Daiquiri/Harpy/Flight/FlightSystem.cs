@@ -33,51 +33,28 @@ public sealed class FlightSystem : SharedFlightSystem
         bool isFlying,
         bool isAnimated)
     {
-        if (!TryComp<SpriteComponent>(uid, out var sprite)
-            || !isAnimated)
+        if (!isFlying)
+        {
+            if (HasComp<FlightVisualsComponent>(uid))
+                RemComp<FlightVisualsComponent>(uid);
+            return;
+        }
+
+        if (!isAnimated
+            || !TryComp<SpriteComponent>(uid, out _)
+            || component.AnimationKey == "default"
+            || HasComp<FlightVisualsComponent>(uid))
             return;
 
-        int? targetLayer = null;
-        if (component.IsLayerAnimated && component.Layer is not null)
+        var comp = new FlightVisualsComponent
         {
-            targetLayer = GetAnimatedLayer(uid, component.Layer, sprite);
-            if (targetLayer == null)
-                return;
-        }
-
-        if (isFlying
-            && isAnimated
-            && component.AnimationKey != "default"
-            && !HasComp<FlightVisualsComponent>(uid))
-        {
-            var comp = new FlightVisualsComponent
-            {
-                AnimateLayer = component.IsLayerAnimated,
-                AnimationKey = component.AnimationKey,
-                Multiplier = component.ShaderMultiplier,
-                Offset = component.ShaderOffset,
-                Speed = component.ShaderSpeed,
-                TargetLayer = targetLayer,
-            };
-            AddComp(uid, comp);
-        }
-        if (!isFlying)
-            RemComp<FlightVisualsComponent>(uid);
-    }
-
-    public int? GetAnimatedLayer(EntityUid uid, string targetLayer, SpriteComponent? sprite = null)
-    {
-        if (!Resolve(uid, ref sprite))
-            return null;
-
-        int index = 0;
-        foreach (var layer in sprite.AllLayers)
-        {
-            // This feels like absolute shitcode, isn't there a better way to check for it?
-            if (layer.Rsi?.Path.ToString() == targetLayer)
-                return index;
-            index++;
-        }
-        return null;
+            AnimateLayer = component.IsLayerAnimated,
+            AnimationKey = component.AnimationKey,
+            Multiplier = component.ShaderMultiplier,
+            Offset = component.ShaderOffset,
+            Speed = component.ShaderSpeed,
+            TargetLayer = component.Layer,
+        };
+        AddComp(uid, comp);
     }
 }

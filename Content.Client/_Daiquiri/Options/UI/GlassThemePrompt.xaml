@@ -13,7 +13,7 @@
             <TextureRect Name="Art" Access="Public"
                          TexturePath="/Textures/_Daiquiri/Interface/newcomer_art.png"
                          Stretch="KeepAspectCentered"
-                         SetSize="240 240"
+                         MinSize="240 240" MaxSize="240 240"
                          VerticalAlignment="Top" />
 
             <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="10">

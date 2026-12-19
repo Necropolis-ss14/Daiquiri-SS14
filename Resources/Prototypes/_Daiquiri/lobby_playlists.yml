@@ -1,6 +1,6 @@
 - type: lobbyPlaylist
   id: Lobby
-  name: Лобби
+  name: lobby-playlist-lobby
   weight: 0
   tracks:
     - /Audio/Lobby/thunderdome.ogg
@@ -20,7 +20,7 @@
 
 - type: lobbyPlaylist
   id: NewYear
-  name: Новый год
+  name: lobby-playlist-newyear
   weight: 5
   turnon: true
   tracks:
@@ -45,7 +45,7 @@
 
 - type: lobbyPlaylist
   id: Other
-  name: Другое
+  name: lobby-playlist-other
   weight: 9
   turnon: false
   tracks:
@@ -55,7 +55,7 @@
 
 - type: lobbyPlaylist
   id: JPOP
-  name: JPOP
+  name: lobby-playlist-jpop
   weight: 4
   turnon: false
   tracks:
@@ -66,7 +66,7 @@
 
 - type: lobbyPlaylist
   id: Videogames
-  name: Видеоигры
+  name: lobby-playlist-videogames
   weight: 8
   turnon: false
   tracks:
@@ -82,7 +82,7 @@
 
 - type: lobbyPlaylist
   id: Rock
-  name: Рок
+  name: lobby-playlist-rock
   weight: 7
   turnon: false
   tracks:
@@ -96,7 +96,7 @@
 
 - type: lobbyPlaylist
   id: Corvax
-  name: Corvax
+  name: lobby-playlist-corvax
   weight: 2
   turnon: true
   tracks:
@@ -107,7 +107,7 @@
 
 - type: lobbyPlaylist
   id: AdventureSpace
-  name: Adventure Space
+  name: lobby-playlist-adventurespace
   weight: 3
   turnon: true
   tracks:
@@ -121,7 +121,7 @@
 
 - type: lobbyPlaylist
   id: StarLight
-  name: StarLight
+  name: lobby-playlist-starlight
   weight: 1
   turnon: true
   tracks:

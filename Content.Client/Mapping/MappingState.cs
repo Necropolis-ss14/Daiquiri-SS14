@@ -47,11 +47,11 @@ public sealed partial class MappingState : GameplayStateBase
     [Dependency] private ILogManager _log = default!;
     [Dependency] private MappingManager _mapping = default!;
     [Dependency] private IOverlayManager _overlays = default!;
-    [Dependency] private IPlacementManager _placement = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IResourceCache _resources = default!;
     [Dependency] private IGameTiming _timing = default!;
 
+    private PlacementSystem _placement = default!;
     private EntityMenuUIController _entityMenuController = default!;
 
     private DecalPlacementSystem _decal = default!;
@@ -80,6 +80,7 @@ public sealed partial class MappingState : GameplayStateBase
     public MappingState()
     {
         IoCManager.InjectDependencies(this);
+        _placement = _entityManager.System<PlacementSystem>();
 
         _sawmill = _log.GetSawmill("mapping");
         _loadController = UserInterfaceManager.GetUIController<GameplayStateLoadController>();

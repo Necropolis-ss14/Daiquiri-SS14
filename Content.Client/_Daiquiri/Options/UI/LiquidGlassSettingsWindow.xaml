@@ -2,10 +2,10 @@
                xmlns:sui="clr-namespace:Content.Client._Starlight.Options.UI"
                xmlns:ui="clr-namespace:Content.Client.Options.UI"
                Title="{Loc 'ui-liquid-glass-settings-title'}"
-               MinSize="640 0">
+               MinSize="360 0">
     <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="8">
-        <Label Text="{Loc 'ui-liquid-glass-settings-description'}" />
-        <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False" MinHeight="380">
+        <Label Text="{Loc 'ui-liquid-glass-settings-description'}" ClipText="True" HorizontalAlignment="Stretch" />
+        <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False" MinHeight="220">
             <BoxContainer Orientation="Vertical" Margin="0 0 8 0" SeparationOverride="8">
                 <CheckBox Name="EnabledCheckBox" Text="{Loc 'ui-liquid-glass-enabled'}" />
                 <sui:OptionSlider Name="BlurSlider" Title="{Loc 'ui-liquid-glass-blur'}" />

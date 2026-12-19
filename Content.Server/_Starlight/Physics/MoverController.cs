@@ -151,7 +151,7 @@ public sealed partial class SLMoverController : SharedMoverController
         // value computation in the parallel pass (writes are applied on the main thread during scatter),
         // so it no longer needs to be spun serially.
         if (prioritized || RelayQuery.HasComp(source.Owner) ||
-            HasComp<TileMovementComponent>(source.Owner) && HasComp<ActorComponent>(source.Owner))
+            HasComp<TileMovementComponent>(source.Owner))
             _prioritizedMovers.Add(source);
         else
             _movers.Add(source);

@@ -12,6 +12,7 @@ namespace Content.Client.Info
     public sealed partial class RulesAndInfoWindow : DefaultWindow
     {
         [Dependency] private IResourceManager _resourceManager = default!;
+        [Dependency] private IUserInterfaceManager _ui = default!;
 
         private readonly INullLinkPlayerRolesManager _playerRoles = IoCManager.Resolve<INullLinkPlayerRolesManager>();
         private Button? _discordButton;
@@ -45,7 +46,16 @@ namespace Content.Client.Info
 
             ContentsContainer.AddChild(rootContainer);
 
-            SetSize = new Vector2(650, 650);
+            var size = new Vector2(650f, 650f);
+            var screen = _ui.WindowRoot.Size;
+            if (screen.X > 0f && screen.Y > 0f)
+            {
+                var avail = new Vector2(MathF.Max(240f, screen.X - 24f), MathF.Max(180f, screen.Y - 24f));
+                size = new Vector2(MathF.Min(size.X, avail.X), MathF.Min(size.Y, avail.Y));
+            }
+
+            MinSize = new Vector2(MathF.Min(320f, size.X), MathF.Min(220f, size.Y));
+            SetSize = size;
         }
 
         private void PopulateTutorial(Info tutorialList)

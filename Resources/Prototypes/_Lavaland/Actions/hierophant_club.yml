@@ -8,6 +8,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
+    raiseOnUser: true
     priority: -23
     useDelay: 30
     icon:

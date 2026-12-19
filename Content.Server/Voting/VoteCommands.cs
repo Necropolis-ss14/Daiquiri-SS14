@@ -223,6 +223,7 @@ namespace Content.Server.Voting
     {
         [Dependency] private IAdminLogManager _adminLogger = default!;
         [Dependency] private IVoteManager _voteManager = default!;
+        [Dependency] private Content.Server._Daiquiri.Flappy.FlappyServerSystem _flappy = default!;
 
         public override string Command => "cancelvote";
 
@@ -230,12 +231,25 @@ namespace Content.Server.Voting
         {
             if (args.Length < 1)
             {
+                if (_flappy.CancelGame(shell.Player))
+                {
+                    shell.WriteLine(Loc.GetString("flappy-cancelled"));
+                    return;
+                }
+
                 shell.WriteError(Loc.GetString("cmd-cancelvote-error-missing-vote-id"));
                 return;
             }
 
             if (!int.TryParse(args[0], out var id) || !_voteManager.TryGetVote(id, out var vote))
             {
+                if (string.Equals(args[0], "flappy", StringComparison.OrdinalIgnoreCase) &&
+                    _flappy.CancelGame(shell.Player))
+                {
+                    shell.WriteLine(Loc.GetString("flappy-cancelled"));
+                    return;
+                }
+
                 shell.WriteError(Loc.GetString("cmd-cancelvote-error-invalid-vote-id"));
                 return;
             }
@@ -253,7 +267,10 @@ namespace Content.Server.Voting
             {
                 var options = _voteManager.ActiveVotes
                     .OrderBy(v => v.Id)
-                    .Select(v => new CompletionOption(v.Id.ToString(), v.Title));
+                    .Select(v => new CompletionOption(v.Id.ToString(), v.Title))
+                    .ToList();
+                if (_flappy.IsActive)
+                    options.Add(new CompletionOption("flappy", "Flappy Bird"));
 
                 return CompletionResult.FromHintOptions(options, Loc.GetString("cmd-cancelvote-arg-id"));
             }

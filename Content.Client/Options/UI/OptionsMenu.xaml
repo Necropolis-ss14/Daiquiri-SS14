@@ -3,7 +3,7 @@
             xmlns:tabs="clr-namespace:Content.Client.Options.UI.Tabs"
             xmlns:sc="clr-namespace:Content.Client._Starlight.UserInterface.Controls"
             Title="{Loc 'ui-options-title'}"
-            MinSize="800 450"
+            MinSize="520 360"
             SetSize="960 600">
     <!-- Starlight-start -->
     <sc:SectionNav Name="Sections" Access="Public" />

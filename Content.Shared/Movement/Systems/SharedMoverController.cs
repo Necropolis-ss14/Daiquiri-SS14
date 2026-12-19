@@ -912,7 +912,16 @@ public abstract partial class SharedMoverController : VirtualController
     )
     {
         var distanceToDestination = (tileMovement.Destination - tileMovement.Origin.Position).Length();
-        var minPressedTime = Math.Min((1.05f / movementSpeed) * distanceToDestination, 20);
+        float minPressedTime;
+
+        if (movementSpeed == 0)
+        {
+            minPressedTime = 0.5f;
+        }
+        else
+        {
+            minPressedTime = Math.Min((1.05f / movementSpeed) * distanceToDestination, 20);
+        }
 
         float destinationTolerance = movementSpeed / 100f;
 

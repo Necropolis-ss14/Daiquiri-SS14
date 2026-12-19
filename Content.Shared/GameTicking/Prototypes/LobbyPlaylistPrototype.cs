@@ -18,7 +18,7 @@ public sealed partial class LobbyPlaylistPrototype : IPrototype
     /// Display name of the playlist.
     /// </summary>
     [DataField]
-    public string Name = "Unknown Playlist";
+    public LocId Name = "lobby-playlist-unknown";
 
     /// <summary>
     /// Track file paths in this playlist.

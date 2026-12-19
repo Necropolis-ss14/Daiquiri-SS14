@@ -53,11 +53,14 @@ namespace Content.Client.Info
         }
 
         public DevInfoBanner() {
-            var buttons = new BoxContainer
+            var wrap = new WrapContainer
             {
-                Orientation = LayoutOrientation.Horizontal
+                LayoutAxis = Axis.Horizontal,
+                SeparationOverride = 6,
+                CrossSeparationOverride = 4,
+                HorizontalExpand = true,
             };
-            AddChild(buttons);
+            AddChild(wrap);
 
             var uriOpener = IoCManager.Resolve<IUriOpener>();
             var cfg = IoCManager.Resolve<IConfigurationManager>();
@@ -67,15 +70,15 @@ namespace Content.Client.Info
             {
                 var reportButton = new Button {Text = Loc.GetString("server-info-report-button")};
                 reportButton.OnPressed += args => uriOpener.OpenUri(bugReport);
-                buttons.AddChild(reportButton);
+                wrap.AddChild(reportButton);
             }
 
             var creditsButton = new Button {Text = Loc.GetString("server-info-credits-button")};
             creditsButton.OnPressed += args => new CreditsWindow().Open();
-            buttons.AddChild(creditsButton);
+            wrap.AddChild(creditsButton);
 
             // Daiquiri
-            var musicButton = new Button { Text = "■", MinWidth = 32, Margin = new Thickness(6, 0, 0, 0) };
+            var musicButton = new Button { Text = "■", MinWidth = 32 };
             musicButton.ToolTip = Loc.GetString("ui-lobby-music-pause-tooltip");
             musicButton.OnPressed += _ =>
             {
@@ -84,14 +87,13 @@ namespace Content.Client.Info
                 audioPause.SetLobbyMusicPaused(!audioPause.LobbyMusicPaused);
                 musicButton.Text = audioPause.LobbyMusicPaused ? "▶" : "■";
             };
-            buttons.AddChild(musicButton);
+            wrap.AddChild(musicButton);
             _musicButton = musicButton;
             var seekSlider = new Slider
             {
                 MinValue = 0,
                 MaxValue = 100,
-                MinWidth = 200,
-                Margin = new Thickness(6, 0, 0, 0),
+                MinWidth = 160,
                 ToolTip = Loc.GetString("ui-lobby-music-seek-tooltip"),
             };
             seekSlider.OnValueChanged += _ =>
@@ -102,7 +104,7 @@ namespace Content.Client.Info
                     .GetEntitySystem<Content.Client.Audio.ContentAudioSystem>();
                 audioSeek.SeekLobbyTrack(seekSlider.Value);
             };
-            buttons.AddChild(seekSlider);
+            wrap.AddChild(seekSlider);
             _seekSlider = seekSlider;
         }
     }

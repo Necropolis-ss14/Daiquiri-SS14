@@ -54,13 +54,7 @@ public sealed partial class GrantVinylCommand : LocalizedCommands
 
         if (args[0].Equals("all", StringComparison.OrdinalIgnoreCase))
         {
-            var count = 0;
-            foreach (var connected in _player.Sessions)
-            {
-                grants.Grant(connected, args[1]);
-                count++;
-            }
-
+            var count = grants.GrantAll(_player.Sessions, args[1]);
             shell.WriteLine($"Record '{args[1]}' granted to {count} players.");
             return;
         }

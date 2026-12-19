@@ -1,18 +1,18 @@
 <DefaultWindow xmlns="https://spacestation14.io"
                  xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                  Title="{Loc 'ui-lobby-music-queue-title'}"
-                 MinSize="740 340"
+                 MinSize="320 180"
                  Resizable="True">
     <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
-    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="6">
-        <PanelContainer VerticalExpand="True" MinWidth="200" MaxWidth="200" Margin="4">
-            <ScrollContainer VerticalExpand="True">
+    <BoxContainer Name="ColumnsBox" Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="6">
+        <PanelContainer Name="PlaylistPanel" VerticalExpand="True" MinWidth="200" MaxWidth="200" Margin="4">
+            <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
                 <BoxContainer Name="PlaylistList" Access="Public" Orientation="Vertical" VerticalExpand="True"
                               HorizontalExpand="True" SeparationOverride="2" Margin="0 8 0 0" />
             </ScrollContainer>
         </PanelContainer>
         <!-- Daiquiri -->
-        <PanelContainer VerticalExpand="True"
+        <PanelContainer Name="Divider" VerticalExpand="True"
                         MinWidth="2" MaxWidth="2" Margin="0 8 0 8">
             <PanelContainer.PanelOverride>
                 <graphics:StyleBoxFlat BackgroundColor="#c9a227" />
@@ -26,7 +26,8 @@
             </ScrollContainer>
         </PanelContainer>
     </BoxContainer>
-        <Label Text="{Loc 'ui-lobby-music-queue-flavor'}" HorizontalAlignment="Right" Margin="0 6 4 0"
+        <Label Text="{Loc 'ui-lobby-music-queue-flavor'}" HorizontalAlignment="Stretch"
+               Align="Right" ClipText="True" Margin="0 6 4 0"
                StyleClasses="font-small" FontColorOverride="#c0c0c0" />
     </BoxContainer>
 </DefaultWindow>

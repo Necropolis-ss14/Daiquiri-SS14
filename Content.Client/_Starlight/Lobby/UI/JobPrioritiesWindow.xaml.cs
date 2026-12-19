@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Numerics;
 using Content.Client._Starlight.Stylesheets;
@@ -28,6 +29,7 @@ public sealed partial class JobPrioritiesWindow : DefaultWindow
     [Dependency] private IEntityManager _entity = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private JobRequirementsManager _requirements = default!;
+    [Dependency] private IUserInterfaceManager _ui = default!;
 
     private const float CardWidth = 190;
     private const float IconScale = 2;
@@ -54,6 +56,8 @@ public sealed partial class JobPrioritiesWindow : DefaultWindow
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
 
+        FitToScreen();
+
         SearchLineEdit.OnTextChanged += _ => Rebuild();
         HintLabel.SetMessage(FormattedMessage.FromUnformatted(Loc.GetString("job-priorities-window-hint")));
         foreach (var priority in new[] { JobPriority.High, JobPriority.Medium, JobPriority.Low })
@@ -71,6 +75,18 @@ public sealed partial class JobPrioritiesWindow : DefaultWindow
         }
 
         Refresh();
+    }
+
+    private void FitToScreen()
+    {
+        var screen = _ui.WindowRoot.Size;
+        if (screen.X <= 0f || screen.Y <= 0f)
+            return;
+
+        var avail = new Vector2(MathF.Max(240f, screen.X - 24f), MathF.Max(180f, screen.Y - 24f));
+        var size = new Vector2(MathF.Min(900f, avail.X), MathF.Min(640f, avail.Y));
+        MinSize = new Vector2(MathF.Min(320f, size.X), MathF.Min(220f, size.Y));
+        SetSize = size;
     }
 
     /// <summary>

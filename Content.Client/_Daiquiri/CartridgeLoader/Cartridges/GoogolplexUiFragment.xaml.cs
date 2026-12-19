@@ -183,7 +183,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
 
     private static readonly string[] StarWayColumnHeaders = { "Отделы", "Службы", "Станция" };
 
-    private const int SnakeGridWidth = 36;
+    private const int SnakeGridWidth = 25;
     private const int SnakeGridHeight = 16;
     private const int SnakeCellSize = 13;
     private const int SnakeBaseTickMs = 180;
@@ -345,7 +345,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
 
         SitesButton.OnPressed += _ => ShowSitesPage();
         // Dead sites kept for flavour: both must land on the maintenance page.
-        NewsButton.OnPressed += _ => NavigateTo("ntnews.inspace", "Ведутся технические работы");
+        NewsButton.OnPressed += _ => ShowNTTimesPage();
         GoodsButton.OnPressed += _ => NavigateTo("coldberries.nt", "Ведутся технические работы");
 
         SearchLoadingLabel.FontOverride = _bigFont;
@@ -442,6 +442,8 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         SetupChessPage();
         SetupColdBerriesPage();
         SetupSnakePage();
+        SetupMeBooksPage();
+        SetupNTTimesPage();
 
         BuildSites();
 
@@ -548,6 +550,18 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         if (_lastAddress.StartsWith("snakehub.nt", StringComparison.OrdinalIgnoreCase))
         {
             ShowSnakePage();
+            return;
+        }
+
+        if (_lastAddress.StartsWith("mebooks.nt", StringComparison.OrdinalIgnoreCase))
+        {
+            ShowMeBooksPage(_lastAddress);
+            return;
+        }
+
+        if (_lastAddress.StartsWith("nttimes.inspace", StringComparison.OrdinalIgnoreCase))
+        {
+            ShowNTTimesPage(_lastAddress);
             return;
         }
 
@@ -695,6 +709,14 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
             case "snakehub.nt/leaderboard":
                 ShowSnakePage();
                 return;
+            case "mebooks.nt":
+            case "mebooks.nt/catalog":
+            case "mebooks.nt/new":
+                ShowMeBooksPage(lower);
+                return;
+            case "nttimes.inspace":
+                ShowNTTimesPage(NTTimesDomain);
+                return;
             case "wetscrells.nt":
                 ShowErrorPage("wetscrells.nt", _localization.GetString("wetscrells-unavailable"), "451");
                 return;
@@ -711,6 +733,18 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
                 ShowResultsPage(query);
             }
 
+            return;
+        }
+
+        if (lower.StartsWith("mebooks.nt/"))
+        {
+            ShowMeBooksPage(lower);
+            return;
+        }
+
+        if (lower.StartsWith("nttimes.inspace/"))
+        {
+            ShowNTTimesPage(lower);
             return;
         }
 
@@ -752,6 +786,8 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         ChessBotPage.Visible = false;
         ColdBerriesPage.Visible = false;
         _snakePage.Visible = false;
+        _meBooksPage.Visible = false;
+        _ntTimesPage.Visible = false;
         ErrorPage.Visible = true;
         SearchPanel.Visible = false;
         Tabs.Visible = false;
@@ -799,6 +835,8 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         ChessBotPage.Visible = false;
         ColdBerriesPage.Visible = false;
         _snakePage.Visible = false;
+        _meBooksPage.Visible = false;
+        _ntTimesPage.Visible = false;
         ErrorPage.Visible = false;
         SearchPanel.Visible = true;
         Tabs.Visible = true;
@@ -827,6 +865,8 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         StarWayPage.Visible = false;
         ColdBerriesPage.Visible = false;
         _snakePage.Visible = false;
+        _meBooksPage.Visible = false;
+        _ntTimesPage.Visible = false;
         SitesPage.Visible = true;
         ChessPage.Visible = false;
         ChessGamePage.Visible = false;
@@ -862,6 +902,8 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         AddChessSiteEntry();
 
         AddSnakeSiteEntry();
+        AddMeBooksSiteEntry();
+        AddNTTimesSiteEntry();
 
         AddSiteEntry(
             _localization.GetString("coldberries-site-name"),
@@ -2263,6 +2305,8 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         ChessBotPage.Visible = false;
         ColdBerriesPage.Visible = false;
         _snakePage.Visible = false;
+        _meBooksPage.Visible = false;
+        _ntTimesPage.Visible = false;
         ErrorPage.Visible = false;
         ResultsPage.Visible = true;
         // Clear the previous results immediately; otherwise the old list stays visible
@@ -2316,8 +2360,24 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
                 _localization.GetString("coldberries-site-name"),
                 _localization.GetString("coldberries-site-name"),
                 _localization.GetString("coldberries-site-description"),
-                _resourceCache.GetTexture("/Textures/_Daiquiri/Googolplex/coldberries.png"),
+                _resourceCache.GetTexture("/Textures/_Daiquiri/Googolplex/coldberries_icon.png"),
                 ShowColdBerriesPage);
+        }
+
+        if (IsNTTimesQuery(normalized))
+        {
+            AddResult("nttimes.inspace", "NT Times", "NT Times",
+                _localization.GetString("nttimes-site-description"),
+                _ntIconTexture ?? _starIcon,
+                ShowNTTimesPage);
+        }
+
+        if (IsMeBooksQuery(normalized))
+        {
+            AddResult("mebooks.nt", "MeBooks", "MeBooks",
+                "Электронная библиотека станции: читайте, пишите и печатайте книги.",
+                BookWriterCovers.CoverTexture("book_icon") ?? _starIcon,
+                ShowMeBooksPage);
         }
 
         // Every thread and subthread is indexed as its own search result.
@@ -2560,6 +2620,8 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         SitesPage.Visible = false;
         ColdBerriesPage.Visible = false;
         _snakePage.Visible = false;
+        _meBooksPage.Visible = false;
+        _ntTimesPage.Visible = false;
         ErrorPage.Visible = false;
         ChessPage.Visible = false;
         ChessGamePage.Visible = false;
@@ -2602,6 +2664,8 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         SitesPage.Visible = false;
         ColdBerriesPage.Visible = false;
         _snakePage.Visible = false;
+        _meBooksPage.Visible = false;
+        _ntTimesPage.Visible = false;
         ErrorPage.Visible = false;
         ChessPage.Visible = false;
         ChessGamePage.Visible = false;
@@ -2639,6 +2703,8 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         SitesPage.Visible = false;
         ColdBerriesPage.Visible = false;
         _snakePage.Visible = false;
+        _meBooksPage.Visible = false;
+        _ntTimesPage.Visible = false;
         ErrorPage.Visible = false;
         ChessGamePage.Visible = false;
         ChessFriendPage.Visible = false;
@@ -2685,6 +2751,8 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         SitesPage.Visible = false;
         ColdBerriesPage.Visible = false;
         _snakePage.Visible = false;
+        _meBooksPage.Visible = false;
+        _ntTimesPage.Visible = false;
         ErrorPage.Visible = false;
         ChessPage.Visible = false;
         ChessFriendPage.Visible = false;
@@ -3952,6 +4020,88 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         return builder.ToString();
     }
 
+    private static float MeasureTextWidth(Font font, string text)
+    {
+        var width = 0f;
+        foreach (var rune in text.EnumerateRunes())
+        {
+            var metrics = font.GetCharMetrics(rune, 1f);
+            if (metrics != null)
+                width += metrics.Value.Advance;
+        }
+
+        return width;
+    }
+
+    private static string WrapTextByWidth(string text, Font font, float maxWidth)
+    {
+        if (string.IsNullOrEmpty(text) || maxWidth <= 1f)
+            return text;
+
+        var builder = new StringBuilder(text.Length + 16);
+        var lines = text.Split('\n');
+        for (var lineIndex = 0; lineIndex < lines.Length; lineIndex++)
+        {
+            if (lineIndex > 0)
+                builder.Append('\n');
+
+            var line = lines[lineIndex].TrimEnd('\r');
+            if (line.Length == 0)
+                continue;
+
+            var current = new StringBuilder();
+            var words = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            foreach (var word in words)
+            {
+                if (current.Length == 0)
+                {
+                    AppendWordByWidth(builder, current, word, font, maxWidth);
+                    continue;
+                }
+
+                if (MeasureTextWidth(font, current.ToString() + " " + word) <= maxWidth)
+                {
+                    current.Append(' ');
+                    current.Append(word);
+                }
+                else
+                {
+                    builder.Append(current);
+                    builder.Append('\n');
+                    current.Clear();
+                    AppendWordByWidth(builder, current, word, font, maxWidth);
+                }
+            }
+
+            if (current.Length > 0)
+                builder.Append(current);
+        }
+
+        return builder.ToString();
+    }
+
+    private static void AppendWordByWidth(StringBuilder output, StringBuilder current, string word, Font font, float maxWidth)
+    {
+        if (MeasureTextWidth(font, word) <= maxWidth)
+        {
+            current.Append(word);
+            return;
+        }
+
+        foreach (var rune in word.EnumerateRunes())
+        {
+            var piece = rune.ToString();
+            if (current.Length > 0 && MeasureTextWidth(font, current.ToString() + piece) > maxWidth)
+            {
+                output.Append(current);
+                output.Append('\n');
+                current.Clear();
+            }
+
+            current.Append(piece);
+        }
+    }
+
     private void ShowStarWayPage()
     {
         CancelChessLink();
@@ -3959,6 +4109,8 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         SitesPage.Visible = false;
         ColdBerriesPage.Visible = false;
         _snakePage.Visible = false;
+        _meBooksPage.Visible = false;
+        _ntTimesPage.Visible = false;
         ChessPage.Visible = false;
         ChessGamePage.Visible = false;
         ChessFriendPage.Visible = false;
@@ -4809,6 +4961,9 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         ChessFriendPage.Visible = false;
         ChessBotPage.Visible = false;
         ErrorPage.Visible = false;
+        _meBooksPage.Visible = false;
+        _ntTimesPage.Visible = false;
+        _snakePage.Visible = false;
         ColdBerriesPage.Visible = true;
         SearchPanel.Visible = false;
         Tabs.Visible = false;
@@ -5519,6 +5674,8 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         ChessBotPage.Visible = false;
         ColdBerriesPage.Visible = false;
         ErrorPage.Visible = false;
+        _meBooksPage.Visible = false;
+        _ntTimesPage.Visible = false;
         _snakePage.Visible = true;
         SearchPanel.Visible = false;
         Tabs.Visible = false;

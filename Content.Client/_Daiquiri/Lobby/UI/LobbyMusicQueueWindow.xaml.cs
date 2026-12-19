@@ -26,11 +26,13 @@ namespace Content.Client._Daiquiri.Lobby.UI;
 public sealed partial class LobbyMusicQueueWindow : DefaultWindow
 {
     [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IUserInterfaceManager _ui = default!;
 
     private ContentAudioSystem? _audio;
     private readonly Dictionary<string, Button> _playlistButtons = new();
     private string _selectedView = "Queue";
     private int _buildId;
+    private bool _entered;
     private List<string>? _pendingTracks;
 
     public LobbyMusicQueueWindow()
@@ -39,15 +41,96 @@ public sealed partial class LobbyMusicQueueWindow : DefaultWindow
         IoCManager.InjectDependencies(this);
 
         _audio = IoCManager.Resolve<IEntitySystemManager>().GetEntitySystem<ContentAudioSystem>();
-        _audio.LobbySoundtrackChanged += OnTrackChanged;
-        _audio.LobbyPlaylistChanged += OnPlaylistChanged;
-        OnOpen += BuildUI;
+        FitToScreen();
+    }
+
+    private void FitToScreen()
+    {
+        var screen = _ui.WindowRoot.Size;
+        if (screen.X <= 0f || screen.Y <= 0f)
+            return;
+
+        var avail = new Vector2(MathF.Max(240f, screen.X - 24f), MathF.Max(160f, screen.Y - 24f));
+        var size = new Vector2(MathF.Min(740f, avail.X), MathF.Min(340f, avail.Y));
+        MinSize = new Vector2(MathF.Min(320f, size.X), MathF.Min(180f, size.Y));
+        SetSize = size;
+        UpdateResponsiveLayout(size.X);
+    }
+
+    protected override void Resized()
+    {
+        base.Resized();
+        if (ColumnsBox == null)
+            return;
+        var width = Size.X > 0f ? Size.X : SetSize.X;
+        if (width > 0f)
+            UpdateResponsiveLayout(width);
+    }
+
+    private void UpdateResponsiveLayout(float width)
+    {
+        var stacked = width < 480f;
+        var orientation = stacked ? BoxContainer.LayoutOrientation.Vertical : BoxContainer.LayoutOrientation.Horizontal;
+        if (ColumnsBox.Orientation != orientation)
+            ColumnsBox.Orientation = orientation;
+
+        if (stacked)
+        {
+            if (PlaylistPanel.MinWidth != 0f || !float.IsPositiveInfinity(PlaylistPanel.MaxWidth))
+            {
+                PlaylistPanel.MinWidth = 0f;
+                PlaylistPanel.MaxWidth = float.PositiveInfinity;
+            }
+            if (Divider.MinHeight != 2f || Divider.MaxWidth != float.PositiveInfinity)
+            {
+                Divider.MinWidth = 0f;
+                Divider.MaxWidth = float.PositiveInfinity;
+                Divider.MinHeight = 2f;
+            }
+            Divider.VerticalExpand = false;
+        }
+        else
+        {
+            var playlistWidth = Math.Clamp((width - 24f) * 0.28f, 140f, 200f);
+            if (MathF.Abs(PlaylistPanel.MinWidth - playlistWidth) > 0.5f || MathF.Abs(PlaylistPanel.MaxWidth - playlistWidth) > 0.5f)
+            {
+                PlaylistPanel.MinWidth = playlistWidth;
+                PlaylistPanel.MaxWidth = playlistWidth;
+            }
+            if (Divider.MinWidth != 2f || Divider.MaxWidth != 2f || Divider.MinHeight != 0f)
+            {
+                Divider.MinWidth = 2f;
+                Divider.MaxWidth = 2f;
+                Divider.MinHeight = 0f;
+            }
+            Divider.VerticalExpand = true;
+        }
+    }
+
+    protected override void EnteredTree()
+    {
+        base.EnteredTree();
+
+        FitToScreen();
+        if (_audio != null)
+        {
+            _audio.LobbySoundtrackChanged += OnTrackChanged;
+            _audio.LobbyPlaylistChanged += OnPlaylistChanged;
+        }
+
+        BuildPlaylistButtons();
+        BuildTracks();
+        _entered = true;
     }
 
     protected override void ExitedTree()
     {
         base.ExitedTree();
-        OnOpen -= BuildUI;
+        _entered = false;
+        _buildId++;
+        _pendingTracks = null;
+        _selectedView = "Queue";
+
         if (_audio != null)
         {
             _audio.LobbySoundtrackChanged -= OnTrackChanged;
@@ -59,23 +142,22 @@ public sealed partial class LobbyMusicQueueWindow : DefaultWindow
 
     private void OnTrackChanged(LobbySoundtrackChangedEvent ev)
     {
-        if (!IsOpen)
+        if (!IsOpen || !_entered)
             return;
-        BuildUI();
+        BuildTracks();
     }
 
     private void OnPlaylistChanged()
     {
-        if (!IsOpen)
+        if (!IsOpen || !_entered)
             return;
-        BuildUI();
+        BuildTracks();
     }
 
-    private void BuildUI()
+    private void BuildTracks()
     {
         _buildId++;
         TrackList.RemoveAllChildren();
-        BuildPlaylistButtons();
         var tracks = GetViewTracks(_selectedView);
         _pendingTracks = new List<string>(tracks);
         PumpQueue(_buildId);
@@ -88,8 +170,9 @@ public sealed partial class LobbyMusicQueueWindow : DefaultWindow
 
         var queueBtn = new Button
         {
-            Text = "Очередь",
+            Text = Loc.GetString("ui-lobby-music-queue-view-queue"),
             HorizontalExpand = true,
+            ClipText = true,
             ToggleMode = true,
             Pressed = _selectedView == "Queue",
         };
@@ -104,8 +187,9 @@ public sealed partial class LobbyMusicQueueWindow : DefaultWindow
         {
             var btn = new Button
             {
-                Text = playlist.Name,
+                Text = Loc.GetString(playlist.Name),
                 HorizontalExpand = true,
+                ClipText = true,
                 ToggleMode = true,
                 Pressed = _selectedView == playlist.ID,
             };
@@ -125,7 +209,14 @@ public sealed partial class LobbyMusicQueueWindow : DefaultWindow
             btn.Pressed = id == view;
         // Daiquiri
         _audio?.SetActivePlaylist(view == "Queue" ? null : view);
-        BuildUI();
+        BuildTracks();
+    }
+
+    private static string MembershipTooltip(bool included)
+    {
+        return Loc.GetString(included
+            ? "ui-lobby-music-queue-track-remove-tooltip"
+            : "ui-lobby-music-queue-track-add-tooltip");
     }
 
     private void PumpQueue(int id)
@@ -136,15 +227,23 @@ public sealed partial class LobbyMusicQueueWindow : DefaultWindow
         // Daiquiri
         if (_selectedView != "Queue" && _pendingTracks is { Count: > 0 } && TrackList.ChildCount == 0)
         {
-            var header = new BoxContainer
+            var header = new WrapContainer
             {
-                Orientation = BoxContainer.LayoutOrientation.Horizontal,
                 HorizontalExpand = true,
                 SeparationOverride = 4,
+                CrossSeparationOverride = 4,
             };
-            var selectAll = new Button { Text = "Выбрать всё", HorizontalExpand = true };
+            var selectAll = new Button
+            {
+                Text = Loc.GetString("ui-lobby-music-queue-select-all"),
+                HorizontalExpand = true,
+            };
             selectAll.OnPressed += _ => _audio?.SetPlaylistAll(_selectedView, true);
-            var deselectAll = new Button { Text = "Убрать всё", HorizontalExpand = true };
+            var deselectAll = new Button
+            {
+                Text = Loc.GetString("ui-lobby-music-queue-deselect-all"),
+                HorizontalExpand = true,
+            };
             deselectAll.OnPressed += _ => _audio?.SetPlaylistAll(_selectedView, false);
             header.AddChild(selectAll);
             header.AddChild(deselectAll);
@@ -161,7 +260,7 @@ public sealed partial class LobbyMusicQueueWindow : DefaultWindow
             {
                 var emptyLabel = new Label
                 {
-                    Text = "Ничего не выбрано",
+                    Text = Loc.GetString("ui-lobby-music-queue-empty"),
                     HorizontalExpand = true,
                     VerticalExpand = true,
                     HorizontalAlignment = HAlignment.Center,
@@ -184,11 +283,12 @@ public sealed partial class LobbyMusicQueueWindow : DefaultWindow
                 {
                     Text = filename == current ? $"▶ {name}" : name,
                     HorizontalExpand = true,
+                    ClipText = true,
                     MouseFilter = MouseFilterMode.Ignore,
                 });
                 trackRow.OnKeyBindDown += args =>
                 {
-                    if (args.Function == EngineKeyFunctions.UIClick)
+                    if (args.Function == EngineKeyFunctions.UIClick && filename != current)
                         OnTrackSelected(filename);
                 };
                 TrackList.AddChild(trackRow);
@@ -201,20 +301,24 @@ public sealed partial class LobbyMusicQueueWindow : DefaultWindow
                 HorizontalExpand = true,
             };
 
+            var included = _audio?.IsTrackIncluded(_selectedView, filename) ?? true;
             var check = new CheckBox
             {
-                Pressed = _audio?.IsTrackIncluded(_selectedView, filename) ?? true,
-                ToolTip = _audio?.IsTrackIncluded(_selectedView, filename) == true
-                    ? "Убрать трек из очереди"
-                    : "Добавить трек в очередь",
+                Pressed = included,
+                ToolTip = MembershipTooltip(included),
             };
-            check.OnToggled += args => _audio?.SetTrackMembership(_selectedView, filename, args.Pressed);
+            check.OnToggled += args =>
+            {
+                check.ToolTip = MembershipTooltip(args.Pressed);
+                _audio?.SetTrackMembership(_selectedView, filename, args.Pressed);
+            };
             row.AddChild(check);
 
             var button = new Button
             {
                 Text = filename == current ? $"▶ {name}" : name,
                 HorizontalExpand = true,
+                ClipText = true,
                 Disabled = filename == current,
             };
             button.OnPressed += _ => OnTrackSelected(filename);
@@ -233,8 +337,9 @@ public sealed partial class LobbyMusicQueueWindow : DefaultWindow
         {
             var clearAll = new Button
             {
-                Text = "Убрать всё из очереди",
+                Text = Loc.GetString("ui-lobby-music-queue-clear"),
                 HorizontalExpand = true,
+                ClipText = true,
                 Margin = new Thickness(0f, 0f, -24f, 0f),
             };
             clearAll.OnPressed += _ => _audio?.ClearQueue();

@@ -68,9 +68,9 @@ public sealed class ArtilleryConsoleToggleMessage : BoundUserInterfaceMessage
 }
 
 [Serializable, NetSerializable]
-public enum ArtilleryConsoleUiKey
+public enum ArtilleryConsoleUiKey : byte
 {
-    Key
+    Main = 1
 }
 
 [ByRefEvent]

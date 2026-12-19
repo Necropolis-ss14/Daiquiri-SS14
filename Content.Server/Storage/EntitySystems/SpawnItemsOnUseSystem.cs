@@ -109,7 +109,7 @@ namespace Content.Server.Storage.EntitySystems
             if (entityToPlaceInHands != null)
                 _hands.TryPickupAnyHand(user, entityToPlaceInHands.Value);
 
-            RaiseLocalEvent(user, new GiftUnwrappedEvent { User = user, Used = uid });
+            RaiseLocalEvent(user, new GiftUnwrappedEvent { User = user, Used = uid }, true);
         }
 
         private void OnGetWrapperVerbs(EntityUid uid, SpawnItemsOnUseComponent component, ref GetVerbsEvent<AlternativeVerb> args)

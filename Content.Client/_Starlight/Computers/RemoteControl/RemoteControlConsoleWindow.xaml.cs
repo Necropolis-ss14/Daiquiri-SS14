@@ -84,7 +84,7 @@ public sealed partial class RemoteControlConsoleWindow : PopOutFancyWindow
     private readonly ActionBlockerSystem _actionBlocker;
     private readonly IPlayerManager _playerManager;
     [Dependency] private IInputManager _inputManager = default!;
-    [Dependency] private IPlacementManager _placementManager = default!;
+    private readonly PlacementSystem _placementManager;
     [Dependency] private IConfigurationManager _configurationManager = default!;
     [Dependency] private IGameTiming _gameTiming = default!;
 
@@ -183,6 +183,7 @@ public sealed partial class RemoteControlConsoleWindow : PopOutFancyWindow
         RobustXamlLoader.Load(this);
         LayoutContainer.SetAnchorAndMarginPreset(RemoteAlerts, LayoutContainer.LayoutPreset.CenterRight, margin: 10);
         IoCManager.InjectDependencies(this);
+        _placementManager = _entityManager.System<PlacementSystem>();
         RemoteExaminePopupContainer = new PopupContainer
         {
             MouseFilter = Robust.Client.UserInterface.Control.MouseFilterMode.Ignore,

@@ -17,11 +17,14 @@ namespace Content.Client._DEN.QuickConstruction.UI;
 public sealed partial class QuickConstructionBoundUserInterface : BoundUserInterface
 {
     [Dependency] private IPrototypeManager _prototypeManager = default!;
-    [Dependency] private IPlacementManager _placementMan = default!;
+    private readonly PlacementSystem _placementMan;
     private SimpleRadialMenu? _menu;
 
-    public QuickConstructionBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey) =>
+    public QuickConstructionBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
+    {
         IoCManager.InjectDependencies(this);
+        _placementMan = EntMan.System<PlacementSystem>();
+    }
     //SL - warning fix
 
     protected override void Open()

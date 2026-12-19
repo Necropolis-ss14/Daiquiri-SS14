@@ -42,7 +42,7 @@ public sealed partial class ArtilleryConsoleSystem : EntitySystem
 
             comp.UiUpdateAccumulator -= comp.UiUpdateInterval;
 
-            if (_ui.IsUiOpen(uid, ArtilleryConsoleUiKey.Key))
+            if (_ui.IsUiOpen(uid, ArtilleryConsoleUiKey.Main))
                 UpdateUi(uid, comp);
         }
     }
@@ -140,7 +140,7 @@ public sealed partial class ArtilleryConsoleSystem : EntitySystem
         var canToggle = hasCannon && !cannon.IsCharging;
         var cannonEnabled = hasCannon && cannon.IsEnabled;
 
-        _ui.SetUiState(uid, ArtilleryConsoleUiKey.Key,
+        _ui.SetUiState(uid, ArtilleryConsoleUiKey.Main,
             new ArtilleryConsoleBoundUserInterfaceState(beacons, selected, cooldownRemaining, hasCannon, canFire, canToggle, cannonEnabled, receivedPower, requiredPower, fullyPowered));
     }
 
