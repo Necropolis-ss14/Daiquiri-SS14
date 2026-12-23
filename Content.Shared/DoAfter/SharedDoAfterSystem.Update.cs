@@ -202,56 +202,47 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
     {
         var args = doAfter.Args;
 
-        if (!Exists(args.User))
-            return true;
-
         if (args.Used is { } used && !Exists(used))
             return true;
 
         if (args.EventTarget is { Valid: true } eventTarget && !Exists(eventTarget))
             return true;
 
-        if (args.Target is { } targetCheck && !Exists(targetCheck))
-            return true;
-
         // TODO: Re-use existing xform query for these calculations.
         if (args.BreakOnMove && !(!args.BreakOnWeightlessMove && _gravity.IsWeightless(args.User)))
         {
-            var movementEntity = doAfter.MovementEntity;
-            if (!Exists(movementEntity))
+            if (!TryComp(doAfter.MovementEntity, out TransformComponent? movementXform)) // Starlight
                 return true;
-
-            var movementXform = Transform(movementEntity);
 
             // Whether the effective movement entity has moved too much from its original position.
             if (!_transform.InRange(movementXform.Coordinates, doAfter.UserPosition, args.MovementThreshold))
                 return true;
 
             // Whether the distance between the effective movement entity and the target(if any) has changed too much.
-            if (args.Target is { } target && Transform(target).Coordinates.TryDistance(EntityManager, movementXform.Coordinates, out var distance))
+            // Starlight Start
+            if (args.Target is { } target)
             {
-                if (Math.Abs(distance - doAfter.TargetDistance) > args.MovementThreshold)
+                if (!TryComp(target, out TransformComponent? targetXform))
+                    return true;
+
+                if (targetXform.Coordinates.TryDistance(EntityManager, movementXform.Coordinates, out var distance)
+                    && Math.Abs(distance - doAfter.TargetDistance) > args.MovementThreshold)
                     return true;
             }
+            // Starlight End
         }
 
         // Whether the user and the target are too far apart.
-        EntityUid? distanceTarget = args.Target; // Starlight-edit
-        if (args.NetDistanceTarget != null && !TryGetEntity(args.NetDistanceTarget, out distanceTarget))
-            return true;
-
-        if (distanceTarget is { } resolvedDistanceTarget) // Starlight-edit
+        var distanceTarget = args.NetDistanceTarget != null ? GetEntity(args.NetDistanceTarget) : args.Target; // Starlight-edit
+        if (distanceTarget != null) // Starlight-edit
         {
-            if (!Exists(resolvedDistanceTarget))
-                return true;
-
             // Starlight - If user is in nullspace, Cancel DoAfter on target. (Unless user is in nullspace too.)
-            if (HasComp<NullSpaceComponent>(resolvedDistanceTarget) && !HasComp<NullSpaceComponent>(args.User))
+            if (HasComp<NullSpaceComponent>(args.Target) && !HasComp<NullSpaceComponent>(args.User))
                 return true;
 
             if (args.DistanceThreshold != null)
             {
-                if (!_interaction.InRangeAndAccessible(args.User, resolvedDistanceTarget, args.DistanceThreshold.Value)) // Starlight-edit
+                if (!_interaction.InRangeAndAccessible(args.User, distanceTarget.Value, args.DistanceThreshold.Value)) // Starlight-edit
                     return true;
             }
         }

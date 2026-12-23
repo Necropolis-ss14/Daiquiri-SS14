@@ -4,6 +4,7 @@
   parent: [ BaseMachinePowered, SmallConstructibleMachine ]
   description: "Микшерный пульт для станционного радио. Задаёт громкость каждой деки, голоса ведущего и всей трансляции."
   components:
+  - type: StationAiWhitelist
   - type: Sprite
     sprite: _Starlight/Structures/Machines/StationRadio/mixer.rsi
     snapCardinals: true

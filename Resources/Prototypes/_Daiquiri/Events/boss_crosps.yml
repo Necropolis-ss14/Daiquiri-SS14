@@ -1,0 +1,128 @@
+- type: entity
+  parent: MobHuman
+  id: CorpseQuartermasterTide
+  name: тело квартирмейстера аванпоста
+  suffix: Corpse
+  components:
+  - type: Damageable
+  - type: MobState
+    allowedStates:
+    - Dead
+  - type: MobThresholds
+    thresholds:
+      0: Dead
+
+- type: startingGear
+  id: CMOTideGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCmoFormal
+    outerClothing: ClothingOuterCoatLabCmoLongOpened
+    head: ClothingHeadHatBeretCmo
+    neck: ClothingNeckCmoOverShoulder
+    mask: ClothingMaskSterile
+    eyes: ClothingEyesGlasses
+    ears: ClothingHeadsetAltMedical
+    gloves: ClothingHandsGlovesNitrile
+    shoes: ClothingShoesBootsWinterMed
+    id: CMOPDA
+    belt: ClothingBeltMedicalFilled
+
+- type: entity
+  parent: MobHuman
+  id: CorpseCMOTide
+  name: тело главного врача аванпоста
+  suffix: Corpse
+  components:
+  - type: MindShield # Имплант защиты разума!
+  - type: RandomHumanoidAppearance
+    randomizeName: true
+  - type: Loadout
+    prototypes:
+    - CMOTideGear
+  - type: Damageable
+  - type: MobState
+    allowedStates:
+    - Dead
+  - type: MobThresholds
+    thresholds:
+      0: Dead
+
+- type: startingGear
+  id: HoSTideGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitHoSParadeMale
+    outerClothing: ClothingOuterCoatHoSTrench
+    head: ClothingHeadHatHoshat
+    neck: ClothingNeckHosRobe
+    eyes: ClothingEyesGlassesSecurity
+    ears: ClothingHeadsetAltSecurity
+    gloves: ClothingHandsGlovesCombat
+    shoes: ClothingShoesBootsJack
+    id: HoSPDA
+    belt: ClothingBeltDutyOfficerFilled
+  inhand:
+    - WeaponPistolBolt
+
+- type: entity
+  parent: MobHuman
+  id: CorpseHoSTide
+  suffix: Corpse
+  components:
+  - type: MindShield # Имплант защиты разума, как у Капитана
+  - type: RandomHumanoidAppearance
+    randomizeName: true
+  - type: Loadout
+    prototypes:
+    - HoSTideGear
+  - type: Damageable
+  - type: MobState
+    allowedStates:
+    - Dead
+  - type: MobThresholds
+    thresholds:
+      0: Dead
+
+- type: startingGear
+  id: CaptainTideGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCaptainNoble
+    outerClothing: ClothingOuterArmorCaptainCarapace
+    head: ClothingHeadHatBeretCaptain
+    neck: ClothingNeckMantleCap
+    eyes: ClothingEyesGlassesCommand
+    ears: ClothingHeadsetAltCommand
+    gloves: ClothingHandsGlovesCaptain
+    shoes: ClothingShoesBootsLaceup
+    id: CaptainPDA
+    belt: ClothingBeltSheath
+  inhand:
+    - CaptainSabre
+
+- type: entity
+  parent: MobHuman
+  id: CorpseCaptainTide
+  suffix: Corpse
+  components:
+  - type: MindShield
+  - type: RandomHumanoidAppearance
+    randomizeName: true # Сгенерирует случайное имя капитана и запишет его в CaptainPDA
+  - type: Loadout
+    prototypes:
+    - CaptainTideGear
+  - type: Damageable
+  - type: MobState
+    allowedStates:
+    - Dead
+  - type: MobThresholds
+    thresholds:
+      0: Dead
+      
+- type: entity
+  parent: ShellShotgun
+  id: ShellShotgunSpentRandom
+  name: стреляная гильза
+  suffix: Spent
+  components:
+  - type: CartridgeAmmo
+    spent: true
+

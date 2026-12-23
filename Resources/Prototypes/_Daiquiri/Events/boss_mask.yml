@@ -1,0 +1,18 @@
+- type: entity
+  parent: ClothingMaskGas
+  id: ClothingMaskBossParasite
+  name: противогаз старого ассистента
+  description: Его застёжки уходят прямиком в мозг
+  components:
+  - type: Sprite
+    sprite: Clothing/Mask/gas.rsi
+  - type: Clothing
+    sprite: Clothing/Mask/gas.rsi
+  - type: BossParasiteMask
+    duration: 5
+    angerChance: 1.0
+    hostileFaction: SimpleHostile
+  - type: ClothingSpeedModifier
+    walkModifier: 1.5
+    sprintModifier: 1.5
+    requireActivated: false

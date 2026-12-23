@@ -1,0 +1,71 @@
+# сам босс: лоадаут, иммунка и моб
+
+- type: startingGear
+  id: BossMaskMasterGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitAncient
+    outerClothing: ClothingOuterCoatBossJunkyard
+    head: ClothingHeadHatBossWelding
+    mask: ClothingMaskBossParasite
+    eyes: ClothingEyesGlassesMercenary
+    neck: ClothingNeckOldMantle
+    ears: ClothingHeadsetAssistant
+    gloves: ClothingHandsGlovesBossJunkyard
+    shoes: ClothingShoesBootsBossJunkyard
+    belt: ClothingBeltUtilityEngineering
+    id: MakeshiftID
+    suitstorage: WeaponMeleeToolboxRobust
+    back: ClothingBackpackSatchelLeather
+  inhand:
+    - SpearBossTazinide
+
+# врождённая иммунка босса: яд, удушье и кровопотеря по нулям
+- type: damageModifierSet
+  id: BossJunkyardImmune
+  coefficients:
+    Poison: 0
+    Bloodloss: 0
+    Asphyxiation: 0
+
+- type: entity
+  parent: BaseMobHuman
+  id: MobBossMaskMaster
+  name: Потерянный в Техтоннелях
+  description: Кажется я слышал его смех из-за того шлюза...
+  components:
+  - type: BossMaskOwner
+  - type: Loadout
+    prototypes:
+    - BossMaskMasterGear
+  # 250 хп, крита нет — либо жив, либо сдох
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      250: Dead
+  # крупнее в 1.5 раза
+  - type: ScaleVisuals
+    scale: 1.5, 1.5
+  - type: PressureImmunity
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: BossJunkyardImmune
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.8
+    baseSprintSpeed: 5.0
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  # шмот не снять (маску-паразита не трогаем, её кидают)
+  - type: BossUnremovableGear
+  # фаза «ура, мусор!» на половине хп
+  - type: BossJunkyardPhase
+    thresholdPercent: 0.5
+  # второе дыхание на порогах
+  - type: BossSecondWind
+  # рикошет части физурона назад
+  - type: BossRicochet
+    reflectFraction: 0.6
+    maxReflectPerHit: 25
+    reflectRadius: 8
+  # не сбить с ног обычными средствами
+  - type: BossStunImmunity
