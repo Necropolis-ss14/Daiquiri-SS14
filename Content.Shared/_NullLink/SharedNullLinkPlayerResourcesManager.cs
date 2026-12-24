@@ -37,13 +37,13 @@ public abstract partial class SharedNullLinkPlayerResourcesManager : ISharedNull
         return true;
     }
 
-    public bool TryUpdateResource(EntityUid uid, string id, double value, bool skipNullLink = false)
+    public bool TryUpdateResource(EntityUid uid, string id, double value, bool skipNullLink = false, string source = "")
     {
         if (!_playerManager.TryGetSessionByEntity(uid, out var session)) return false;
-        return TryUpdateResource(session, id, value, skipNullLink);
+        return TryUpdateResource(session, id, value, skipNullLink, source);
     }
 
-    public virtual bool TryUpdateResource(ICommonSession session, string id, double value, bool skipNullLink = false)
+    public virtual bool TryUpdateResource(ICommonSession session, string id, double value, bool skipNullLink = false, string source = "")
     {
         if (_sharedPlayers.GetPlayerData(session) is not { } data)
             return false;

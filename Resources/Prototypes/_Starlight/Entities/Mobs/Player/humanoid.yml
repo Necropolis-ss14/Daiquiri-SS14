@@ -42,8 +42,8 @@
 ## NTCC Blueshield
 
 - type: entity
-  name: Блюшилд консорциума NT-NC
-  suffix: Basic
+  name: NTNC Marine
+  suffix: NTNC, Marine, Basic
   id: RandomHumanoidNTNCConsortiumBlueshieldSpawnerBasic
   components:
     - type: Sprite
@@ -53,8 +53,8 @@
       settings: NTNCConsortiumBlueshieldBasic
 
 - type: entity
-  name: Блюшилд консорциума NT-NC
-  suffix: Hardsuit
+  name: NTNC Marine
+  suffix: NTNC, Marine, EVA
   id: RandomHumanoidNTNCConsortiumBlueshieldSpawnerEVA
   components:
     - type: Sprite
@@ -65,7 +65,7 @@
 
 - type: randomHumanoidSettings
   id: NTNCConsortiumBlueshieldBasic
-  parent: EventHumanoidNTNC
+  parent: EventHumanoidNTNCMarine
   randomizeName: false
   components:
     - type: GhostRole
@@ -77,17 +77,17 @@
         settings: default
       job: NTNCBlueShield
     - type: Loadout
-      prototypes: [NTNCBasicGear]
-      roleLoadout: [RoleSurvivalStandard]
+      prototypes: [NTNCGearMarine]
+      roleLoadout: [RoleSurvivalMilitaryDouble]
     - type: RandomMetadata
       nameSegments:
         - NamesMilitaryFirstLeader
         - NamesMilitaryLast
-      nameFormat: name-format-ert
+      nameFormat: name-format-ntnc-marine
 
 - type: randomHumanoidSettings
   id: NTNCConsortiumBlueshieldEVA
-  parent: EventHumanoidNTNC
+  parent: EventHumanoidNTNCMarine
   randomizeName: false
   components:
     - type: GhostRole
@@ -99,18 +99,18 @@
         settings: default
       job: NTNCBlueShield
     - type: Loadout
-      prototypes: [NTNCHardsuitGear]
-      roleLoadout: [RoleSurvivalStandard]
+      prototypes: [NTNCGearMarineEVA]
+      roleLoadout: [RoleSurvivalMilitaryDouble]
     - type: RandomMetadata
       nameSegments:
         - NamesMilitaryFirstLeader
         - NamesMilitaryLast
-      nameFormat: name-format-ert
+      nameFormat: name-format-ntnc-marine
 
 # USSP
 - type: entity
   id: RandomHumanoidSpawnerSSFMarine
-  name: Боец морской пехоты ССФ
+  name: SSF Marine Soldier
   suffix: Admeme
   components:
     - type: Sprite
@@ -174,7 +174,7 @@
 
 - type: entity
   id: RandomHumanoidSpawnerNTSF
-  name: Оперативник НТСФ
+  name: NTSF Operative
   suffix: ERTRole, NTSF
   components:
     - type: Sprite
@@ -213,8 +213,8 @@
 
 - type: entity
   id: RandomHumanoidSpawnerNTSFPrimus
-  name: Оперативник НТСФ Примус
-  description: Используется как основная ударная группа для любых операций.
+  name: NTSF Primus Operative
+  description: Used as the primary strike team for any and all operations.
   suffix: AllPurpose
   components:
     - type: Sprite
@@ -253,8 +253,8 @@
 
 - type: entity
   id: RandomHumanoidSpawnerNTSFSecundus
-  name: Оперативник НТСФ Секундус
-  description: Используется как общее подкрепление, когда другие отряды НТСФ пали.
+  name: NTSF Secundus Operative
+  description: Used as general backup in situations where other NTSF teams have fallen.
   suffix: Backup
   components:
     - type: Sprite
@@ -293,8 +293,8 @@
 
 - type: entity
   id: RandomHumanoidSpawnerNTSFTertius
-  name: Оперативник НТСФ Тертиус
-  description: Используется для операций по возврату утраченных активов.
+  name: NTSF Tertius Operative
+  description: Used to conduct repossession operations to recover lost assets.
   suffix: Repossession
   components:
     - type: Sprite
@@ -334,8 +334,8 @@
 
 - type: entity
   id: RandomHumanoidSpawnerNTSFQuartus
-  name: Оперативник НТСФ Квартус
-  description: Используется для охраны опасных и аномальных объектов на содержании.
+  name: NTSF Quartus Operative
+  description: Used to guard dangerous and anomalous assets in containment.
   suffix: Anomaly
   components:
     - type: Sprite
@@ -374,8 +374,8 @@
 
 - type: entity
   id: RandomHumanoidSpawnerNTSFQuintus
-  name: Оперативник НТСФ Квинтус
-  description: Используется для рейдов и ликвидации вражеских целей.
+  name: NTSF Quintus Operative
+  description: Used to conduct raids and eliminate enemy targets.
   suffix: Raiders
   components:
     - type: Sprite
@@ -414,8 +414,8 @@
 
 - type: entity
   id: RandomHumanoidSpawnerNTSFSextus
-  name: Оперативник НТСФ Секстус
-  description: Используется для уничтожения аномалий, богов, культов и других явлений, признанных магическими.
+  name: NTSF Sextus Operative
+  description: Used to kill anomalies, gods, cults, and other phenomena that is deemed magical.
   suffix: Occult
   components:
     - type: Sprite
@@ -450,6 +450,11 @@
     - type: Tag
       tags:
         - Wizard
+        - CanPilot
+        - FootstepSound
+        - DoorBumpOpener
+        - AnomalyHost
+        - NotLabelable
     - type: RandomMetadata
       nameSegments:
         - NamesMilitaryFirst
@@ -458,8 +463,8 @@
 
 - type: entity
   id: RandomHumanoidSpawnerNTSFSeptimus
-  name: Оперативник НТСФ Септимус
-  description: Используется для уничтожения зомби, ксено и всех видов вредителей и монстров.
+  name: NTSF Septimus Operative
+  description: Used to kill zombies, xenos, and all forms of pests and monsters.
   suffix: PestControl
   components:
     - type: Sprite
@@ -499,8 +504,8 @@
 
 - type: entity
   id: RandomHumanoidSpawnerNTSFOctavius
-  name: Оперативник НТСФ Октавиус
-  description: Используется для разгона профсоюзов и уничтожения коммунистической нечисти.
+  name: NTSF Octavius Operative
+  description: Used to bust unions and kill communist scum.
   suffix: UnionBusters
   components:
     - type: Sprite
@@ -539,8 +544,8 @@
 
 - type: entity
   id: RandomHumanoidSpawnerNTSFNonus
-  name: Оперативник НТСФ Нонус
-  description: Используется для заказных убийств и скрытных операций.
+  name: NTSF Nonus Operative
+  description: Used to conduct assassinations and stealth operations.
   suffix: Assassination
   components:
     - type: Sprite
@@ -580,8 +585,8 @@
 
 - type: entity
   id: RandomHumanoidSpawnerDecimus
-  name: Оперативник Децимус
-  description: Используется для объявления уровня тревоги эпсилон и истребления всего живого.
+  name: Decimus Operative
+  description: Used to conduct alert level epsilon and to exterminate any and all life.
   suffix: ERTRole, Decimus, Extermination
   components:
     - type: Sprite
@@ -623,7 +628,7 @@
 # TSF
 - type: entity
   id: RandomHumanoidSpawnerTSFOfficer
-  name: Офицер патруля Солгов
+  name: SolGov Patrol Officer
   components:
     - type: Sprite
       sprite: _Starlight/Markers/jobs.rsi
@@ -633,7 +638,7 @@
 
 - type: entity
   id: RandomHumanoidSpawnerTSFOfficerSheriff
-  name: Офицер патруля Солгов
+  name: SolGov Patrol Officer
   suffix: Sheriff
   components:
     - type: Sprite
@@ -644,7 +649,7 @@
 
 - type: entity
   id: RandomHumanoidSpawnerTSFOfficerRiot
-  name: Офицер патруля Солгов
+  name: SolGov Patrol Officer
   suffix: Riot
   components:
     - type: Sprite
@@ -655,7 +660,7 @@
 
 - type: entity
   id: RandomHumanoidSpawnerTSFMarine
-  name: Морпех Солнечной Федерации
+  name: Solar Federation Marine
   components:
     - type: Sprite
       sprite: _Starlight/Markers/jobs.rsi
@@ -926,7 +931,7 @@
 ## Greenshield Officer
 
 - type: entity
-  name: офицер гриншилда
+  name: Greenshield Officer
   suffix: Basic
   id: RandomHumanoidCCGreenshieldSpawnerBasic
   components:
@@ -937,7 +942,7 @@
       settings: CCGreenshieldBasic
 
 - type: entity
-  name: офицер гриншилда
+  name: Greenshield Officer
   suffix: EVA
   id: RandomHumanoidCCGreenshieldSpawnerEVA
   components:
@@ -1001,7 +1006,7 @@
 
 - type: entity
   id: RandomHumanoidSpawnerCBURNCorpsman
-  name: Санитар ЦБХОР
+  name: CBURN Corpsman
   suffix: ERTRole
   components:
     - type: Sprite
@@ -1036,7 +1041,7 @@
 
 - type: entity
   id: RandomHumanoidCCServiceWorker
-  name: призрачная роль сервис-работника ЦентКом
+  name: CentComm service worker ghost role
   components:
     - type: Sprite
       sprite: Markers/jobs.rsi
@@ -1059,7 +1064,7 @@
 
 - type: entity
   id: RandomHumanoidCCChef
-  name: призрачная роль повара ЦентКом
+  name: CentComm chef ghost role
   components:
     - type: Sprite
       sprite: Markers/jobs.rsi
@@ -1082,7 +1087,7 @@
 
 - type: entity
   id: RandomHumanoidCCBartender
-  name: призрачная роль бармена ЦентКом
+  name: CentComm bartender ghost role
   components:
     - type: Sprite
       sprite: Markers/jobs.rsi
@@ -1105,7 +1110,7 @@
 
 - type: entity
   id: RandomHumanoidCCJanitor
-  name: призрачная роль уборщика ЦентКом
+  name: CentComm janitor ghost role
   components:
     - type: Sprite
       sprite: Markers/jobs.rsi

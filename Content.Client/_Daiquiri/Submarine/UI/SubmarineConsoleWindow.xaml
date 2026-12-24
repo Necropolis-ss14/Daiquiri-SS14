@@ -1,0 +1,36 @@
+<ui:SubmarineConsoleWindow xmlns="https://spacestation14.io"
+                           xmlns:ui="clr-namespace:Content.Client._Daiquiri.Submarine.UI"
+                           xmlns:shuttles="clr-namespace:Content.Client.Shuttles.UI"
+                           Title="{Loc 'submarine-console-window-title'}"
+                           SetSize="960 762"
+                           MinSize="960 762">
+    <BoxContainer Name="RootContainer" Orientation="Vertical">
+        <BoxContainer Name="ModeButtons"
+                      Orientation="Horizontal"
+                      HorizontalAlignment="Stretch"
+                      MinSize="52 52"
+                      Margin="5">
+            <Button Name="NavModeButton"
+                    ToggleMode="True"
+                    HorizontalExpand="True"
+                    VerticalExpand="True"
+                    Text="{Loc 'submarine-console-nav'}"
+                    Margin="5"
+                    Modulate="#8FCBFF"/>
+            <Button Name="DockModeButton"
+                    ToggleMode="True"
+                    HorizontalExpand="True"
+                    VerticalExpand="True"
+                    Text="{Loc 'submarine-console-dock'}"
+                    Margin="5"
+                    Modulate="#8FCBFF"/>
+        </BoxContainer>
+        <BoxContainer Name="Contents"
+                      HorizontalAlignment="Stretch"
+                      VerticalExpand="True"
+                      Margin="5">
+            <ui:SubmarineNavScreen Name="NavContainer" Visible="False" Modulate="#CFE8FF"/>
+            <shuttles:DockingScreen Name="DockContainer" Visible="False" Modulate="#CFE8FF"/>
+        </BoxContainer>
+    </BoxContainer>
+</ui:SubmarineConsoleWindow>

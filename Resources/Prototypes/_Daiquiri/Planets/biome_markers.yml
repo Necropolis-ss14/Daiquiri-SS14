@@ -1,0 +1,5 @@
+- type: biomeMarkerLayer
+  id: BarotraumaCarps
+  prototype: MobCarp
+  minGroupSize: 1
+  maxGroupSize: 2

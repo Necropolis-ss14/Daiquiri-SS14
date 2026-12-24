@@ -102,7 +102,7 @@ public sealed partial class ColdBerriesCartridgeSystem : EntitySystem
             return;
         }
 
-        if (!_playerResources.TryUpdateResource(session, CreditsResource, -product.Price))
+        if (!_playerResources.TryUpdateResource(session, CreditsResource, -product.Price, source: "Покупка ColdBerries"))
         {
             SendState(loader, session, false, "coldberries-error-insufficient");
             return;
@@ -110,6 +110,7 @@ public sealed partial class ColdBerriesCartridgeSystem : EntitySystem
 
         var recipient = GetRecipientName(actor);
         var job = GetJobId(actor);
+        var jobTitle = GetRecipientJobTitle(actor, job);
         var station = _station.GetOwningStation(actor);
         var coords = Transform(actor).Coordinates;
 
@@ -120,6 +121,7 @@ public sealed partial class ColdBerriesCartridgeSystem : EntitySystem
         var delivery = EnsureComp<DeliveryComponent>(parcel);
         delivery.RecipientName = recipient;
         delivery.RecipientJobId = job?.Id ?? string.Empty;
+        delivery.RecipientJobTitle = jobTitle;
         delivery.RecipientStation = station;
         delivery.SystemDeliverySpawn = true;
         delivery.IsLocked = true;
@@ -143,7 +145,7 @@ public sealed partial class ColdBerriesCartridgeSystem : EntitySystem
             QueueDel(parcel);
             QueueDel(item);
 
-            _playerResources.TryUpdateResource(session, CreditsResource, product.Price);
+            _playerResources.TryUpdateResource(session, CreditsResource, product.Price, source: "Возврат ColdBerries");
             SendState(loader, session, false, "coldberries-error-unavailable");
             return;
         }
@@ -262,15 +264,48 @@ public sealed partial class ColdBerriesCartridgeSystem : EntitySystem
 
     private string GetRecipientName(EntityUid actor)
     {
+        _playerManager.TryGetSessionByEntity(actor, out var session);
+        var ckey = session?.Name;
+
+        var candidates = new List<string>();
+
         if (_mind.TryGetMind(actor, out _, out var mind) &&
             !string.IsNullOrWhiteSpace(mind.CharacterName))
-            return mind.CharacterName;
+            candidates.Add(mind.CharacterName);
 
         if (_idCard.TryFindIdCard(actor, out var idCard) &&
             !string.IsNullOrWhiteSpace(idCard.Comp.FullName))
-            return idCard.Comp.FullName;
+            candidates.Add(idCard.Comp.FullName);
 
-        return Name(actor);
+        var entityName = Name(actor);
+        if (!string.IsNullOrWhiteSpace(entityName))
+            candidates.Add(entityName);
+
+        foreach (var candidate in candidates)
+        {
+            if (!LooksLikeCKey(candidate, ckey))
+                return candidate;
+        }
+
+        return candidates.Count > 0 ? candidates[0] : Loc.GetString("delivery-recipient-no-name");
+    }
+
+    private string? GetRecipientJobTitle(EntityUid actor, ProtoId<JobPrototype>? job)
+    {
+        if (job is { } jobId)
+            return _proto.Index(jobId).LocalizedName;
+
+        if (_idCard.TryFindIdCard(actor, out var idCard) &&
+            !string.IsNullOrWhiteSpace(idCard.Comp.LocalizedJobTitle))
+            return idCard.Comp.LocalizedJobTitle;
+
+        return null;
+    }
+
+    private static bool LooksLikeCKey(string name, string? ckey)
+    {
+        return !string.IsNullOrWhiteSpace(ckey) &&
+               name.Equals(ckey, StringComparison.OrdinalIgnoreCase);
     }
 
     private ProtoId<JobPrototype>? GetJobId(EntityUid actor)

@@ -48,7 +48,7 @@ public sealed partial class ATMSystem : SharedATMSystem
 
         var newBalance = balance - args.Amount;
 
-        _playerResources.TryUpdateResource(args.Actor, "credits", -args.Amount);
+        _playerResources.TryUpdateResource(args.Actor, "credits", -args.Amount, source: "Снятие наличных (банкомат)");
         var cash = SpawnAtPosition(_cash, Transform(uid).Coordinates);
         var stack = EnsureComp<StackComponent>(cash);
         _stack.SetCount((cash, stack), args.Amount);
@@ -67,7 +67,7 @@ public sealed partial class ATMSystem : SharedATMSystem
             args.Handled = true; // If we don't do this - debug assert and crash at the dev build.
             var diff = (int)Math.Floor(stack.Count * 0.9);
             var newBalance = balance += diff;
-            _playerResources.TryUpdateResource(args.User, "credits", diff);
+            _playerResources.TryUpdateResource(args.User, "credits", diff, source: "Внесение наличных (банкомат)");
             QueueDel(ent);
             _uiSystem.SetUiState(args.Target.Value, ATMUIKey.Key, new ATMBuiState() { Balance = (int)newBalance! });
             _audioSystem.PlayPvs(atm.DepositSound, args.Target.Value);
@@ -156,8 +156,8 @@ public sealed partial class ATMSystem : SharedATMSystem
 
             var newBalance = balance -= args.Amount;
 
-            _playerResources.TryUpdateResource(recipientSession, "credits", args.Amount);
-            _playerResources.TryUpdateResource(args.Actor, "credits", -args.Amount);
+            _playerResources.TryUpdateResource(recipientSession, "credits", args.Amount, source: "Перевод (получено)");
+            _playerResources.TryUpdateResource(args.Actor, "credits", -args.Amount, source: "Перевод (отправлено)");
 
             var recipientName = _mind.TryGetMind(recipientSession.UserId, out _, out var rMind)
                 ? rMind.CharacterName ?? recipientSession.Name

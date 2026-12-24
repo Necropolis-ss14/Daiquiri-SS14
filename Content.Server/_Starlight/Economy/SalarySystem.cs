@@ -138,7 +138,7 @@ public sealed partial class SalarySystem : SharedSalarySystem
 
             var sender = _salaries.Sender.GetValueOrDefault(role.Prototype, "NanoTrasen");
             var amount = CalculateSalaryWithBonuses(salary, session, sender);
-            _playerResources.TryUpdateResource(session, "credits", amount);
+            _playerResources.TryUpdateResource(session, "credits", amount, source: "Зарплата");
 
             var message = Loc.GetString("economy-chat-salary-message", ("amount", amount), ("sender", sender));
             var wrappedMessage = Loc.GetString("economy-chat-salary-wrapped-message", ("amount", amount), ("sender", sender), ("senderColor", "#2384CE"));
@@ -156,7 +156,7 @@ public sealed partial class SalarySystem : SharedSalarySystem
 
         if (HasComp<MarkedForDeathComponent>(session.AttachedEntity))
             amount = AntagTraitCreditBonus.Apply(amount);
-        _playerResources.TryUpdateResource(session, "credits", amount);
+        _playerResources.TryUpdateResource(session, "credits", amount, source: "Пожертвование");
 
         // We need to make a prototype
         var i = _random.Next(0, 20);

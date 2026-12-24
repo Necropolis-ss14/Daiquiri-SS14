@@ -1,8 +1,8 @@
 ﻿- type: entity
-  parent: BasePDA
+  parent: BaseMedicalPDA
   id: RoboticistPDA
-  name: КПК роботиста
-  description: "Покрыт грязью и маслом. Экран заляпан чем-то липким."
+  name: roboticist PDA
+  description: Covered in dirt and oil. The screen is covered in something sticky.
   components:
   - type: Pda
     id: RoboticistIDCard
@@ -28,8 +28,8 @@
 - type: entity
   parent: BaseMedicalPDA
   id: SeniorChemistPDA
-  name: КПК ведущего химика
-  description: Слегка пахнет братвурстом.
+  name: senior chemist PDA
+  description: Smells faintly of bratwurst.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -50,8 +50,8 @@
 - type: entity
   parent: BaseMedicalPDA
   id: VeteranBrigmedicPDA
-  name: КПК ветерана-бригмедика
-  description: Этот пульс никогда не останавливался под моим наблюдением.
+  name: veteran brigmedic PDA
+  description: This pulse has never stopped under my watch.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -82,8 +82,8 @@
 - type: entity
   parent: BaseMedicalPDA
   id: CorpsmanPDA
-  name: КПК корпсмена
-  description: Чем же это закончится?
+  name: corpsman PDA
+  description: How's it going to end?
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -114,8 +114,8 @@
 - type: entity
   parent: BaseMedicalPDA
   id: VeteranCorpsmanPDA
-  name: КПК ветерана-корпсмена
-  description: Я видел конец. Я ничего не смог изменить...
+  name: veteran corpsman PDA
+  description: I've seen the end. I couldn't change a thing...
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -146,8 +146,8 @@
 - type: entity
   parent: BaseSecurityPDA
   id: DutyOfficerPDA
-  name: КПК дежурного офицера
-  description: Оглянись, выхода никогда не было. Каждый путь ведёт вниз.
+  name: duty officer PDA
+  description: Look around, there was never a way out. Every path leads down.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -176,7 +176,7 @@
 - type: entity
   parent: BaseSecurityPDA
   id: GunnerySergeantPDA
-  name: "КПК сержанта-инструктора"
+  name: gunnery sergeant PDA
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -201,11 +201,12 @@
       - NewsReaderCartridge
       - WantedListCartridge
       - NanoChatCartridge
+      - LogProbeCartridge
 
 - type: entity
   parent: BasePDA
   id: MagistratePDA
-  name: КПК магистрата
+  name: magistrate PDA
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -231,7 +232,7 @@
 - type: entity
   parent: BasePDA
   id: NanoTrasenRepresentativePDA
-  name: КПК представителя NanoTrasen
+  name: NanoTrasen representative PDA
   components:
   - type: Pda
     id: NanoTrasenRepresentativeIDCard
@@ -263,8 +264,8 @@
 - type: entity
   parent: BasePDA
   id: IAAPDA
-  name: КПК агента внутренних дел
-  description: Корпорация и прибыль — лучшие друзья.
+  name: internal affairs agent PDA
+  description: Corporation and profit are best friends.
   components:
   - type: Pda
     id: IAAIDCard
@@ -281,8 +282,8 @@
 - type: entity
   parent: [ BasePDA, BaseBlueShieldContraband ]
   id: BlueShieldPDA
-  name: КПК синего щита
-  description: Поставляется со встроенным медтеком для оценки ран командного состава после того, как вы героически их спасёте.
+  name: blue shield PDA
+  description: Comes with a built-in medtek to assess command staff's wounds after you heroically save them.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -312,8 +313,8 @@
 - type: entity
   parent: BlueShieldPDA
   id: VeteranBlueShieldPDA
-  name: КПК ветерана синего щита
-  description: Поставляется со встроенным медтеком для оценки ран командного состава после того, как вы героически их спасёте.
+  name: veteran blue shield PDA
+  description: Comes with a built-in medtek to assess command staff's wounds after you heroically save them.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -335,8 +336,8 @@
 - type: entity
   parent: BasePDA
   id: AssistantManagerPDA
-  name: КПК ассистента менеджера
-  description: Наименее бедный среди бедных.
+  name: assistant manager PDA
+  description: The least poor among the poor.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -357,8 +358,8 @@
 - type: entity
   parent: BasePDA
   id: SalvageLeadPDA
-  name: КПК старшего утилизатора
-  description: Пахнет кровью и пеплом.
+  name: salvage lead PDA
+  description: Smells like blood and ash.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -389,8 +390,8 @@
 - type: entity
   parent: SalvageLeadPDA
   id: VeteranSalvageLeadPDA
-  name: КПК ветерана-старшего утилизатора
-  description: Выглядит так, будто его подлатали кучей хлама. Едва.
+  name: veteran salvage lead PDA
+  description: Looks like this was patched up with a bunch of scrap. Barely.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -412,8 +413,8 @@
 - type: entity
   parent: SalvagePDA
   id: VeteranSalvagePDA
-  name: КПК ветерана-утилизатора
-  description: Выглядит так, будто его подлатали кучей хлама. Едва.
+  name: veteran salvage PDA
+  description: Looks like this was patched up with a bunch of scrap. Barely.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -434,8 +435,8 @@
 - type: entity
   parent: BasePDA
   id: MiningPDA
-  name: КПК шахтёра
-  description: В каждой щели грязь.
+  name: mining PDA
+  description: There is dirt in every crack.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -465,8 +466,8 @@
 - type: entity
   parent: MiningPDA
   id: VeteranMiningPDA
-  name: КПК ветерана-шахтёра
-  description: Экран треснут, а кнопки едва работают.
+  name: veteran mining PDA
+  description: The screen is cracked, and the buttons barely work.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -487,8 +488,8 @@
 - type: entity
   parent: BasePDA
   id: MailPDA
-  name: КПК почты
-  description: Осторожно, можно порезаться о бумагу.
+  name: mail PDA
+  description: Watch out for papercuts.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -509,8 +510,8 @@
 - type: entity
   parent: BasePDA
   id: SeniorMailPDA
-  name: КПК старшего почтальона
-  description: Ничто не остановит почту.
+  name: senior mail PDA
+  description: Nothing stops the mail.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -531,8 +532,8 @@
 - type: entity
   parent: BasePDA
   id: PerformerPDA
-  name: КПК артиста
-  description: Почему он не фиолетовый, розовый, чёрный или белый?
+  name: performer PDA
+  description: Why isn't it purple, pink, black, or white?
   components:
   - type: Pda
     id: PerformerIDCard
@@ -551,8 +552,8 @@
 - type: entity
   parent: BasePDA
   id: PunPunPDA
-  name: КПК Пан Пана
-  description: Пахнет бананами.
+  name: pun pun's PDA
+  description: Smells like bananas.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -573,8 +574,8 @@
 - type: entity
   parent: BotanistPDA
   id: KikiPDA
-  name: КПК Кики
-  description: Имеет землистый запах.
+  name: kiki's PDA
+  description: Has an earthy scent.
   components:
   - type: Pda
     id: KikiIDCard
@@ -582,8 +583,8 @@
 - type: entity
   parent: ClearPDA
   id: StirStirPDA
-  name: КПК Стир Стира
-  description: Ранее использовался в качестве молотка.
+  name: stir stir's PDA
+  description: Has been used as a hammer before.
   components:
   - type: Pda
     id: StirStirIDCard
@@ -598,8 +599,8 @@
 - type: entity
   parent: ClearPDA
   id: PrisonerPDA
-  name: КПК заключённого
-  description: Ранее использовался в качестве молотка.
+  name: prisoner PDA
+  description: Has been used as a hammer before.
   components:
   - type: Pda
     id: PrisonerJobIDCard
@@ -614,8 +615,8 @@
 - type: entity
   parent: BasePDA
   id: CommanderPDA
-  name: КПК командира
-  description: К чёрту капитанство, ДОСТАНЬТЕ ЭТОТ ЧЁРТОВ ДИСК
+  name: commander PDA
+  description: Screw captiancy, LETS GET THAT FUKKIN DISK
   components:
     - type: Sprite
       sprite: _Starlight/Objects/Devices/pda.rsi
@@ -636,7 +637,7 @@
 - type: entity
   parent: [ BaseContrabandTier4, BaseNanoTrasenContraband, BasePDA ] # Blimpuf
   id: NTNCBlueShieldPDA
-  name: КПК морского офицера
+  name: naval officer's PDA
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -667,8 +668,8 @@
   parent: [ BaseCentcommContraband, BasePDA ] # Blimpuf
   categories: [ DoNotMap ]
   id: CentCommGreenShieldPDA
-  name: КПК зелёного щита
-  description: Со всеми наворотами — на те случаи, когда вы делаете нечто большее, чем медленно ходите рядом с тем, кто считает себя слишком важным.
+  name: greenshield PDA
+  description: Comes with all the bells and whistles for all those times you do more than walk slowly next to someone who thinks they are way too important.
   components:
     - type: Sprite
       sprite: _Starlight/Objects/Devices/pda.rsi
@@ -698,7 +699,7 @@
 - type: entity
   parent: [ BaseContrabandTier4, BaseNanoTrasenContraband, BasePDA ] # Blimpuf
   id: NTNCCSPDA
-  name: КПК морского офицера
+  name: NTNC marine officer PDA
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -750,8 +751,8 @@
 - type: entity
   parent: ParamedicPDA
   id: SeniorParamedicPDA
-  name: КПК старшего парамедика
-  description: Блестящий и стерильный, несмотря на потёртости и царапины.
+  name: senior paramedic PDA
+  description: Shiny and sterile, despite the scuffs and scratches
   components:
   - type: Appearance
     appearanceDataInit:
@@ -768,8 +769,8 @@
 - type: entity
   parent: CentcomPDA
   id: NTSFPDA
-  name: КПК НТ
-  description: Статный синий КПК, используемый высшими должностными лицами NanoTrasen и спецназом.
+  name: NT PDA
+  description: A stately blue PDA used by top NanoTrasen Officials and Special Forces.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -806,8 +807,8 @@
 - type: entity
   parent: CentcomPDA
   id: DecimusPDA
-  name: взломанный КПК
-  description: Нелегально модифицированный стандартный КПК NanoTrasen. Сообщите об этом ближайшему представителю NanoTrasen для расследования.
+  name: jailbroken PDA
+  description: An illegally modified generic NanoTrasen PDA. Please report this to your nearest NanoTrasen Representative for investigation.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -844,7 +845,7 @@
 - type: entity
   parent: BasePDA
   id: NanoTrasenCareerTrainerPDA
-  name: КПК карьерного тренера NanoTrasen
+  name: NanoTrasen career trainer PDA
   components:
   - type: Pda
     id: NanoTrasenCareerTrainerIDCard
@@ -872,8 +873,8 @@
 - type: entity
   parent: [BasePDA, BaseTSFContraband]
   id: SolGovPDA
-  name: КПК СолГов
-  description: Персональный наладонник, выдаваемый Транс-Солнечной Федерацией.
+  name: SolGov PDA
+  description: A personal data assistant issued by the Trans Solar Federation.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi
@@ -942,8 +943,8 @@
 - type: entity
   parent: BasePDA
   id: BlackstarPDA
-  name: КПК «Блэкстар»
-  description: Почему он не чёрный?
+  name: Blackstar PDA
+  description: Why isn't it black?
   components:
     - type: Pda
       id: BlackstarIDCard
@@ -953,9 +954,9 @@
 - type: entity
   parent: ClownPDA
   id: CluwneBeastPDA
-  name: КПК клуня
+  name: cluwne PDA
   suffix: Unremoveable
-  description: Проклятый КПК клуня.
+  description: Cursed cluwne PDA.
   components:
   - type: Pda
     id: CluwneBeastIDCard
@@ -980,8 +981,8 @@
 - type: entity
   parent: [ BaseCentcommContraband, BasePDA ] # Blimpuf
   id: CentCommServiceWorkerPDA
-  name: КПК работника ЦК
-  description: Дешёвая версия для тех, кто готовит им еду, моет полы и разносит напитки.
+  name: CentComm service worker PDA
+  description: The crappy version they give to the people who make their food, mop their floors, and serve their drinks.
   components:
   - type: Pda
     id: CentCommIDCardServiceWorker
@@ -1012,8 +1013,8 @@
 - type: entity
   parent: CentCommServiceWorkerPDA
   id: CentCommChefPDA
-  name: КПК повара ЦК
-  description: Лоснится от жира того самого стейка, который вы должны готовить.
+  name: CentComm chef PDA
+  description: It's slick with the oil of the fat steak you're supposed to be cooking.
   components:
   - type: Pda
     id: CentCommIDCardChef
@@ -1021,8 +1022,8 @@
 - type: entity
   parent: CentCommServiceWorkerPDA
   id: CentCommBartenderPDA
-  name: КПК бармена ЦК
-  description: Атрибуты прославленного разносчика коктейлей.
+  name: CentComm bartender PDA
+  description: The trappings of a glorified cocktail waiter.
   components:
   - type: Pda
     id: CentCommIDCardBartender
@@ -1030,8 +1031,8 @@
 - type: entity
   parent: CentCommServiceWorkerPDA
   id: CentCommJanitorPDA
-  name: КПК уборщика ЦК
-  description: Почему вы это читаете вместо того, чтобы мыть полы?
+  name: CentComm janitor PDA
+  description: Why are you reading this instead of mopping floors?
   components:
   - type: Pda
     id: CentCommIDCardJanitor
@@ -1039,8 +1040,8 @@
 - type: entity
   parent: BasePDA
   id: SalvageMedicPDA
-  name: КПК медика-утилизатора
-  description: Пахнет кровью и пеплом.
+  name: salvage medic PDA
+  description: Smells like blood and ash.
   components:
     - type: Sprite
       sprite: _Starlight/Objects/Devices/pda.rsi
@@ -1071,8 +1072,8 @@
 - type: entity
   parent: BasePDA
   id: VeteranSalvageMedicPDA
-  name: КПК ветерана-медика-утилизатора
-  description: Пахнет кровью и пеплом.
+  name: veteran salvage medic PDA
+  description: Smells like blood and ash.
   components:
     - type: Sprite
       sprite: _Starlight/Objects/Devices/pda.rsi
@@ -1103,8 +1104,8 @@
 - type: entity
   parent: BasePDA
   id: SeniorAtmosPDA
-  name: "КПК старшего атмосферного техника"
-  description: "Пахнет славой сжатого уничтожения и вонью стали, обращённой в шлак."
+  name: senior atmos PDA
+  description: Smells like the glory of pressurised annihilation, and the stench of steel reduced to slag.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Devices/pda.rsi

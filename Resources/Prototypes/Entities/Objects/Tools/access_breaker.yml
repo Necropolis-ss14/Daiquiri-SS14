@@ -10,7 +10,7 @@
     emagType: Access
   - type: Sprite
     sprite: Objects/Tools/access_breaker.rsi
-    state: icon
+    state: syndi-icon
   - type: Item
     sprite: Objects/Tools/access_breaker.rsi
 
@@ -28,8 +28,8 @@
   parent: [ BaseXenoborgContraband, AccessBreaker ]
   id: XenoborgAccessBreaker
   suffix: Limited
-  name: Ксеноборгский дешифратор
-  description: Устройство для взлома доступов, созданное ксеноборгами для вывода из строя цифровых замков.
+  name: xenoborg authentication disruptor
+  description: An access scrubbing device, engineered by xenoborgs for disrupting digital locks.
   components:
   - type: Emag
     emagImmuneTag: AccessBreakerImmune

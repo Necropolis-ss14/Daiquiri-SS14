@@ -157,7 +157,7 @@
   description: Доступ к автоматической системе атмосферных оповещений станции.
   components:
   - type: Computer
-    board: AlertsComputerCircuitboardDesktop
+    board: AlertsComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerAtmosMonitoring ]
@@ -166,7 +166,7 @@
   description: Мониторинг атмосферных сетей станции.
   components:
   - type: Computer
-    board: AtmosMonitoringComputerCircuitboardDesktop
+    board: AtmosMonitoringComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerSurveillanceCameraMonitor ]
@@ -175,7 +175,7 @@
   description: Монитор камер наблюдения. Ты следишь за ними. Наверное.
   components:
   - type: Computer
-    board: SurveillanceCameraMonitorCircuitboardDesktop
+    board: SurveillanceCameraMonitorCircuitboard
 
 - type: entity
   parent: ComputerSurveillanceCameraMonitorDesktop
@@ -196,7 +196,7 @@
   description: Управление текущими активными наградами.
   components:
   - type: Computer
-    board: CargoBountyComputerCircuitboardDesktop
+    board: CargoBountyComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerCrewMonitoring ]
@@ -205,7 +205,7 @@
   description: Мониторинг активных датчиков здоровья, встроенных в форму экипажа.
   components:
   - type: Computer
-    board: CrewMonitoringComputerCircuitboardDesktop
+    board: CrewMonitoringComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerCriminalRecords ]
@@ -214,7 +214,7 @@
   description: Можно использовать для доступа к записям службы безопасности.
   components:
   - type: Computer
-    board: CriminalRecordsComputerCircuitboardDesktop
+    board: CriminalRecordsComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerStationRecords ]
@@ -223,7 +223,7 @@
   description: Можно использовать для проверки трудовых записей.
   components:
   - type: Computer
-    board: StationRecordsComputerCircuitboardDesktop
+    board: StationRecordsComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerMassMedia ]
@@ -231,7 +231,7 @@
   name: настольный компьютер менеджера новостей
   components:
   - type: Computer
-    board: ComputerMassMediaCircuitboardDesktop
+    board: ComputerMassMediaCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerPowerMonitoring ]
@@ -240,7 +240,7 @@
   description: Отслеживает уровень энергии по станции.
   components:
   - type: Computer
-    board: PowerComputerCircuitboardDesktop
+    board: PowerComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerSalvageJobBoard ]
@@ -249,7 +249,7 @@
   description: Консоль доступа к заказам утилизаторов — если кишка не тонка.
   components:
   - type: Computer
-    board: SalvageJobBoardComputerCircuitboardDesktop
+    board: SalvageJobBoardComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerCargoOrders ]
@@ -258,7 +258,7 @@
   description: Заказ поставок и одобрение запросов.
   components:
   - type: Computer
-    board: CargoRequestComputerCircuitboardDesktop
+    board: CargoRequestComputerCircuitboard
 
 # Request console variants.
 - type: entity
@@ -268,7 +268,7 @@
   description: Используется инженерным департаментом для заказа поставок.
   components:
   - type: Computer
-    board: CargoRequestEngineeringComputerCircuitboardDesktop
+    board: CargoRequestEngineeringComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerCargoOrdersMedical ]
@@ -277,7 +277,7 @@
   description: Используется медицинским департаментом для заказа поставок.
   components:
   - type: Computer
-    board: CargoRequestMedicalComputerCircuitboardDesktop
+    board: CargoRequestMedicalComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerCargoOrdersScience ]
@@ -286,7 +286,7 @@
   description: Используется научным департаментом для заказа поставок.
   components:
   - type: Computer
-    board: CargoRequestScienceComputerCircuitboardDesktop
+    board: CargoRequestScienceComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerCargoOrdersSecurity ]
@@ -295,7 +295,7 @@
   description: Используется департаментом безопасности для заказа поставок.
   components:
   - type: Computer
-    board: CargoRequestSecurityComputerCircuitboardDesktop
+    board: CargoRequestSecurityComputerCircuitboard
 
 - type: entity
   parent: [ BaseDesktop, ComputerCargoOrdersService ]
@@ -304,7 +304,7 @@
   description: Используется сервисным департаментом для заказа поставок.
   components:
   - type: Computer
-    board: CargoRequestServiceComputerCircuitboardDesktop
+    board: CargoRequestServiceComputerCircuitboard
 # endregion: Computers
 
 # region: Custom Computers

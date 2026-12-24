@@ -1,0 +1,9 @@
+- type: sinkPort
+  id: PeriscopeView
+  name: signal-port-name-periscope-view
+  description: signal-port-description-periscope-view
+
+- type: sourcePort
+  id: PeriscopeCamera
+  name: signal-port-name-periscope-camera
+  description: signal-port-description-periscope-camera

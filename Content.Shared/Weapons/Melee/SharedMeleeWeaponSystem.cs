@@ -275,17 +275,6 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         return ev.Rate * ev.Multipliers;
     }
 
-    public float GetRange(EntityUid uid, EntityUid user, MeleeWeaponComponent? component = null)
-    {
-        if (!Resolve(uid, ref component))
-            return 0;
-
-        var ev = new GetMeleeRangeEvent(uid, component.Range, user);
-        RaiseLocalEvent(uid, ref ev);
-
-        return ev.Range;
-    }
-
     public FixedPoint2 GetHeavyDamageModifier(EntityUid uid, EntityUid user, MeleeWeaponComponent? component = null)
     {
         if (!Resolve(uid, ref component))
@@ -386,7 +375,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
     /// Called when a windup is finished and an attack is tried.
     /// </summary>
     /// <returns>True if attack successful</returns>
-    private bool AttemptAttack(EntityUid user, EntityUid weaponUid, MeleeWeaponComponent weapon, AttackEvent attack, ICommonSession? session, bool predicted = true)
+    private bool AttemptAttack(EntityUid user, EntityUid weaponUid, MeleeWeaponComponent weapon, AttackEvent attack, ICommonSession? session, bool predicted = true, EntityUid? remoteController = null) // Starlight
     {
         var curTime = Timing.CurTime;
 
@@ -499,7 +488,9 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
                     throw new NotImplementedException();
             }
 
-            DoLungeAnimation(user, weaponUid, weapon.Angle, TransformSystem.ToMapCoordinates(GetCoordinates(attack.Coordinates)), GetRange(weaponUid, user, weapon), animation, predicted);
+            // Starlight - start
+            DoLungeAnimation(user, weaponUid, weapon.Angle, TransformSystem.ToMapCoordinates(GetCoordinates(attack.Coordinates)), weapon.Range, animation, predicted, remoteController);
+            // Starlight - end
         }
 
         var attackEv = new MeleeAttackEvent(weaponUid);
@@ -524,7 +515,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             !HasComp<DamageableComponent>(target) ||
             !TryComp(target, out TransformComponent? targetXform) ||
             // Not in LOS.
-            !InRange(user, target.Value, GetRange(meleeUid, user, component), session))
+            !InRange(user, target.Value, component.Range, session))
         {
             // Leave IsHit set to true, because the only time it's set to false
             // is when a melee weapon is examined. Misses are inferred from an
@@ -634,7 +625,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         var userPos = TransformSystem.GetWorldPosition(userXform);
         var direction = targetMap.Position - userPos;
-        var distance = Math.Min(GetRange(meleeUid, user, component), direction.Length());
+        var distance = Math.Min(component.Range, direction.Length());
 
         var damage = GetDamage(meleeUid, user, component);
         var resistanceBypass = GetResistanceBypass(meleeUid, user, component);
@@ -926,7 +917,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             }
         }
 
-        if (!InRange(user, target.Value, GetRange(meleeUid, user, component), session))
+        if (!InRange(user, target.Value, component.Range, session))
         {
             return false;
         }
@@ -1007,7 +998,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         return true;
     }
 
-    private void DoLungeAnimation(EntityUid user, EntityUid weapon, Angle angle, MapCoordinates coordinates, float length, string? animation, bool predicted = true)
+    private void DoLungeAnimation(EntityUid user, EntityUid weapon, Angle angle, MapCoordinates coordinates, float length, string? animation, bool predicted = true, EntityUid? remoteController = null) // Starlight
     {
         // Starlight Begin - mech wideswing handling
         var originEntity = GetOriginEntity(user);
@@ -1032,10 +1023,12 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         if (localPos.Length() > visualLength)
             localPos = localPos.Normalized() * visualLength;
 
-        DoLunge(user, weapon, angle, localPos, animation, predicted);
+        // Starlight - start
+        DoLunge(user, weapon, angle, localPos, animation, predicted, remoteController);
+        // Starlight - end
     }
 
-    public abstract void DoLunge(EntityUid user, EntityUid weapon, Angle angle, Vector2 localPos, string? animation, bool predicted = true);
+    public abstract void DoLunge(EntityUid user, EntityUid weapon, Angle angle, Vector2 localPos, string? animation, bool predicted = true, EntityUid? remoteController = null); // Starlight
 
     /// <summary>
     /// Used to update the MeleeWeapon component on item toggle.

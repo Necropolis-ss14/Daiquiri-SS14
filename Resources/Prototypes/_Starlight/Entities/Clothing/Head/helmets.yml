@@ -2,7 +2,7 @@
 - type: entity
   parent: [ ClothingHeadHelmetBase, BaseMajorContraband ]
   id: ClothingHeadHelmetAbductor
-  name: шлем
+  name: helmet
   components:
   - type: Pierceable
     level: Metal
@@ -32,8 +32,8 @@
 - type: entity
   parent: [ BaseContrabandTier2, ClothingHeadHelmetBase, BaseSecurityContraband ] # Blimpuf
   id: ClothingHeadHelmetDredd
-  name: шлем
-  description: Я — ЗАКОН!
+  name: helmet
+  description: I AM THE LAW!
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Helmets/dredd.rsi
@@ -47,8 +47,8 @@
 - type: entity
   parent: [ClothingHeadBase, BaseSecurityContraband, BaseToggleClothing]
   id: ClothingHeadHelmetBulletProof
-  name: пуленепробиваемый шлем
-  description: Защищает лицо от пуль, поднимается и опускается.
+  name: bulletproof helmet
+  description: Protects the face against bullets, can flip up and down.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Helmets/bulletproof.rsi
@@ -92,8 +92,8 @@
 - type: entity
   parent: [ BaseContrabandTier2, ClothingHeadHelmetBase, BaseSecurityContraband ] # Blimpuf
   id: ClothingHeadHelmetReflective
-  name: отражающий шлем
-  description: Блестящий шлем к столь же блестящему жилету. Даёт 100% отражение при ношении со светоотражающим жилетом.
+  name: reflective helmet
+  description: A shiny helmet for your equally shiny vest. Provides 100% reflection when worn with the reflective vest.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Helmets/reflect.rsi
@@ -121,8 +121,8 @@
 - type: entity
   parent: [ BaseContrabandTier2, ClothingHeadHelmetBase, BaseSecurityContraband ] # Blimpuf
   id: ClothingHeadHelmetPlate
-  name: латный шлем
-  description: Модифицированный шлем СБ с керамической вставкой, а значит меньше подкладки от тупых ударов.
+  name: plate helmet
+  description: A modified security helmet with a ceramic plate insert, which means less padding for blunt hits.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Helmets/plate.rsi
@@ -142,8 +142,8 @@
 - type: entity
   parent: [ BaseContrabandTier2, ClothingHeadHelmetBase, BaseSecurityContraband ] # Blimpuf
   id: ClothingHeadHelmetStabproof
-  name: ножостойкий шлем
-  description: Самый «удобный» шлем СБ по версии офицеров. Хорошо держит удар по голове, но пуля пройдёт насквозь.
+  name: stabproof helmet
+  description: An integral, hard polymer helmet. Will take a blow to the head nicely, but a bullet'll go right through it.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Helmets/stabproof.rsi
@@ -163,8 +163,8 @@
 - type: entity
   parent: [ BaseContrabandTier2, ClothingHeadHelmetBase, BaseSecurityContraband ] # Blimpuf
   id: ClothingHeadHelmetHeatAbsorbent
-  name: теплопоглощающий шлем
-  description: Продвинутый шлем, лучше всего сочетается с жилетом ради чистого стиля, слегка отражает и неплохо поглощает тепло.
+  name: heat absorbent helmet
+  description: Advanced helmet best paired with the vest for pure style, has minor reflective properties and can absorb heat fairly well.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Helmets/heatabsorbent.rsi
@@ -184,8 +184,8 @@
 - type: entity
   parent: [ClothingHeadHelmetBase, BaseMinorContraband]
   id: ClothingHeadHelmetMakeshift
-  name: самодельный шлем
-  description: Собранная на скорую руку сталь на низковольтных кабелях в виде подобия шлема. Почти не защищает.
+  name: makeshift helmet
+  description: Cobbled together steel held together with lv cables in the vauge shape of a helmet. Barely does anything.
   components:
   - type: Armor
     modifiers:
@@ -205,8 +205,8 @@
 - type: entity
   parent: [ClothingHeadHelmetBase, BaseMinorContraband]
   id: ClothingHeadHelmetImprovised
-  name: импровизированный шлем
-  description: Сцепленные стальные пластины дают неплохую защиту, но всё равно едва лучше, чем ничего.
+  name: improvised helmet
+  description: Interlocking steel plates provides some decent protection, but is still barely better than nothing.
   components:
   - type: Armor
     modifiers:
@@ -223,8 +223,8 @@
 - type: entity
   parent: [ClothingHeadHelmetBase, BaseMinorContraband]
   id: ClothingHeadHelmetForged
-  name: кованый шлем
-  description: Высококачественный шлем от лучших тайдерских кузнецов, его наконец не стыдно носить.
+  name: forged helmet
+  description: A high-quality helmet made by some of the best Tidersmiths, it is finally worthwhile to have it on your head.
   components:
   - type: Armor
     modifiers:
@@ -241,8 +241,8 @@
 - type: entity
   parent: [ClothingHeadHelmetBase, BaseMajorContraband]
   id: ClothingHeadHelmetPaladin
-  name: шлем паладина
-  description: Ни один истинный паладин не обойдётся без шлема!
+  name: paladin helmet
+  description: No true paladin can go without their helmet!
   components:
   - type: Armor
     modifiers:
@@ -259,8 +259,8 @@
 - type: entity
   parent: ClothingHeadHelmetERTLeader
   id: ClothingHeadHelmetNTNCConsortium
-  name: морской шлем НТ-ЦК
-  description: Шлем для внутриатмосферных операций офицеров флота NT-NC.
+  name: nt-nc naval helmet
+  description: An in-atmosphere helmet worn by NT-NC Naval Officers.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Helmets/ntnc_helmet.rsi
@@ -273,8 +273,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHelmetRisk
-  name: шлем станционного смельчака
-  description: Прочный шлем с крутой красной полосой посередине.
+  name: station daredevil's helmet
+  description: A strong helmet with a cool red line in the middle.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Helmets/riskhelmet.rsi
@@ -290,8 +290,8 @@
 - type: entity
   parent: [ BaseContrabandTier2, ClothingHeadHelmetArmoredBase, BaseSalvageContraband ] # Blimpuf
   id: ClothingHeadHelmetSalvageMerc
-  name: шлем утилизатора
-  description: Прочный лёгкий шлем, любимый утилизаторами.
+  name: scrapper helmet
+  description: A durable, lightweight helmet favored by salvagers.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Helmets/salvage.rsi
@@ -306,8 +306,8 @@
   parent: [ BaseCentcommContraband, ClothingHeadHelmetRaid ]
   id: ClothingHeadHelmetGreenshield
   categories: [ DoNotMap ]
-  name: шлем гриншилда
-  description: Специальный шлем офицеров зелёного щита.
+  name: Greenshield helmet
+  description: A special helmet worn by Greenshield Officers.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Head/Helmets/greenshield_helmet.rsi
@@ -320,8 +320,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ChangelingClothingHeadHelmet
-  name: хитиновый шлем
-  description: Всепоглощающая хитиновая масса брони.
+  name: chitinous helmet
+  description: An all-consuming chitinous mass of armor.
   suffix: Unremoveable
   components:
   - type: Sprite

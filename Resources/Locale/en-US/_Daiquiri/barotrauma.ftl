@@ -1,0 +1,10 @@
+cmd-barotrauma-desc = Turns the map into a Barotrauma ocean planet generated from the Barotrauma biome: an asteroid sand floor with wide rock passages, flooded with water. Map tiles have no collision, so shuttles fly freely until they hit the rocks.
+cmd-barotrauma-help = barotrauma <mapId> [seed]
+cmd-barotrauma-map-parse = Failed to parse map id.
+cmd-barotrauma-map-invalid = Map {$map} is invalid.
+cmd-barotrauma-seed = Failed to parse seed.
+cmd-barotrauma-biome = Biome {$biome} was not found.
+cmd-barotrauma-hint-map = Map id
+cmd-barotrauma-hint-seed = Seed
+cmd-barotrauma-done = Created the Barotrauma ocean planet on map {$map} with seed {$seed}.
+barotrauma-planet-name = Barotrauma

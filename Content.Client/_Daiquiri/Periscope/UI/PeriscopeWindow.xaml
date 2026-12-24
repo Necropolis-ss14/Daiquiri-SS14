@@ -1,0 +1,13 @@
+<ui:PeriscopeWindow xmlns="https://spacestation14.io"
+                    xmlns:ui="clr-namespace:Content.Client._Daiquiri.Periscope.UI"
+                    xmlns:viewport="clr-namespace:Content.Client.Viewport"
+                    Title="{Loc 'periscope-window-title'}"
+                    SetSize="500 520"
+                    MinSize="320 360">
+    <BoxContainer Name="Contents" Orientation="Vertical">
+        <Label Name="Status" Margin="5" HorizontalAlignment="Center"/>
+        <Control Name="ViewBox" VerticalExpand="True" HorizontalExpand="True" Margin="5">
+            <viewport:ScalingViewport Name="CameraView" MinSize="320 320" MouseFilter="Ignore"/>
+        </Control>
+    </BoxContainer>
+</ui:PeriscopeWindow>

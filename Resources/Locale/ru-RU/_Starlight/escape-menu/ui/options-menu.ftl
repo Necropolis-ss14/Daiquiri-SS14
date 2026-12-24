@@ -294,3 +294,20 @@ ui-options-heat-haze-tooltip = Воздух дрожит над огнём и г
 ui-options-heat-haze-strength = Интенсивность теплового марева
 ui-options-dust-motes-strength = Интенсивность пылинок
 ui-options-function-sl-interact-with-other-hand = Взаимодействовать другой рукой
+
+ui-options-perf-warning = Может значительно снизить частоту кадров.
+ui-options-ear-ring-volume = Звон в ушах после взрывов:
+ui-options-general-surgery = Хирургия
+ui-options-surgery-alternative-access = Альтернативный доступ к интерфейсу хирургии
+ui-options-surgery-alternative-access-tooltip =
+    Отключает открытие интерфейса хирургии по клику левой кнопкой с подходящим предметом, вместо этого требуя нажать правой кнопкой и
+    выбрать «{ surgery-verb-perform }» в контекстном меню. Помогает избежать случайного открытия интерфейса хирургии.
+ui-options-graphics-preset = Графический пресет
+ui-options-graphics-preset-desc = Одновременно задаёт качество освещения, ambient occlusion, качество параллакса, качество частиц, видимость следов, отражение света и экранные эффекты. «Авто» начинает с высоких значений и снижает пресет, если частота кадров в игре остаётся низкой. Ручное изменение любого из этих параметров переключает на «Пользовательский».
+ui-options-graphics-preset-auto = Авто
+ui-options-graphics-preset-auto-current = Авто ({ $level })
+ui-options-graphics-preset-low = Низкий
+ui-options-graphics-preset-medium = Средний
+ui-options-graphics-preset-high = Высокий
+ui-options-graphics-preset-ultra = Ультра
+ui-options-graphics-preset-custom = Пользовательский

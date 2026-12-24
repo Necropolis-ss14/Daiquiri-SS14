@@ -1,204 +1,204 @@
 <Document>
-  # Продвинутое обращение с суперматерией
+  # Advanced Supermatter Handling
 
-  Кристалл суперматерии сильно взаимодействует со свойствами окружающей атмосферы.
+  The Supermatter Crystal interacts strongly with the properties of its surrounding atmosphere.
 
-  Исследования указывают, что состав атмосферы может влиять на поведение и выходные характеристики кристалла.
+  Research indicates that atmospheric composition can influence the behaviour and output characteristics of the crystal.
 
-  Архивы исследований NanoTrasen содержат многочисленные контролируемые исследования этих взаимодействий.
+  NanoTrasen research archives contain numerous controlled studies investigating these interactions.
 
-  Продвинутые эксперименты должны выполняться только квалифицированными старшими атмосферными техниками и инженерным персоналом.
+  Advanced experimentation should only be performed by qualified senior Atmospheric Technicians and Engineering personnel.
 
-  Эксперименты, превышающие установленные параметры безопасности, требуют соответствующего разрешения и оценки рисков.
+  Experiments exceeding established safety parameters require appropriate authorization and risk assessment.
 
-  Небезопасные эксперименты могут привести к катастрофическим последствиям.
+  Unsafe experimentation may result in catastrophic consequences.
 
 
-  # Архив экспериментов НТ-ОИС с суперматерией
+  # NT-SRD Supermatter Experiment Archive
 
-  [color=orange]Отдел исследования суперматерии NanoTrasen (ОИС)[/color]
+  [color=orange]NanoTrasen Supermatter Research Division (SRD)[/color]
 
-  Классификация: Внутренняя инженерная исследовательская документация
+  Classification: Internal Engineering Research Documentation
 
-  Следующие документы содержат выбранные экспериментальные установки с суперматерией и результаты исследований, проведённые под инженерным надзором NanoTrasen.
+  The following documents contain selected Supermatter experimental setups and research results conducted under NanoTrasen Engineering supervision.
 
-  Экспериментальные процедуры могут воспроизводиться только уполномоченным персоналом с соответствующим инженерным допуском.
+  Experimental procedures may only be reproduced by authorized personnel with appropriate engineering clearance.
 
-  Части этого документа были удалены согласно корпоративной политике защиты информации.
+  Portions of this document have been removed under corporate information protection policy.
 
 
-  ## Экспериментальная установка СМ-Т1
+  ## Experimental Setup SM-T1
 
-  [color=cyan]Руководитель эксперимента:[/color] НТ-ГИ-ТИ-ТИ-ТИ
+  [color=cyan]Experiment Lead:[/color] NT-CE-TY-TY-TY
 
-  [color=cyan]Исполнитель эксперимента:[/color] НТ-АТ-ЛС
+  [color=cyan]Experiment Handler:[/color] NT-AT-LS
 
-  [color=cyan]Разрешение эксперимента:[/color] Младший атмосферный техник под надзором главного инженера.
+  [color=cyan]Experiment Authorization:[/color] Junior Atmospheric Technician with Chief Engineer supervision.
 
 
-  [color=orange]Экспериментальная установка[/color]
+  [color=orange]Experimental Setup[/color]
 
-  Дизайн камеры: Специально построенная экспериментальная камера.
+  Chamber Design: Purpose-built experimental chamber.
 
-  Размер камеры: Стандартные размеры.
+  Chamber Size: Standard issue dimensions.
 
-  Атмосфера камеры: Кислород.
+  Chamber Atmosphere: Oxygen.
 
-  Охлаждающая атмосфера: Кислород.
+  Coolant Atmosphere: Oxygen.
 
-  Установленное охлаждение:
-  - Два набора по два пассивных вентилей.
-  - Три радиаторные установки на сторону.
+  Installed Cooling:
+  - Two sets of two Passive Vents.
+  - Three radiator units per side.
 
-  Дополнительное охлаждение:
-  - Температура морозильника установлена на 150 К.
-  - Прямое подключение пассивного вентиля.
+  Additional Cooling:
+  - Freezer temperature set to 150 K.
+  - Direct passive vent connection.
 
-  Меры против электрических возмущений:
-  - Два заземляющих стержня.
+  Electrical Disturbance Countermeasures:
+  - Two grounding rods.
 
-  Рекомендованный безопасный лимит эмиттеров: Два эмиттера.
+  Recommended Safe Emitter Limit: Two emitters.
 
-  Проверенный лимит эмиттеров: Шесть эмиттеров.
+  Tested Emitter Limit: Six emitters.
 
 
-  [color=orange]Системы управления[/color]
+  [color=orange]Control Systems[/color]
 
-  Настоятельно советуется автоматизация воздушной тревоги для управления эмиттерами.
+  Air Alarm automation for emitter control is strongly advised.
 
-  Конфигурация скрубберов: Удалить все газы кроме кислорода.
+  Scrubber configuration: Remove all gases except Oxygen.
 
 
-  [color=orange]Результаты эксперимента[/color]
+  [color=orange]Experimental Results[/color]
 
-  Достигнута стабильная работа.
+  Stable operation achieved.
 
-  Зафиксирован умеренный радиационный выход.
+  Moderate radiation output recorded.
 
-  Рекомендованная конфигурация сбора:
-  - Четыре эмиттера.
-  - Шесть радиационных коллекторов.
+  Recommended harvesting configuration:
+  - Four emitters.
+  - Six Radiation Collectors.
 
-  Альтернативные охлаждающие атмосферы могут рассматриваться.
+  Alternative coolant atmospheres may be considered.
 
-  Замена азотом показала сравнимую стабильность.
+  Nitrogen substitution demonstrated comparable stability.
 
 
-  [color=orange]Резюме исследования[/color]
+  [color=orange]Research Summary[/color]
 
-  Эта установка показала прибыльный потенциал сбора энергии при сохранении приемлемой рабочей стабильности.
+  This setup demonstrated profitable power harvesting potential while maintaining acceptable operational stability.
 
-  Дальнейшее тестирование одобрено в контролируемых условиях.
+  Further testing approved under controlled conditions.
 
 
-  ## Экспериментальная установка СМ-З0
+  ## Experimental Setup SM-Z0
 
-  [color=cyan]Руководитель эксперимента:[/color] НТ-ГИ-ЛС
+  [color=cyan]Experiment Lead:[/color] NT-CE-LS
 
-  [color=cyan]Исполнитель эксперимента:[/color] НТ-ГИ-ЛС
+  [color=cyan]Experiment Handler:[/color] NT-CE-LS
 
-  [color=cyan]Разрешение эксперимента:[/color] Допуск старшего атмосферного техника.
+  [color=cyan]Experiment Authorization:[/color] Senior Atmospheric Technician clearance.
 
 
-  [color=orange]Экспериментальная установка[/color]
+  [color=orange]Experimental Setup[/color]
 
-  Температура камеры: Ниже 70 К.
+  Chamber Temperature: Below 70 K.
 
-  Начальное давление камеры: 200 кПа кислородной атмосферы.
+  Initial Chamber Pressure: 200 kPa Oxygen atmosphere.
 
-  Экспериментальная атмосфера: В основном кислород с примерно десятой частью азота.
+  Experimental Atmosphere: Primarily Oxygen with approximately one tenth Nitrogen.
 
-  Охлаждающая атмосфера:
-  - Кислород.
-  - Тритий.
-  - Азот.
+  Coolant Atmosphere:
+  - Oxygen.
+  - Tritium.
+  - Nitrogen.
 
-  Система охлаждения:
-  - Три параллельные радиаторные ветки.
-  - Шесть радиаторов установлено на ветку.
+  Cooling System:
+  - Three parallel radiator branches.
+  - Six radiators installed per branch.
 
-  Дополнительное охлаждение:
-  - Три морозильника, подключённые напрямую через системы пассивных вентилей.
+  Additional Cooling:
+  - Three freezers connected directly through passive vent systems.
 
-  Меры против избыточного давления:
-  - Входной клапан настроен на 300 кПа.
-  - Сигнальный клапан, управляемый рабочей процедурой.
+  Overpressure Countermeasures:
+  - Inlet valve configured at 300 kPa.
+  - Signal valve controlled by operational procedure.
 
-  Меры против электрических возмущений:
-  - Два заземляющих стержня.
+  Electrical Disturbance Countermeasures:
+  - Two grounding rods.
 
 
-  [color=orange]Системы управления[/color]
+  [color=orange]Control Systems[/color]
 
-  Требуемая автоматизация:
-  - Мониторинг нижнего порога давления.
-  - Температурно-чувствительная активация эмиттеров.
+  Required automation:
+  - Pressure floor monitoring.
+  - Temperature-sensitive emitter activation.
 
-  Активация эмиттеров должна разделяться на несколько стадий, чтобы предотвратить быструю эскалацию стресса.
+  Emitter activation should be separated into multiple stages to prevent rapid stress escalation.
 
 
-  [color=orange]Результаты эксперимента[/color]
+  [color=orange]Experimental Results[/color]
 
-  Рекомендованный безопасный лимит эмиттеров: Шесть эмиттеров.
+  Recommended Safe Emitter Limit: Six emitters.
 
-  Оценочный максимальный стабильный лимит: Шестнадцать эмиттеров.
+  Estimated Maximum Stable Limit: Sixteen emitters.
 
-  Проверенный лимит эмиттеров: Тридцать два эмиттера.
+  Tested Emitter Limit: Thirty-two emitters.
 
-  [color=red]КРИТИЧЕСКОЕ СОБЫТИЕ:[/color]
+  [color=red]CRITICAL EVENT:[/color]
 
-  Оборудование гейгеровского мониторинга достигло максимальной измерительной ёмкости.
+  Geiger monitoring equipment reached maximum measurement capacity.
 
-  Радиационная защита была немедленно увеличена.
+  Radiation shielding was increased immediately.
 
-  Максимальный зафиксированный выход: 11.3 МВт.
+  Maximum recorded output: 11.3 MW.
 
 
-  [color=orange]Резюме исследования[/color]
+  [color=orange]Research Summary[/color]
 
-  Эта установка показала исключительную прибыльность со значительным рабочим риском.
+  This setup demonstrated exceptional profitability with significant operational risk.
 
-  Дальнейшее тестирование требует консультации с затронутыми отделами.
+  Further testing requires consultation with affected departments.
 
 
-  ## Экспериментальная установка СМ-ЗС-ЛС
+  ## Experimental Setup SM-ZS-LS
 
-  [color=cyan]Руководитель эксперимента:[/color] [color=#000000]████████████[/color]
+  [color=cyan]Experiment Lead:[/color] [color=#000000]████████████[/color]
 
-  [color=cyan]Исполнитель эксперимента:[/color] [color=#000000]████████████[/color]
+  [color=cyan]Experiment Handler:[/color] [color=#000000]████████████[/color]
 
-  [color=cyan]Разрешение эксперимента:[/color] Только экспериментальный допуск.
+  [color=cyan]Experiment Authorization:[/color] Experimental clearance only.
 
 
-  [color=orange]Экспериментальная установка[/color]
+  [color=orange]Experimental Setup[/color]
 
-  Охлаждающая атмосфера:
-  - Заукер.
-  - Хилиум.
-  - Протонитрат.
-  - Фрезон.
+  Coolant Atmosphere:
+  - Zauker.
+  - Healium.
+  - Protonitrate.
+  - Frezon.
 
-  Камера поддерживается в экстремальных криогенных условиях.
+  Chamber maintained under extreme cryogenic conditions.
 
-  Информация об экспериментальной атмосфере:
+  Experimental atmosphere information:
   [color=#000000]████████████████████████[/color]
 
 
-  [color=orange]Результаты эксперимента[/color]
+  [color=orange]Experimental Results[/color]
 
-  Начальные наблюдения указывают на возможное взаимодействие между суперматерией и редкими атмосферными соединениями.
+  Initial observations indicate possible interaction between Supermatter and rare atmospheric compounds.
 
-  Результаты предполагают возможные применения для самоподдерживающихся систем суперматерии, предназначенных для длительных космических операций.
+  Results suggest possible applications for self-sustaining Supermatter systems intended for long-duration space operations.
 
-  Спонсор проекта: [color=#000000]████████████[/color]
+  Project sponsorship: [color=#000000]████████████[/color]
 
 
-  [color=orange]Резюме исследования[/color]
+  [color=orange]Research Summary[/color]
 
-  Предварительные результаты указывают на потенциальные улучшения для будущих исследований движения и энергии.
+  Preliminary results indicate potential improvements for future propulsion and energy research.
 
-  [color=red]УВЕДОМЛЕНИЕ:[/color]
+  [color=red]NOTICE:[/color]
 
-  Остальная документация была удалена согласно протоколу безопасности ОИС-14.
+  Remaining documentation has been removed under SRD-14 security protocol.
 
 </Document>

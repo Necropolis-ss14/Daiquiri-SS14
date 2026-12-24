@@ -1,0 +1,53 @@
+- type: entity
+  parent: BaseItem
+  id: BaseBanHammer
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Tools/gavelhammer.rsi
+    state: icon
+  - type: MeleeWeapon
+    attackRate: 1
+    damage:
+      types:
+        Blunt: 0.33
+        Piercing: 0.33
+        Slash: 0.33
+  - type: Item
+    size: Small
+  - type: BanHammer
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: BaseBanHammer
+  id: BanHammer30Seconds
+  name: банхаммер (30 секунд)
+  description: Один удар — и цель получает бан на 30 секунд.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BanHammer
+    banDuration: 30
+    level: 1
+
+- type: entity
+  parent: BaseBanHammer
+  id: BanHammer30Minutes
+  name: банхаммер (30 минут)
+  description: Один удар — и цель получает бан на 30 минут.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BanHammer
+    banDuration: 1800
+    level: 2
+
+- type: entity
+  parent: BaseBanHammer
+  id: BanHammerPermanent
+  name: банхаммер (навсегда)
+  description: Один удар — и цель получает перманентный бан.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BanHammer
+    banDuration: 0
+    level: 3

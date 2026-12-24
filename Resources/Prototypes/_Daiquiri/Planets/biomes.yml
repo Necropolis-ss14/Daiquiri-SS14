@@ -1,0 +1,20 @@
+- type: biomeTemplate
+  id: Barotrauma
+  layers:
+    - !type:BiomeEntityLayer
+      threshold: -0.2
+      invert: true
+      noise:
+        seed: 0
+        noiseType: Perlin
+        fractalType: Ridged
+        octaves: 2
+        frequency: 0.014
+        gain: 0.5
+      allowedTiles:
+        - FloorAsteroidSand
+      entities:
+        - BarotraumaRock
+    - !type:BiomeTileLayer
+      threshold: -1.0
+      tile: FloorAsteroidSand

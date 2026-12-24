@@ -1,0 +1,10 @@
+cmd-barotrauma-desc = Превращает карту в океаническую планету Barotrauma, сгенерированную из биома Barotrauma: пол из астероидного песка с широкими проходами между скалами, затопленный водой. Тайлы карты не имеют коллизии, поэтому шаттлы летают свободно, пока не врежутся в скалы.
+cmd-barotrauma-help = barotrauma <id карты> [сид]
+cmd-barotrauma-map-parse = Не удалось разобрать id карты.
+cmd-barotrauma-map-invalid = Карта {$map} недействительна.
+cmd-barotrauma-seed = Не удалось разобрать сид.
+cmd-barotrauma-biome = Биом {$biome} не найден.
+cmd-barotrauma-hint-map = Id карты
+cmd-barotrauma-hint-seed = Сид
+cmd-barotrauma-done = Океаническая планета Barotrauma создана на карте {$map} с сидом {$seed}.
+barotrauma-planet-name = Barotrauma

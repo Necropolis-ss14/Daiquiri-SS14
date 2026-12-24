@@ -1,6 +1,6 @@
 - type: entity
-  name: батарея дефибриллятора бригмедика
-  description: Вы почти уверены, что это батарейка AA под видом чего-то большего..
+  name: brigmedic defibrillator battery
+  description: You are fairly certain this is a AA battery in disguse..
   id: PowerCellTiny
   suffix: Full
   parent: BasePowerCell
@@ -29,7 +29,7 @@
 - type: entity
   parent: BasePowerCell
   id: YellowSlimeExtractPowercell
-  name: энергоячейка из экстракта жёлтого слайма
+  name: yellow slime extract powercell
   components:
     - type: Sprite
       layers:
@@ -45,219 +45,11 @@
     - type: BatterySelfRecharger
       autoRechargeRate: 5
 
-# Mech Reactors
-- type: entity
-  id: MechReactorBase
-  name: стандартный реактор меха
-  description: Миниатюрное реакторное ядро под шасси меха.
-  parent: BasePowerCell
-  abstract: true
-  components:
-  - type: Item
-    size: Ginormous
-  - type: MultiHandedItem
-  - type: Sprite
-    sprite: _Starlight/Objects/Power/mech_reactors.rsi
-    layers:
-    - map: [ "enum.PowerCellVisualLayers.Base" ]
-      state: medium
-    - map: [ "enum.PowerCellVisualLayers.Unshaded" ]
-      state: o2
-      shader: unshaded
-      visible: false
-  - type: GenericVisualizer
-    visuals:
-      enum.BatteryVisuals.State:
-        enum.PowerCellVisualLayers.Unshaded:
-          Full: {visible: false}
-          Neither: {visible: true, state: o1}
-          Empty: {visible: true, state: o2}
-  - type: Battery
-    maxCharge: 720
-    startingCharge: 720
-  - type: Tag
-    tags:
-      - MechReactor
-
-- type: entity
-  id: MechReactorStandard
-  name: стандартный реактор меха
-  description: Миниатюрное реакторное ядро под шасси меха. Медленное, перед выработкой должно остыть.
-  parent: MechReactorBase
-  components:
-  - type: BatterySelfRecharger
-    autoRechargeRate: 8
-    autoRechargePauseTime: 15
-
-- type: entity
-  id: MechReactorHigh
-  name: реактор меха класса «рабочая лошадка»
-  description: Миниатюрное реакторное ядро под шасси меха. Такое же медленное, но куда теплоёмче.
-  parent: MechReactorBase
-  components:
-  - type: Sprite
-    layers:
-    - map: [ "enum.PowerCellVisualLayers.Base" ]
-      state: high
-    - map: [ "enum.PowerCellVisualLayers.Unshaded" ]
-      state: o2
-      shader: unshaded
-  - type: Battery
-    maxCharge: 1080
-    startingCharge: 1080
-  - type: BatterySelfRecharger
-    autoRechargeRate: 8
-    autoRechargePauseTime: 15
-
-- type: entity
-  id: MechReactorHyper
-  name: реактор меха класса «дальнобой»
-  description: Миниатюрное реакторное ядро под шасси меха. Глубокие радиаторы и улучшенный контур для долгой работы.
-  parent: MechReactorBase
-  components:
-  - type: Sprite
-    layers:
-    - map: [ "enum.PowerCellVisualLayers.Base" ]
-      state: hyper
-    - map: [ "enum.PowerCellVisualLayers.Unshaded" ]
-      state: o2
-      shader: unshaded
-  - type: Battery
-    maxCharge: 1800
-    startingCharge: 1800
-  - type: BatterySelfRecharger
-    autoRechargeRate: 12
-    autoRechargePauseTime: 10
-
-- type: entity
-  id: MechReactorMicro
-  name: реактор меха класса «тор»
-  description: Миниатюрное реакторное ядро под шасси меха. Отличное охлаждение для низкой задержки ценой глубоких радиаторов.
-  parent: MechReactorBase
-  components:
-  - type: Sprite
-    layers:
-    - map: [ "enum.PowerCellVisualLayers.Base" ]
-      state: microreactor
-    - map: [ "enum.PowerCellVisualLayers.Unshaded" ]
-      state: o2
-      shader: unshaded
-  - type: Battery
-    maxCharge: 720
-    startingCharge: 720
-  - type: BatterySelfRecharger
-    autoRechargeRate: 20
-    autoRechargePauseTime: 5
-  - type: Tag
-    tags:
-      - MechReactor
-      - MechReactorExpedition
-
-- type: entity
-  id: MechReactorAntique
-  name: реактор меха класса «император»
-  description: Миниатюрное реакторное ядро более цивилизованной эпохи. Весьма эффективно, никогда не перегревается.
-  parent: MechReactorBase
-  components:
-  - type: Sprite
-    layers:
-    - map: [ "enum.PowerCellVisualLayers.Base" ]
-      state: antique
-    - map: [ "enum.PowerCellVisualLayers.Unshaded" ]
-      state: o2
-      shader: unshaded
-  - type: Battery
-    maxCharge: 1200
-    startingCharge: 1200
-  - type: BatterySelfRecharger
-    autoRechargeRate: 60
-    autoRechargePauseTime: 0
-
-- type: entity
-  id: MechReactorShielded
-  name: реактор меха класса «паладин»
-  description: Миниатюрное реакторное ядро более цивилизованной эпохи. Эффективно, но часть охлаждения отдана энергощиту. Порты не стыкуются с современными мехами, но мультитул решает.
-  parent: MechReactorBase
-  components:
-  - type: Sprite
-    layers:
-    - map: [ "enum.PowerCellVisualLayers.Base" ]
-      state: paladin
-    - map: [ "enum.PowerCellVisualLayers.Unshaded" ]
-      state: o2
-      shader: unshaded
-  - type: Battery
-    maxCharge: 1200
-    startingCharge: 1200
-  - type: BatterySelfRecharger
-    autoRechargeRate: 40
-    autoRechargePauseTime: 0
-  - type: EnergyDomeGenerator
-    damageEnergyDraw: 2
-    domePrototype: EnergyDomeSmallPink
-    canInteractUse: false
-    canDeviceNetworkUse: true
-  - type: DeviceNetwork
-    deviceNetId: Wireless
-    receiveFrequencyId: BasicDevice
-  - type: WirelessNetworkConnection
-    range: 100
-  - type: DeviceLinkSink
-    ports:
-    - Toggle
-    - On
-    - Off
-
-- type: entity
-  id: MechReactorBurnout
-  name: реактор меха класса «выгорание»
-  description: Миниатюрное реакторное ядро под шасси меха. Спорная серия с упором на длинные очереди... ценой полного расплава в работе.
-  parent: MechReactorBase
-  components:
-  - type: Sprite
-    layers:
-    - map: [ "enum.PowerCellVisualLayers.Base" ]
-      state: burnout
-    - map: [ "enum.PowerCellVisualLayers.Unshaded" ]
-      state: o2
-      shader: unshaded
-  - type: Battery
-    maxCharge: 40000
-    startingCharge: 40000
-  - type: Tag
-    tags:
-      - MechReactor
-      - MechReactorExpedition
-
-- type: entity
-  id: MechReactorCavalier
-  name: реактор меха класса «кавалер»
-  description: "Миниатюрное реакторное ядро более цивилизованной эпохи. Разогнано: быстрее ценой охлаждения и теплоотводов."
-  parent: MechReactorBase
-  components:
-  - type: Sprite
-    layers:
-    - map: [ "enum.PowerCellVisualLayers.Base" ]
-      state: cavalier
-    - map: [ "enum.PowerCellVisualLayers.Unshaded" ]
-      state: o2
-      shader: unshaded
-  - type: BatterySelfRecharger
-    autoRechargeRate: 20
-    autoRechargePauseTime: 5
-  - type: MechSpeedModifier
-    sprintModifier: 1.5
-    walkModifier: 1
-  - type: Tag
-    tags:
-      - MechReactor
-      - MechReactorExpedition
-
 - type: entity
   id: PowerCageOmega
   parent: BasePowerCage
-  name: энергоячейка омега-вместимости
-  description: Энергоячейка чудовищной вместимости для самых прожорливых орудий. Втрое больше хай-кап, втрое дороже. Заметно тяжелее обычных.
+  name: omega-capacity power cage
+  description: An extremely high-capacity power cage engineered for the most power-hungry shuttle weapon systems. Three times the capacity of a high-capacity cage, and three times the price. Noticeably heavier than standard cages.
   components:
   - type: Tag
     tags:
@@ -287,8 +79,8 @@
     startingCharge: 0
 
 - type: entity
-  name: ультра-вместительная батарея
-  description: Перезаряжаемая стандартная батарея. Эта версия на пределе портативной ёмкости, вдвое больше гипер-вместительной.
+  name: ultra-capacity power cell
+  description: A rechargeable standardized power cell. This iteration pushes the upper limits of portable power storage, double more capacity than the hyper-capacity cell.
   id: PowerCellUltra
   suffix: Full
   parent: BasePowerCell

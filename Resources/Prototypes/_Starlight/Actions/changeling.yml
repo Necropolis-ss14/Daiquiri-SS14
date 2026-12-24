@@ -3,7 +3,7 @@
 # starting
 - type: entity
   id: ActionEvolutionMenu
-  name: Открыть меню эволюции
+  name: Open evolution menu
   description: Opens the evolution menu. Can be used while unconscious.
   categories: [ HideSpawnMenu ]
   components:
@@ -22,7 +22,7 @@
 
 - type: entity
   id: ActionStingExtractDNA
-  name: Жало извлечения ДНК
+  name: Extract DNA sting
   description: Steal your target's genetic information. Costs 25 chemicals.
   categories: [ HideSpawnMenu ]
   components:
@@ -48,7 +48,7 @@
 - type: entity
   parent: BaseSuicideAction
   id: ActionEnterStasis
-  name: Войти в регенеративный стазис
+  name: Enter regenerative stasis
   description: Fake your death and start regenerating. Drains all your chemicals. Consumes biomass.
   categories: [ HideSpawnMenu ]
   components:
@@ -68,7 +68,7 @@
 
 - type: entity
   id: ActionExitStasis
-  name: Покинуть стазис
+  name: Exit stasis
   description: Rise from the dead with full health. Costs 60 chemicals.
   categories: [ HideSpawnMenu ]
   components:
@@ -90,8 +90,8 @@
 - type: entity
   parent: BaseAction
   id: ActionRetractableItemArmBladePlus
-  name: Истинный клинок руки
-  description: Сбросьте плоть и переформируйте её в по-настоящему прекрасный клинок. Призыв стоит 45 химикатов, втягивание бесплатно.
+  name: True Arm Blade
+  description: Shed your flesh and reform it into a truly beautiful blade. Costs 45 chemicals to summon. Retract freely.
   components:
   - type: Action
     useDelay: 2
@@ -115,7 +115,7 @@
 
 - type: entity
   id: ActionCreateBoneShard
-  name: Создать костяной осколок
+  name: Form Bone Shard
   description: Break off shards of your bone and shape them into a throwing star, laced with a disorienting neurotoxin. Costs 15 chemicals.
   categories: [ HideSpawnMenu ]
   components:
@@ -132,8 +132,8 @@
 
 - type: entity
   id: ActionToggleChitinousArmor
-  name: Переключить броню
-  description: Раздуйте тело в поглощающую всё хитиновую броню. Стоит 35 химикатов.
+  name: Toggle Armor
+  description: Inflate your body into an all-consuming chitinous mass of armor. Costs 35 chemicals.
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
@@ -152,8 +152,8 @@
 - type: entity
   parent: BaseAction
   id: ActionToggleOrganicShield
-  name: Создать щит
-  description: Переформируйте одну из рук в большой мясистый щит. Стоит 30 химикатов.
+  name: Form Shield
+  description: Reform one of your arms into a large, fleshy shield. Costs 30 chemicals.
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
@@ -178,8 +178,8 @@
 
 - type: entity
   id: ActionShriekDissonant
-  name: Диссонирующий визг
-  description: Emit an EMP blast, with just your voice. Costs 30 chemicals.
+  name: Dissonant Shriek
+  description: Emit an EMP blast (strength 6), with just your voice. Costs 30 chemicals. # Far Horizons
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
@@ -189,7 +189,8 @@
       sprite: _Starlight/Interface/Actions/actions_changeling.rsi
       state: shriek_dissonant
   - type: InstantAction
-    event: !type:ShriekDissonantEvent {}
+    event: !type:ShriekDissonantEvent
+      empStrength: 6 # Far Horizons
   - type: ChangelingAction
     chemicalCost: 30
     useInLesserForm: true
@@ -197,7 +198,7 @@
 
 - type: entity
   id: ActionShriekResonant
-  name: Резонирующий визг
+  name: Resonant Shriek
   description: Disorient people and break lights, with just your voice. Costs 25 chemicals.
   categories: [ HideSpawnMenu ]
   components:
@@ -215,8 +216,8 @@
 
 - type: entity
   id: ActionToggleStrainedMuscles
-  name: Напрячь мышцы
-  description: Двигайтесь с чрезвычайно высокой скоростью. Наносит урон выносливости. Стоит 45 химикатов.
+  name: Strain Muscles
+  description: Move at extremely fast speeds. Deals stamina damage. Costs 45 chemicals.
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
@@ -235,7 +236,7 @@
 # stings
 - type: entity
   id: ActionStingBlind
-  name: Ослепляющее жало
+  name: Blind Sting
   description: Silently sting your target, blinding them for a short time and rendering them near sighted. Costs 35 chemicals.
   categories: [ HideSpawnMenu ]
   components:
@@ -259,7 +260,7 @@
 
 - type: entity
   id: ActionStingCryo
-  name: Криогенное жало
+  name: Cryogenic Sting
   description: Silently sting your target, constantly slowing and freezing them. Costs 30 chemicals.
   categories: [ HideSpawnMenu ]
   components:
@@ -284,7 +285,7 @@
 
 - type: entity
   id: ActionStingBurn
-  name: Жало кровавого ожога
+  name: Bloodburn Sting
   description: Silently sting your target, disorienting them while burning them from the inside out. Costs 35 chemicals.
   categories: [ HideSpawnMenu ]
   components:
@@ -308,7 +309,7 @@
 
 - type: entity
   id: ActionStingLethargic
-  name: Жало летаргии
+  name: Lethargic Sting
   description: Silently inject a cocktail of anesthetics into the target. Costs 25 chemicals.
   categories: [ HideSpawnMenu ]
   components:
@@ -331,7 +332,7 @@
 
 - type: entity
   id: ActionStingDrain
-  name: Высасывающее жало
+  name: Draining Sting
   description: Silently sting your target, draining them of all their hunger and thirst. Costs 35 chemicals.
   categories: [ HideSpawnMenu ]
   components:
@@ -355,7 +356,7 @@
 
 - type: entity
   id: ActionStingMute
-  name: Жало немоты
+  name: Mute Sting
   description: Silently sting your target, completely silencing them for a short time. Costs 35 chemicals.
   categories: [ HideSpawnMenu ]
   components:
@@ -378,7 +379,7 @@
 
 - type: entity
   id: ActionStingFakeArmblade
-  name: Жало поддельного клинка
+  name: Fake Armblade Sting
   description: Silently sting your target, making them grow a dull armblade for a short time. Costs 50 chemicals.
   categories: [ HideSpawnMenu ]
   components:
@@ -401,7 +402,7 @@
 
 - type: entity
   id: ActionStingTransform
-  name: Жало трансформации
+  name: Transformation Sting
   description: Silently sting your target, transforming them into a person of your choosing. Costs 75 chemicals.
   categories: [ HideSpawnMenu ]
   components:
@@ -426,7 +427,7 @@
 # utility
 - type: entity
   id: ActionAnatomicPanacea
-  name: Анатомическая панацея
+  name: Anatomic Panacea
   description: Cure yourself of diseases, disabilities, radiation, toxins, drunkedness and brain damage. Costs 30 chemicals.
   categories: [ HideSpawnMenu ]
   components:
@@ -446,7 +447,7 @@
 
 - type: entity
   id: ActionAugmentedEyesight
-  name: Улучшенное зрение
+  name: Augmented Eyesight
   description: Toggle flash protection. Must be disabled in order to use other eye augments. # Starlight
   categories: [ HideSpawnMenu ]
   components:
@@ -463,7 +464,7 @@
 
 - type: entity
   id: ActionNightEyesight
-  name: Ночное зрение
+  name: Night Vision Eyesight
   description: Toggle night vision.
   categories: [ HideSpawnMenu ]
   components:
@@ -482,7 +483,7 @@
 
 - type: entity
   id: ActionThermalEyesight
-  name: Тепловое зрение
+  name: Thermal Eyesight
   description: Toggle thermal vision.
   categories: [ HideSpawnMenu ]
   components:
@@ -501,8 +502,8 @@
 
 - type: entity
   id: ActionBiodegrade
-  name: Биоразложение
-  description: Извергните едкое вещество на любые путы или кому-нибудь в лицо. Стоит 30 химикатов.
+  name: Biodegrade
+  description: Vomit a caustic substance onto any restraints, or someone's face. Costs 30 chemicals.
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
@@ -521,8 +522,8 @@
 
 - type: entity
   id: ActionChameleonSkin
-  name: Кожа хамелеона
-  description: Медленно сливайтесь с окружающей средой. Стоит 25 химикатов.
+  name: Chameleon Skin
+  description: Slowly blend in with the environment. Costs 25 chemicals.
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
@@ -541,7 +542,7 @@
 
 - type: entity
   id: ActionEphedrineOverdose
-  name: Передозировка эфедрином
+  name: Ephedrine Overdose
   description: Inject some stimulants into yourself. Costs 20 chemicals.
   categories: [ HideSpawnMenu ]
   components:
@@ -560,7 +561,7 @@
 
 - type: entity
   id: ActionDesoxyephedrineOverdose
-  name: Передозировка дезоксиэфедрином
+  name: Desoxyephedrine Overdose
   description: Inject some stronger stimulants into yourself, poisoning yourself mildly. Costs 30 chemicals.
   categories: [ HideSpawnMenu ]
   components:
@@ -580,7 +581,7 @@
 
 - type: entity
   id: ActionAmalgamOverdose
-  name: Передозировка амальгамой
+  name: Amalgam Overdose
   description: Inject some incredibly strong stimulants into yourself. Costs 40 chemicals.
   categories: [ HideSpawnMenu ]
   components:
@@ -600,8 +601,8 @@
 
 - type: entity
   id: ActionFleshmend
-  name: Восстановление плоти
-  description: Быстро исцелите себя. Стоит 35 химикатов.
+  name: Fleshmend
+  description: Rapidly heal yourself. Costs 35 chemicals.
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
@@ -620,7 +621,7 @@
 
 - type: entity
   id: ActionToggleLesserForm
-  name: Малая форма
+  name: Lesser Form
   description: Abandon your current form and transform into a monkey. Costs 20 chemicals.
   categories: [ HideSpawnMenu ]
   components:
@@ -638,8 +639,8 @@
 
 - type: entity
   id: ActionToggleSpacesuit
-  name: Переключить скафандр
-  description: Сделайте своё тело пригодным для космоса. Стоит 30 химикатов.
+  name: Toggle Space Suit
+  description: Make your body space proof. Costs 30 chemicals.
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
@@ -656,7 +657,7 @@
 
 - type: entity
   id: ActionToggleNeocyteDisguise
-  name: Переключить маскировку неоцита
+  name: Toggle Neocyte Disguise
   description: Form a fake neocyte cybernetic frame. Costs 0 chemicals.
   categories: [ HideSpawnMenu ]
   components:
@@ -673,7 +674,7 @@
 
 - type: entity
   id: ActionHivemindAccess
-  name: Доступ к разуму улья
+  name: Hivemind Access
   description: Tune your chemical receptors for hivemind communication.
   categories: [ HideSpawnMenu ]
   components:

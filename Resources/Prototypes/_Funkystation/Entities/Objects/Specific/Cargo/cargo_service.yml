@@ -4,15 +4,19 @@
   name: набор для самостоятельного скручивания
   description: Хотите проявить креативность в том, чем губить свои лёгкие? Тогда этот набор для вас! В нём есть всё для самостоятельного скручивания сигарет.
   components:
-  - type: StorageFill
-    contents:
-    - id: PackPaperRolling
-    - id: CigaretteFilter
-      amount: 8
-    - id: GroundTobacco
-      amount: 4
-    - id: SmokingPipe
-    - id: Matchbox
+  # Starlight-start
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: PackPaperRolling
+        - id: CigaretteFilter
+          amount: 8
+        - id: GroundTobacco
+          amount: 4
+        - id: SmokingPipe
+        - id: Matchbox
+  # Starlight-end
 
 - type: entity
   id: BoxServiceBlankBooks
@@ -20,10 +24,13 @@
   name: коробка пустых книг
   description: Содержит 10 пустых книг случайного вида.
   components:
-  - type: StorageFill
-    contents:
-    - id: BookRandom
-      amount: 10
+  # Starlight-start
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: BookRandom
+        amount: 10
+  # Starlight-end
 
 - type: entity
   id: BoxServiceGuidebooks
@@ -31,19 +38,23 @@
   name: коробка руководств
   description: Содержит руководства.
   components:
-  - type: StorageFill
-    contents:
-    - id: BookSpaceEncyclopedia
-    - id: BookTheBookOfControl
-    - id: BookBartendersManual
-    - id: BookHowToCookForFortySpaceman
-    - id: BookLeafLoversSecret
-    - id: BookEngineersHandbook
-    - id: BookScientistsGuidebook
-    - id: BookSecurity
-    - id: BookHowToKeepStationClean
-    - id: BookHowToRockAndStone
-    - id: BookMedicalReferenceBook
-    - id: BookHowToSurvive
-    - id: BookChemicalCompendium
-    - id: BookSpaceLaw
+  # Starlight-start
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: BookSpaceEncyclopedia
+        - id: BookTheBookOfControl
+        - id: BookBartendersManual
+        - id: BookHowToCookForFortySpaceman
+        - id: BookLeafLoversSecret
+        - id: BookEngineersHandbook
+        - id: BookScientistsGuidebook
+        - id: BookSecurity
+        - id: BookHowToKeepStationClean
+        - id: BookHowToRockAndStone
+        - id: BookMedicalReferenceBook
+        - id: BookHowToSurvive
+        - id: BookChemicalCompendium
+        - id: BookSpaceLaw
+  # Starlight-end

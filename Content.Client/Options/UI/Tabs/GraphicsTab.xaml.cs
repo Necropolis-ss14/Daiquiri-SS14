@@ -106,6 +106,7 @@ public sealed partial class GraphicsTab : Control
         Control.AddOptionCheckBox(StarlightCCVars.HitscanPrediction, HitscanPredictionCheckBox);
         // Starlight-end
         Control.AddOptionCheckBox(CCVars.HudFpsCounterVisible, FpsCounterCheckBox);
+        AddGraphicsPresetOption(); // Starlight-edit
 
         Control.Initialize();
 

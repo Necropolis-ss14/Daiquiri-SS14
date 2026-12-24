@@ -4,3 +4,4 @@ loadout-group-insuls-combat = Insulated combat gloves
 loadout-group-insuls-captain = Captain insulated gloves
 loadout-group-gloves-sec = Security Gloves
 loadout-group-gloves-paperwork = Paperwork gloves
+loadout-ckey-exclusive = This item is only available to a specific player.

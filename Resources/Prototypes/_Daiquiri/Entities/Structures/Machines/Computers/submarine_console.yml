@@ -1,0 +1,35 @@
+- type: entity
+  parent: BaseComputerShuttle
+  id: ComputerSubmarineConsole
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: shuttle
+      color: "#4DA6FF"
+    - map: ["computerLayerKeys"]
+      state: generic_keys
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: UserInterface
+    interfaces:
+      enum.ShuttleConsoleUiKey.Key:
+        type: SubmarineConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: RadarConsole
+    maxRange: 128
+  - type: SubmarineSpeed
+    speed: 0
+  - type: WorldLoader
+    radius: 128
+  - type: Computer
+    board: SubmarineConsoleCircuitboard
+  - type: PointLight
+    radius: 2.5
+    energy: 1.5
+    color: "#2F7FD1"

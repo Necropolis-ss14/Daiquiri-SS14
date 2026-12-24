@@ -26,6 +26,9 @@
         - id: NutimovCircuitBoard
         - id: JermovCircuitBoard
         - id: JanimovCircuitBoard
+        - id: AuthorCircuitBoard
+        - id: PuppetmasterCircuitBoard
+        - id: LighthouseCircuitBoard
 
 - type: entity
   id: CrateStarterXenobiology
@@ -65,8 +68,10 @@
   name: ящик припасов аномального сдерживания
   description: Плата Ублиетта сдерживания и две платы A.P.E.
   components:
-    - type: StorageFill
-      contents:
-        - id: OublietteCircuitBoard
-        - id: APECircuitboard
-          amount: 2
+    - type: EntityTableContainerFill
+      containers:
+        entity_storage: !type:AllSelector
+          children:
+            - id: OublietteCircuitBoard
+            - id: APECircuitboard
+              amount: 2

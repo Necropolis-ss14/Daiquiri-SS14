@@ -1,6 +1,7 @@
 using System;
 using Content.Client.Resources;
 using Content.Client.PDA;
+using Robust.Client.Player;
 using Content.Client._NullLink;
 using Content.Client.Administration.Managers;
 using Content.Client.UserInterface.Fragments;
@@ -181,6 +182,39 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
     private string _chessResultPopupKey = string.Empty;
 
     private static readonly string[] StarWayColumnHeaders = { "Отделы", "Службы", "Станция" };
+
+    private const int SnakeGridWidth = 36;
+    private const int SnakeGridHeight = 16;
+    private const int SnakeCellSize = 13;
+    private const int SnakeBaseTickMs = 180;
+    private const int SnakeMinTickMs = 80;
+    private static int _snakeBestScore;
+    private readonly IPlayerManager _snakePlayers = IoCManager.Resolve<IPlayerManager>();
+    private readonly List<SnakeScoreEntry> _snakeScores = new();
+    private PanelContainer _snakePage = null!;
+    private GridContainer _snakeGrid = null!;
+    private PanelContainer _snakeBoardFrame = null!;
+    private Label _snakeScoreLabel = null!;
+    private Label _snakeBestLabel = null!;
+    private Label _snakeStatusLabel = null!;
+    private LineEdit _snakeNameInput = null!;
+    private Button _snakeStartButton = null!;
+    private BoxContainer _snakeLeaderboard = null!;
+    private readonly PanelContainer[,] _snakeCells = new PanelContainer[SnakeGridWidth, SnakeGridHeight];
+    private readonly List<(int X, int Y)> _snakeBody = new();
+    private (int X, int Y) _snakeDir = (1, 0);
+    private (int X, int Y) _snakePendingDir = (1, 0);
+    private (int X, int Y) _snakeFood;
+    private int _snakeScore;
+    private int _snakeGeneration;
+    private bool _snakeRunning;
+    private bool _snakePaused;
+    private readonly Random _snakeRandom = new();
+    private StyleBoxFlat _snakeEmptyA = null!;
+    private StyleBoxFlat _snakeEmptyB = null!;
+    private StyleBoxFlat _snakeBodyStyle = null!;
+    private StyleBoxFlat _snakeHeadStyle = null!;
+    private StyleBoxFlat _snakeFoodStyle = null!;
 
     private static readonly string[] StarWayEmojis =
     {
@@ -407,6 +441,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
 
         SetupChessPage();
         SetupColdBerriesPage();
+        SetupSnakePage();
 
         BuildSites();
 
@@ -507,6 +542,12 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         if (_lastAddress.StartsWith("coldberries.nt", StringComparison.OrdinalIgnoreCase))
         {
             ShowColdBerriesPage();
+            return;
+        }
+
+        if (_lastAddress.StartsWith("snakehub.nt", StringComparison.OrdinalIgnoreCase))
+        {
+            ShowSnakePage();
             return;
         }
 
@@ -649,6 +690,11 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
             case "coldberries.nt":
                 ShowColdBerriesPage();
                 return;
+            case "snakehub.nt":
+            case "snakehub.nt/play":
+            case "snakehub.nt/leaderboard":
+                ShowSnakePage();
+                return;
             case "wetscrells.nt":
                 ShowErrorPage("wetscrells.nt", _localization.GetString("wetscrells-unavailable"), "451");
                 return;
@@ -705,6 +751,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         ChessFriendPage.Visible = false;
         ChessBotPage.Visible = false;
         ColdBerriesPage.Visible = false;
+        _snakePage.Visible = false;
         ErrorPage.Visible = true;
         SearchPanel.Visible = false;
         Tabs.Visible = false;
@@ -751,6 +798,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         ChessFriendPage.Visible = false;
         ChessBotPage.Visible = false;
         ColdBerriesPage.Visible = false;
+        _snakePage.Visible = false;
         ErrorPage.Visible = false;
         SearchPanel.Visible = true;
         Tabs.Visible = true;
@@ -778,6 +826,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         ResultsPage.Visible = false;
         StarWayPage.Visible = false;
         ColdBerriesPage.Visible = false;
+        _snakePage.Visible = false;
         SitesPage.Visible = true;
         ChessPage.Visible = false;
         ChessGamePage.Visible = false;
@@ -811,6 +860,8 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
             ShowStarWayPage);
 
         AddChessSiteEntry();
+
+        AddSnakeSiteEntry();
 
         AddSiteEntry(
             _localization.GetString("coldberries-site-name"),
@@ -2211,6 +2262,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         ChessFriendPage.Visible = false;
         ChessBotPage.Visible = false;
         ColdBerriesPage.Visible = false;
+        _snakePage.Visible = false;
         ErrorPage.Visible = false;
         ResultsPage.Visible = true;
         // Clear the previous results immediately; otherwise the old list stays visible
@@ -2248,6 +2300,24 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         {
             AddResult("chess.nt", "Chess.NT", "Chess.NT", "Шахматы для всей галактики.",
                 chessIcon, ShowChessPage);
+        }
+
+        if (IsSnakeQuery(normalized))
+        {
+            AddResult("snakehub.nt", "SnakeHub", "SnakeHub",
+                "Самая популярная игра в мире теперь и тут.",
+                _resourceCache.GetTexture("/Textures/_Daiquiri/Googolplex/snake_icon.png"),
+                ShowSnakePage);
+        }
+
+        if (IsColdBerriesQuery(normalized))
+        {
+            AddResult("coldberries.nt",
+                _localization.GetString("coldberries-site-name"),
+                _localization.GetString("coldberries-site-name"),
+                _localization.GetString("coldberries-site-description"),
+                _resourceCache.GetTexture("/Textures/_Daiquiri/Googolplex/coldberries.png"),
+                ShowColdBerriesPage);
         }
 
         // Every thread and subthread is indexed as its own search result.
@@ -2489,6 +2559,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         StarWayPage.Visible = false;
         SitesPage.Visible = false;
         ColdBerriesPage.Visible = false;
+        _snakePage.Visible = false;
         ErrorPage.Visible = false;
         ChessPage.Visible = false;
         ChessGamePage.Visible = false;
@@ -2530,6 +2601,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         StarWayPage.Visible = false;
         SitesPage.Visible = false;
         ColdBerriesPage.Visible = false;
+        _snakePage.Visible = false;
         ErrorPage.Visible = false;
         ChessPage.Visible = false;
         ChessGamePage.Visible = false;
@@ -2566,6 +2638,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         StarWayPage.Visible = false;
         SitesPage.Visible = false;
         ColdBerriesPage.Visible = false;
+        _snakePage.Visible = false;
         ErrorPage.Visible = false;
         ChessGamePage.Visible = false;
         ChessFriendPage.Visible = false;
@@ -2611,6 +2684,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         StarWayPage.Visible = false;
         SitesPage.Visible = false;
         ColdBerriesPage.Visible = false;
+        _snakePage.Visible = false;
         ErrorPage.Visible = false;
         ChessPage.Visible = false;
         ChessFriendPage.Visible = false;
@@ -3884,6 +3958,7 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         ResultsPage.Visible = false;
         SitesPage.Visible = false;
         ColdBerriesPage.Visible = false;
+        _snakePage.Visible = false;
         ChessPage.Visible = false;
         ChessGamePage.Visible = false;
         ChessFriendPage.Visible = false;
@@ -4602,6 +4677,25 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
         return normalized.Contains("chess") || normalized.Contains("шахмат");
     }
 
+    private static bool IsSnakeQuery(string normalized)
+    {
+        return normalized.Contains("snake") ||
+               normalized.Contains("змей") ||
+               normalized.Contains("змее") ||
+               normalized.Contains("гадюк") ||
+               normalized.Contains("ползун");
+    }
+
+    private static bool IsColdBerriesQuery(string normalized)
+    {
+        return normalized.Contains("coldberries") ||
+               normalized.Contains("cold") ||
+               normalized.Contains("колд") ||
+               normalized.Contains("бери") ||
+               normalized.Contains("холодн") ||
+               normalized.Contains("ягод");
+    }
+
     protected override void Dispose(bool disposing)
     {
         if (disposing)
@@ -5078,6 +5172,772 @@ public sealed partial class GoogolplexUiFragment : BoxContainer
 
         if (ColdBerriesGrid.Columns != columns)
             ColdBerriesGrid.Columns = columns;
+    }
+
+    private void SetupSnakePage()
+    {
+        _snakeEmptyA = new StyleBoxFlat { BackgroundColor = Color.FromHex("#0A1020") };
+        _snakeEmptyB = new StyleBoxFlat { BackgroundColor = Color.FromHex("#0C1428") };
+        _snakeBodyStyle = new StyleBoxFlat
+        {
+            BackgroundColor = Color.FromHex("#00C853"),
+            BorderColor = Color.FromHex("#00F5A0"),
+            BorderThickness = new Thickness(1),
+        };
+        _snakeHeadStyle = new StyleBoxFlat
+        {
+            BackgroundColor = Color.FromHex("#B2FF59"),
+            BorderColor = Color.FromHex("#EAFFB0"),
+            BorderThickness = new Thickness(1),
+        };
+        _snakeFoodStyle = new StyleBoxFlat
+        {
+            BackgroundColor = Color.FromHex("#FF2E63"),
+            BorderColor = Color.FromHex("#FF8FA3"),
+            BorderThickness = new Thickness(2),
+        };
+
+        _snakePage = new PanelContainer
+        {
+            Visible = false,
+            MouseFilter = MouseFilterMode.Stop,
+            PanelOverride = new StyleBoxFlat { BackgroundColor = Color.FromHex("#05070E") },
+        };
+        LayoutContainer.SetAnchorLeft(_snakePage, 0f);
+        LayoutContainer.SetAnchorTop(_snakePage, 0f);
+        LayoutContainer.SetAnchorRight(_snakePage, 1f);
+        LayoutContainer.SetAnchorBottom(_snakePage, 1f);
+
+        var host = (LayoutContainer)Background.Children.First();
+        host.AddChild(_snakePage);
+        if (TransitionOverlay.Parent == host)
+        {
+            host.RemoveChild(TransitionOverlay);
+            host.AddChild(TransitionOverlay);
+        }
+
+        var scroll = new ScrollContainer
+        {
+            HorizontalExpand = true,
+            VerticalExpand = true,
+            HScrollEnabled = false,
+        };
+        var content = new BoxContainer
+        {
+            Orientation = LayoutOrientation.Vertical,
+            HorizontalExpand = true,
+            SeparationOverride = 8,
+            Margin = new Thickness(6, 8, 6, 12),
+        };
+        scroll.AddChild(content);
+        _snakePage.AddChild(scroll);
+
+        var header = new BoxContainer
+        {
+            Orientation = LayoutOrientation.Horizontal,
+            HorizontalExpand = true,
+            SeparationOverride = 8,
+        };
+        var back = CreateSnakeButton("←", ShowSearchPage, 30);
+        back.MinHeight = 26;
+        back.MaxHeight = 26;
+        header.AddChild(back);
+        header.AddChild(new Label
+        {
+            Text = "SNAKEHUB.NT",
+            FontOverride = _bigFont,
+            FontColorOverride = Color.FromHex("#00F5A0"),
+            HorizontalExpand = true,
+            Align = Label.AlignMode.Center,
+            VAlign = Label.VAlignMode.Center,
+        });
+        content.AddChild(header);
+
+        content.AddChild(new Label
+        {
+            Text = "ЗМЕЙКА · ТАБЛИЦА ЛИДЕРОВ · 24/7",
+            FontOverride = _smallPixelFont,
+            FontColorOverride = Color.FromHex("#6EE7C8"),
+            HorizontalAlignment = HAlignment.Center,
+            Align = Label.AlignMode.Center,
+        });
+
+        var hud = new BoxContainer
+        {
+            Orientation = LayoutOrientation.Horizontal,
+            HorizontalExpand = true,
+        };
+        _snakeScoreLabel = new Label
+        {
+            Text = "СЧЁТ: 0",
+            FontOverride = _pixelFont,
+            FontColorOverride = Color.FromHex("#EAFFB0"),
+            HorizontalExpand = true,
+        };
+        _snakeBestLabel = new Label
+        {
+            Text = "РЕКОРД: 0",
+            FontOverride = _pixelFont,
+            FontColorOverride = Color.FromHex("#6EE7C8"),
+            HorizontalAlignment = HAlignment.Right,
+        };
+        hud.AddChild(_snakeScoreLabel);
+        hud.AddChild(_snakeBestLabel);
+        content.AddChild(hud);
+
+        _snakeBoardFrame = new PanelContainer
+        {
+            HorizontalAlignment = HAlignment.Center,
+            MouseFilter = MouseFilterMode.Stop,
+            CanKeyboardFocus = true,
+            KeyboardFocusOnClick = true,
+            PanelOverride = new StyleBoxFlat
+            {
+                BackgroundColor = Color.FromHex("#0B1327"),
+                BorderColor = Color.FromHex("#00F5A0"),
+                BorderThickness = new Thickness(2),
+            },
+        };
+        _snakeBoardFrame.OnKeyBindDown += OnSnakeKeyBindDown;
+
+        _snakeGrid = new GridContainer
+        {
+            Columns = SnakeGridWidth,
+            HSeparationOverride = 0,
+            VSeparationOverride = 0,
+            Margin = new Thickness(4),
+        };
+
+        for (var y = 0; y < SnakeGridHeight; y++)
+        {
+            for (var x = 0; x < SnakeGridWidth; x++)
+            {
+                var cell = new PanelContainer
+                {
+                    MinSize = new Vector2(SnakeCellSize, SnakeCellSize),
+                    Margin = new Thickness(1),
+                    PanelOverride = (x + y) % 2 == 0 ? _snakeEmptyA : _snakeEmptyB,
+                    MouseFilter = MouseFilterMode.Ignore,
+                };
+                _snakeCells[x, y] = cell;
+                _snakeGrid.AddChild(cell);
+            }
+        }
+
+        _snakeBoardFrame.AddChild(_snakeGrid);
+
+        _snakeStartButton = CreateSnakeButton("СТАРТ", OnSnakeStartPressed);
+        _snakeStartButton.HorizontalExpand = true;
+        _snakeStartButton.MinHeight = 32;
+        _snakeStartButton.MaxHeight = 32;
+        _snakeStartButton.StyleBoxOverride = new StyleBoxFlat
+        {
+            BackgroundColor = Color.FromHex("#00F5A0"),
+            BorderColor = Color.FromHex("#B2FF59"),
+            BorderThickness = new Thickness(1),
+        };
+        _snakeStartButton.Label.FontColorOverride = Color.FromHex("#04120B");
+        content.AddChild(_snakeStartButton);
+
+        var playRow = new BoxContainer
+        {
+            Orientation = LayoutOrientation.Horizontal,
+            HorizontalExpand = true,
+            HorizontalAlignment = HAlignment.Center,
+            SeparationOverride = 18,
+        };
+
+        var controlColumn = new BoxContainer
+        {
+            Orientation = LayoutOrientation.Vertical,
+            VerticalAlignment = VAlignment.Center,
+            SeparationOverride = 4,
+        };
+
+        var upRow = new BoxContainer
+        {
+            Orientation = LayoutOrientation.Horizontal,
+            HorizontalAlignment = HAlignment.Center,
+        };
+        upRow.AddChild(CreateSnakeButton("↑", () => OnSnakeDirectionPressed(0, -1), 30));
+        controlColumn.AddChild(upRow);
+
+        var moveRow = new BoxContainer
+        {
+            Orientation = LayoutOrientation.Horizontal,
+            HorizontalAlignment = HAlignment.Center,
+            SeparationOverride = 4,
+        };
+        moveRow.AddChild(CreateSnakeButton("←", () => OnSnakeDirectionPressed(-1, 0), 30));
+        moveRow.AddChild(CreateSnakeButton("↓", () => OnSnakeDirectionPressed(0, 1), 30));
+        moveRow.AddChild(CreateSnakeButton("→", () => OnSnakeDirectionPressed(1, 0), 30));
+        controlColumn.AddChild(moveRow);
+
+        playRow.AddChild(_snakeBoardFrame);
+        playRow.AddChild(controlColumn);
+        content.AddChild(playRow);
+
+        _snakeStatusLabel = new Label
+        {
+            Text = "НАЖМИ СТАРТ",
+            FontOverride = _smallPixelFont,
+            FontColorOverride = Color.FromHex("#EAFFB0"),
+            HorizontalAlignment = HAlignment.Center,
+            Align = Label.AlignMode.Center,
+        };
+        content.AddChild(_snakeStatusLabel);
+
+        content.AddChild(new Label
+        {
+            Text = "WASD / стрелки / кнопки",
+            FontOverride = _smallPixelFont,
+            FontColorOverride = Color.FromHex("#6EE7C8"),
+            HorizontalAlignment = HAlignment.Center,
+            Align = Label.AlignMode.Center,
+        });
+
+        content.AddChild(new Label
+        {
+            Text = "ИМЯ В ТАБЛИЦЕ",
+            FontOverride = _smallPixelFont,
+            FontColorOverride = Color.FromHex("#6EE7C8"),
+        });
+
+        var nameRow = new BoxContainer
+        {
+            Orientation = LayoutOrientation.Horizontal,
+            HorizontalExpand = true,
+            SeparationOverride = 6,
+        };
+        _snakeNameInput = new LineEdit
+        {
+            HorizontalExpand = true,
+            MinHeight = 28,
+            MaxHeight = 28,
+            PlaceHolder = "Твоё имя",
+        };
+        _snakeNameInput.Stylesheet = new Stylesheet(new[]
+        {
+            new StyleRule(
+                new SelectorElement(typeof(LineEdit), null, null, null),
+                new StyleProperty[]
+                {
+                    new StyleProperty("font", _textFont),
+                    new StyleProperty("font-color", Color.FromHex("#EAFFB0")),
+                    new StyleProperty("stylebox", new StyleBoxFlat
+                    {
+                        BackgroundColor = Color.FromHex("#080D1A"),
+                        BorderColor = Color.FromHex("#16324F"),
+                        BorderThickness = new Thickness(1),
+                        ContentMarginLeftOverride = 6,
+                        ContentMarginRightOverride = 6,
+                        ContentMarginTopOverride = 3,
+                        ContentMarginBottomOverride = 3,
+                    }),
+                }),
+        });
+        nameRow.AddChild(_snakeNameInput);
+        nameRow.AddChild(CreateSnakeButton("СОХРАНИТЬ", OnSnakeNameSave));
+        content.AddChild(nameRow);
+
+        var leaderboardPanel = new PanelContainer
+        {
+            MouseFilter = MouseFilterMode.Pass,
+            PanelOverride = new StyleBoxFlat
+            {
+                BackgroundColor = Color.FromHex("#080D1A"),
+                BorderColor = Color.FromHex("#16324F"),
+                BorderThickness = new Thickness(1),
+            },
+        };
+        var leaderboardBox = new BoxContainer
+        {
+            Orientation = LayoutOrientation.Vertical,
+            SeparationOverride = 4,
+            Margin = new Thickness(8),
+        };
+        leaderboardBox.AddChild(new Label
+        {
+            Text = "ТАБЛИЦА ЛИДЕРОВ",
+            FontOverride = _pixelFont,
+            FontColorOverride = Color.FromHex("#00F5A0"),
+        });
+        _snakeLeaderboard = new BoxContainer
+        {
+            Orientation = LayoutOrientation.Vertical,
+            SeparationOverride = 2,
+        };
+        leaderboardBox.AddChild(_snakeLeaderboard);
+        leaderboardPanel.AddChild(leaderboardBox);
+        content.AddChild(leaderboardPanel);
+
+        RenderSnakeLeaderboard();
+        ResetSnakeGame();
+    }
+
+    private Button CreateSnakeButton(string text, Action onPressed, int width = 0)
+    {
+        var button = new Button
+        {
+            Text = text,
+            MinHeight = 30,
+            MaxHeight = 30,
+            MouseFilter = MouseFilterMode.Stop,
+            TextAlign = Label.AlignMode.Center,
+            StyleBoxOverride = new StyleBoxFlat
+            {
+                BackgroundColor = Color.FromHex("#101A33"),
+                BorderColor = Color.FromHex("#00F5A0"),
+                BorderThickness = new Thickness(1),
+            },
+        };
+        if (width > 0)
+        {
+            button.MinWidth = width;
+            button.MaxWidth = width;
+        }
+        button.Label.FontOverride = _pixelFont;
+        button.Label.FontColorOverride = Color.FromHex("#00F5A0");
+        button.Label.VAlign = Label.VAlignMode.Center;
+        button.OnPressed += _ => onPressed();
+        return button;
+    }
+
+    private void ShowSnakePage()
+    {
+        CancelChessLink();
+        _progressCts?.Cancel();
+        StopSearchLoading();
+        PlayTransition();
+        SearchProgress.Visible = false;
+        ResultsPage.Visible = false;
+        StarWayPage.Visible = false;
+        SitesPage.Visible = false;
+        ChessPage.Visible = false;
+        ChessGamePage.Visible = false;
+        ChessFriendPage.Visible = false;
+        ChessBotPage.Visible = false;
+        ColdBerriesPage.Visible = false;
+        ErrorPage.Visible = false;
+        _snakePage.Visible = true;
+        SearchPanel.Visible = false;
+        Tabs.Visible = false;
+        Wordmark.Visible = false;
+        TopSpacer.Visible = false;
+        BottomSpacer.Visible = false;
+        _currentStarWayBoardCode = null;
+        _currentStarWayThreadId = 0;
+        _currentStarWayParentId = -1;
+        _awaitingSubthread = false;
+        StarWayComposer.Visible = false;
+        CloseSubthreadCreator();
+        _isEmojiPickerOpen = false;
+        StarWayEmojiPicker.Visible = false;
+        SetAddress("snakehub.nt");
+        ResetSnakeGame();
+        RequestSnakeScores();
+        RenderSnakeLeaderboard();
+        if (_snakeBoardFrame.CanKeyboardFocus)
+            _snakeBoardFrame.GrabKeyboardFocus();
+    }
+
+    private void RequestSnakeScores()
+    {
+        _boundUi?.SendMessage(new CartridgeUiMessage(new SnakeUiMessageEvent(SnakeUiAction.Request)));
+    }
+
+    private void OnSnakeNameSave()
+    {
+        var name = _snakeNameInput.Text?.Trim() ?? string.Empty;
+        _boundUi?.SendMessage(new CartridgeUiMessage(new SnakeUiMessageEvent(SnakeUiAction.SetName, name: name)));
+    }
+
+    public void OnSnakeStateReceived(SnakeUiState state)
+    {
+        if (_snakePage == null || _snakeNameInput == null)
+            return;
+
+        _snakeScores.Clear();
+        _snakeScores.AddRange(state.Scores);
+        _snakeScores.Sort((a, b) => b.Score.CompareTo(a.Score));
+        var ckey = GetSnakeCKey();
+        if (!_snakeNameInput.HasKeyboardFocus())
+        {
+            var ownName = ckey;
+            foreach (var entry in _snakeScores)
+            {
+                if (!string.Equals(entry.CKey, ckey, StringComparison.OrdinalIgnoreCase))
+                    continue;
+                ownName = entry.Name;
+                break;
+            }
+            _snakeNameInput.Text = ownName;
+        }
+        foreach (var entry in _snakeScores)
+        {
+            if (!string.Equals(entry.CKey, ckey, StringComparison.OrdinalIgnoreCase))
+                continue;
+            if (entry.Score > _snakeBestScore)
+                _snakeBestScore = entry.Score;
+            break;
+        }
+        UpdateSnakeHud();
+        RenderSnakeLeaderboard();
+    }
+
+    private void OnSnakeStartPressed()
+    {
+        if (_snakeRunning)
+        {
+            _snakePaused = !_snakePaused;
+            _snakeStatusLabel.Text = _snakePaused ? "ПАУЗА" : "ИГРА ИДЁТ";
+            _snakeStartButton.Label.Text = _snakePaused ? "ПРОДОЛЖИТЬ" : "ПАУЗА";
+            if (!_snakePaused)
+            {
+                var generation = _snakeGeneration;
+                Robust.Shared.Timing.Timer.Spawn(TimeSpan.FromMilliseconds(SnakeBaseTickMs), () => TickSnake(generation));
+            }
+            return;
+        }
+
+        StartSnakeGame();
+    }
+
+    private void StartSnakeGame()
+    {
+        _snakeGeneration++;
+        _snakeRunning = true;
+        _snakePaused = false;
+        _snakeScore = 0;
+        _snakeBody.Clear();
+        var cx = SnakeGridWidth / 2;
+        var cy = SnakeGridHeight / 2;
+        for (var i = 0; i < 4; i++)
+            _snakeBody.Add((cx - i, cy));
+        _snakeDir = (1, 0);
+        _snakePendingDir = (1, 0);
+        SpawnSnakeFood();
+        _snakeStatusLabel.Text = "ИГРА ИДЁТ";
+        _snakeStartButton.Label.Text = "ПАУЗА";
+        UpdateSnakeHud();
+        RenderSnake();
+        var generation = _snakeGeneration;
+        Robust.Shared.Timing.Timer.Spawn(TimeSpan.FromMilliseconds(SnakeBaseTickMs), () => TickSnake(generation));
+    }
+
+    private void ResetSnakeGame()
+    {
+        _snakeGeneration++;
+        _snakeRunning = false;
+        _snakePaused = false;
+        _snakeScore = 0;
+        _snakeBody.Clear();
+        var cx = SnakeGridWidth / 2;
+        var cy = SnakeGridHeight / 2;
+        for (var i = 0; i < 4; i++)
+            _snakeBody.Add((cx - i, cy));
+        _snakeDir = (1, 0);
+        _snakePendingDir = (1, 0);
+        SpawnSnakeFood();
+        _snakeStatusLabel.Text = "НАЖМИ СТАРТ";
+        _snakeStartButton.Label.Text = "СТАРТ";
+        UpdateSnakeHud();
+        RenderSnake();
+    }
+
+    private void SpawnSnakeFood()
+    {
+        for (var attempt = 0; attempt < 1000; attempt++)
+        {
+            _snakeFood = (_snakeRandom.Next(SnakeGridWidth), _snakeRandom.Next(SnakeGridHeight));
+            if (!_snakeBody.Contains(_snakeFood))
+                return;
+        }
+    }
+
+    private void OnSnakeDirectionPressed(int dx, int dy)
+    {
+        if (!_snakeRunning)
+            StartSnakeGame();
+
+        if (_snakeRunning)
+            SetSnakeDirection(dx, dy);
+
+        if (_snakeBoardFrame.CanKeyboardFocus)
+            _snakeBoardFrame.GrabKeyboardFocus();
+    }
+
+    private void SetSnakeDirection(int dx, int dy)
+    {
+        if (dx == 0 && dy == 0)
+            return;
+        if (_snakeDir.X + dx == 0 && _snakeDir.Y + dy == 0)
+            return;
+        if (_snakePendingDir.X + dx == 0 && _snakePendingDir.Y + dy == 0)
+            return;
+        _snakePendingDir = (dx, dy);
+    }
+
+    private void OnSnakeKeyBindDown(GUIBoundKeyEventArgs args)
+    {
+        if (!_snakePage.Visible)
+            return;
+
+        if (args.Function == EngineKeyFunctions.MoveUp)
+        {
+            OnSnakeDirectionPressed(0, -1);
+            args.Handle();
+        }
+        else if (args.Function == EngineKeyFunctions.MoveDown)
+        {
+            OnSnakeDirectionPressed(0, 1);
+            args.Handle();
+        }
+        else if (args.Function == EngineKeyFunctions.MoveLeft)
+        {
+            OnSnakeDirectionPressed(-1, 0);
+            args.Handle();
+        }
+        else if (args.Function == EngineKeyFunctions.MoveRight)
+        {
+            OnSnakeDirectionPressed(1, 0);
+            args.Handle();
+        }
+        else if (args.Function == EngineKeyFunctions.Use)
+        {
+            OnSnakeStartPressed();
+            args.Handle();
+        }
+    }
+
+    private void TickSnake(int generation)
+    {
+        if (generation != _snakeGeneration || !_snakeRunning || _snakePaused)
+            return;
+
+        if (!_snakePage.Visible)
+        {
+            _snakeRunning = false;
+            return;
+        }
+
+        _snakeDir = _snakePendingDir;
+        var head = _snakeBody[0];
+        var next = (head.X + _snakeDir.X, head.Y + _snakeDir.Y);
+        if (!SnakeInBounds(next))
+        {
+            EndSnakeGame();
+            return;
+        }
+
+        var eating = next == _snakeFood;
+        var checkCount = eating ? _snakeBody.Count : _snakeBody.Count - 1;
+        for (var i = 0; i < checkCount; i++)
+        {
+            if (_snakeBody[i] != next)
+                continue;
+            EndSnakeGame();
+            return;
+        }
+
+        _snakeBody.Insert(0, next);
+        if (eating)
+        {
+            _snakeScore++;
+            SpawnSnakeFood();
+            UpdateSnakeHud();
+        }
+        else
+        {
+            _snakeBody.RemoveAt(_snakeBody.Count - 1);
+        }
+
+        RenderSnake();
+        var delay = Math.Max(SnakeMinTickMs, SnakeBaseTickMs - _snakeScore * 4);
+        Robust.Shared.Timing.Timer.Spawn(TimeSpan.FromMilliseconds(delay), () => TickSnake(generation));
+    }
+
+    private void EndSnakeGame()
+    {
+        _snakeRunning = false;
+        _snakePaused = false;
+        _snakeGeneration++;
+        _snakeStatusLabel.Text = "ИГРА ОКОНЧЕНА";
+        _snakeStartButton.Label.Text = "ЗАНОВО";
+        if (_snakeScore > _snakeBestScore)
+            _snakeBestScore = _snakeScore;
+        UpdateSnakeHud();
+        RenderSnake();
+        if (_snakeScore > 0)
+            _boundUi?.SendMessage(new CartridgeUiMessage(new SnakeUiMessageEvent(SnakeUiAction.Submit, score: _snakeScore)));
+    }
+
+    private void UpdateSnakeHud()
+    {
+        _snakeScoreLabel.Text = $"СЧЁТ: {_snakeScore}";
+        _snakeBestLabel.Text = $"РЕКОРД: {_snakeBestScore}";
+    }
+
+    private void RenderSnake()
+    {
+        for (var y = 0; y < SnakeGridHeight; y++)
+        {
+            for (var x = 0; x < SnakeGridWidth; x++)
+                _snakeCells[x, y].PanelOverride = (x + y) % 2 == 0 ? _snakeEmptyA : _snakeEmptyB;
+        }
+
+        for (var i = _snakeBody.Count - 1; i >= 1; i--)
+        {
+            var cell = _snakeBody[i];
+            if (SnakeInBounds(cell))
+                _snakeCells[cell.X, cell.Y].PanelOverride = _snakeBodyStyle;
+        }
+
+        var headCell = _snakeBody[0];
+        if (SnakeInBounds(headCell))
+            _snakeCells[headCell.X, headCell.Y].PanelOverride = _snakeHeadStyle;
+
+        if (SnakeInBounds(_snakeFood))
+            _snakeCells[_snakeFood.X, _snakeFood.Y].PanelOverride = _snakeFoodStyle;
+    }
+
+    private void RenderSnakeLeaderboard()
+    {
+        if (_snakeLeaderboard == null)
+            return;
+
+        _snakeLeaderboard.RemoveAllChildren();
+        var current = GetSnakeCKey();
+        var isAdmin = _adminManager.IsActive();
+
+        if (_snakeScores.Count == 0)
+        {
+            _snakeLeaderboard.AddChild(new Label
+            {
+                Text = "Пока нет рекордов",
+                FontOverride = _smallPixelFont,
+                FontColorOverride = Color.FromHex("#6EE7C8"),
+            });
+            return;
+        }
+
+        for (var i = 0; i < _snakeScores.Count && i < 10; i++)
+        {
+            var entry = _snakeScores[i];
+            var row = new BoxContainer
+            {
+                Orientation = LayoutOrientation.Horizontal,
+                HorizontalExpand = true,
+                SeparationOverride = 4,
+            };
+            row.AddChild(new Label
+            {
+                Text = $"{i + 1}.",
+                MinWidth = 22,
+                FontOverride = _smallPixelFont,
+                FontColorOverride = Color.FromHex("#6EE7C8"),
+            });
+            row.AddChild(new Label
+            {
+                Text = isAdmin && !string.Equals(entry.Name, entry.CKey, StringComparison.OrdinalIgnoreCase)
+                    ? $"{entry.Name} ({entry.CKey})"
+                    : entry.Name,
+                HorizontalExpand = true,
+                FontOverride = _smallPixelFont,
+                FontColorOverride = string.Equals(entry.CKey, current, StringComparison.OrdinalIgnoreCase)
+                    ? Color.FromHex("#00F5A0")
+                    : Color.FromHex("#C9D5EA"),
+            });
+            row.AddChild(new Label
+            {
+                Text = entry.Score.ToString(),
+                MinWidth = 34,
+                HorizontalAlignment = HAlignment.Right,
+                Align = Label.AlignMode.Right,
+                FontOverride = _smallPixelFont,
+                FontColorOverride = Color.FromHex("#EAFFB0"),
+            });
+
+            if (isAdmin)
+            {
+                var ckey = entry.CKey;
+                var trash = new TextureButton
+                {
+                    TextureNormal = _resourceCache.GetTexture("/Textures/_Daiquiri/Googolplex/trash_icon.png"),
+                    MinWidth = 18,
+                    MinHeight = 18,
+                    MaxWidth = 18,
+                    MaxHeight = 18,
+                    MouseFilter = MouseFilterMode.Stop,
+                };
+                trash.OnPressed += _ => _boundUi?.SendMessage(new CartridgeUiMessage(new SnakeUiMessageEvent(SnakeUiAction.Delete, ckey)));
+                row.AddChild(trash);
+            }
+
+            _snakeLeaderboard.AddChild(row);
+        }
+    }
+
+    private string GetSnakeCKey()
+    {
+        return _snakePlayers.LocalSession?.Name ?? string.Empty;
+    }
+
+    private static bool SnakeInBounds((int X, int Y) cell)
+    {
+        return cell.X >= 0 && cell.X < SnakeGridWidth && cell.Y >= 0 && cell.Y < SnakeGridHeight;
+    }
+
+    private void AddSnakeSiteEntry()
+    {
+        var entry = new BoxContainer
+        {
+            Orientation = LayoutOrientation.Vertical,
+            HorizontalAlignment = HAlignment.Left,
+            SeparationOverride = 4,
+            Margin = new Thickness(0, 0, 0, 6),
+        };
+
+        var button = new Button
+        {
+            MinWidth = 240,
+            MaxWidth = 240,
+            MinHeight = 60,
+            MaxHeight = 60,
+            HorizontalAlignment = HAlignment.Left,
+            MouseFilter = MouseFilterMode.Stop,
+            TextAlign = Label.AlignMode.Center,
+            Text = "SNAKEHUB.NT",
+            StyleBoxOverride = new StyleBoxFlat
+            {
+                BackgroundColor = Color.FromHex("#05070E"),
+                BorderColor = Color.FromHex("#00F5A0"),
+                BorderThickness = new Thickness(2),
+            },
+        };
+        button.Label.FontOverride = _pixelFont;
+        button.Label.FontColorOverride = Color.FromHex("#00F5A0");
+        button.Label.VAlign = Label.VAlignMode.Center;
+        button.OnPressed += _ => ShowSnakePage();
+        entry.AddChild(button);
+
+        entry.AddChild(new Label
+        {
+            Text = WrapChessText("SnakeHub", 40),
+            FontOverride = _pixelFont,
+            FontColorOverride = Color.FromHex("#111111"),
+            HorizontalAlignment = HAlignment.Left,
+        });
+
+        entry.AddChild(new Label
+        {
+            Text = WrapChessText("snakehub.nt — Самая популярная игра в мире теперь и тут", 40),
+            FontOverride = _smallPixelFont,
+            FontColorOverride = Color.FromHex("#555555"),
+            HorizontalAlignment = HAlignment.Left,
+        });
+
+        SitesContent.AddChild(entry);
     }
 }
 

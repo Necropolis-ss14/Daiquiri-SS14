@@ -34,10 +34,25 @@ public sealed partial class SharedTimedSpawnerSystem : EntitySystem
             if (timedSpawner.NextFire > curTime)
                 continue;
 
-            // Advance NextFire to catch up, but add only once
-            while (timedSpawner.NextFire <= curTime)
-                timedSpawner.NextFire += timedSpawner.IntervalSeconds;
+            var interval = timedSpawner.IntervalSeconds;
+            if (interval <= TimeSpan.Zero)
+                continue;
 
+            // Advance NextFire to catch up, but add only once
+            var intervalTicks = interval.Ticks;
+            var deltaTicks = curTime.Ticks - timedSpawner.NextFire.Ticks;
+            if (deltaTicks < 0)
+                deltaTicks = 0;
+
+            var nextOffsetTicks = intervalTicks - deltaTicks % intervalTicks;
+            if (nextOffsetTicks <= 0)
+                nextOffsetTicks = intervalTicks;
+
+            var maxOffsetTicks = TimeSpan.MaxValue.Ticks - curTime.Ticks;
+            if (nextOffsetTicks > maxOffsetTicks)
+                nextOffsetTicks = maxOffsetTicks;
+
+            timedSpawner.NextFire = TimeSpan.FromTicks(curTime.Ticks + nextOffsetTicks);
             _toFire.Add((uid, timedSpawner));
         }
 

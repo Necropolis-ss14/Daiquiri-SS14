@@ -1,0 +1,85 @@
+- type: entity
+  id: Periscope
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 190
+        mask:
+        - None
+        layer:
+        - TabletopMachineLayer
+  - type: Sprite
+    drawdepth: WallMountedItems
+    sprite: _Daiquiri/Structures/Machines/periscope.rsi
+    layers:
+    - state: north
+  - type: DirectionalSprite
+  - type: Periscope
+  - type: DeviceLinkSink
+    ports:
+    - PeriscopeView
+  - type: ActivatableUI
+    key: enum.PeriscopeUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.PeriscopeUiKey.Key:
+        type: PeriscopeBoundUserInterface
+  - type: WallMount
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Wallmount
+
+- type: entity
+  id: UnderwaterCamera
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 190
+        mask:
+        - None
+        layer:
+        - TabletopMachineLayer
+  - type: Sprite
+    drawdepth: WallMountedItems
+    sprite: _Starlight/Structures/Wallmounts/camera_reinforced.rsi
+    layers:
+    - map: [ "enum.SurveillanceCameraVisualsKey.Layer" ]
+      state: reinforced_camera
+      cycle: true
+  - type: Appearance
+  - type: SurveillanceCameraVisuals
+    sprites:
+      Active: reinforced_camera
+      Disabled: reinforced_camera_off
+      InUse: reinforced_camera_in_use
+  - type: Eye
+  - type: UnderwaterCamera
+  - type: DeviceLinkSource
+    ports:
+    - PeriscopeCamera
+  - type: WallMount
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Wallmount

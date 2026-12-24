@@ -76,6 +76,22 @@
     chancePerSecond: 0.1
 
 - type: entity
+  parent: WeatherRain
+  id: WeatherBarotraumaWater
+  name: water
+  components:
+  - type: WeatherStatusEffect
+    sprite:
+      sprite: /Textures/_TP/Effects/atmospherics.rsi
+      state: water
+    scrolling: -0.05,-0.05
+    sound:
+      path: /Audio/Effects/Weather/rain.ogg
+      params:
+        loop: true
+        volume: -14
+
+- type: entity
   parent: BaseLightning
   id: DaiquiriPurpleLightning
   name: purple lightning

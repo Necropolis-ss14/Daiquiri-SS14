@@ -169,14 +169,6 @@
     implant: DeathRattleImplantTSF
 
 - type: entity
-  id: DeathRattleImplanterSalvage
-  name: утилизаторский имплантер «предсмертного хрипа»
-  parent: BaseImplantOnlyImplanter
-  components:
-    - type: Implanter
-      implant: DeathRattleImplantSalvage
-
-- type: entity
   id: BluespaceImplanter
   name: блюспейс-имплантер
   parent: BaseImplantOnlyImplanter

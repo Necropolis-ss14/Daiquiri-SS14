@@ -1,0 +1,18 @@
+- type: entity
+  parent: WallRock
+  id: BarotraumaRock
+  components:
+  - type: BarotraumaRock
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 1000
+        mask:
+        - FullTileMask
+        - MapGrid
+        layer:
+        - WallLayer
+        - MapGrid

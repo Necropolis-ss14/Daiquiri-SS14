@@ -88,8 +88,8 @@
 - type: entity
   id: RecordMilkCrate
   parent: BaseRecordCrate
-  name: ящик для пластинок
-  description: Прочный пластиковый молочный ящик, приспособленный для хранения виниловых пластинок в конвертах. Больше ничего не вмещает.
+  name: record crate
+  description: A sturdy plastic milk crate repurposed for filing away records. Flip through it to pick one.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Storage/milkcrate.rsi
@@ -139,8 +139,8 @@
 - type: entity
   id: MilkCrate
   parent: BaseMilkCrate
-  name: молочный ящик
-  description: Прочный пластиковый ящик для перевозки пакетов молока. Больше ничего не вмещает.
+  name: milk crate
+  description: A sturdy plastic crate for hauling milk cartons. It won't hold anything else.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Storage/milkcrate.rsi
@@ -164,9 +164,9 @@
 
 - type: entity
   id: SyndicateMilkCrate
-  parent: [BaseMilkCrate, BaseSyndicateContraband]
-  name: молочный ящик Синдиката
-  description: Кроваво-красный пластиковый молочный ящик для хранения виниловых пластинок в конвертах. NanoTrasen предпочла бы, чтобы вы это не слушали.
+  parent: [BaseRecordCrate, BaseSyndicateContraband]
+  name: syndicate milk crate
+  description: A blood-red plastic milk crate for filing away records. NanoTrasen would rather you didn't listen to these.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Storage/milkcrate.rsi

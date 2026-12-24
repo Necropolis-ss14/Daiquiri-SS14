@@ -1,9 +1,9 @@
 # Self-recharging PDW-9 taser integrated into security borg
 - type: entity
   id: WeaponPistolPDW9TaserBorg
-  name: встроенный тазер PDW-9
+  name: PDW-9 integrated taser
   parent: WeaponPistolPDW9
-  description: Самоперезаряжающийся тазер PDW-9, встроенный прямо в корпус охранного киборга. Летальный режим требует Красный код или выше.
+  description: A self-recharging PDW-9 taser integrated directly into a security cyborg's chassis. Lethal mode requires Code Blue or higher.
   components:
   - type: StationGridMemory
   - type: Battery
@@ -24,18 +24,22 @@
       conditions:
       - !type:AlertLevelCondition
         alertLevels:
+        - blue
         - red
+        - orange
+        - violet
         - gamma
         - psi
         - delta
+        - omega
   - type: Unremoveable
 
 # Self-recharging stunbaton integrated into security borg
 - type: entity
   id: BorgStunbatonRechargeable
-  name: встроенная дубинка
+  name: integrated stun baton
   parent: Stunbaton
-  description: Самоперезаряжающаяся электрошоковая дубинка, встроенная прямо в шасси охранного киборга.
+  description: A self-recharging stun baton integrated directly into a security cyborg's chassis.
   components:
   - type: Battery
     maxCharge: 1000
@@ -49,9 +53,9 @@
 #       and return-to-slot on uncuff. mustBeUsedFromHand: false bypasses the CanDrop check.
 - type: entity
   id: BorgHolocuffs
-  name: голонаручники
+  name: holocuffs
   parent: Handcuffs
-  description: Голографические наручники, излучаемые прямо из шасси охранного киборга. Новая пара появляется спустя мгновения после использования и возвращается, когда цель освобождают.
+  description: Holographic restraining cuffs emitted directly from a security cyborg's chassis. A fresh pair reappears moments after use, retrieved when the target is freed.
   components:
   - type: Sprite
     sprite: _Starlight/Objects/Tools/cyberling.rsi
@@ -70,9 +74,9 @@
 # Integrated flash for security borg — auto-recharges like the interrogation lamp, undroppable
 - type: entity
   id: BorgFlashRechargeable
-  name: встроенная вспышка
+  name: integrated flash
   parent: Flash
-  description: Сверхъяркая вспышка, встроенная прямо в шасси охранного киборга. Внутренний конденсатор перезаряжается автоматически.
+  description: An ultrabright flashbulb integrated directly into a security cyborg's chassis. The internal capacitor recharges automatically.
   components:
   - type: LimitedCharges
     maxCharges: 5
@@ -83,10 +87,10 @@
 # Integrated holobarrier projector for security borg — self-recharging microreactor cell, undroppable
 - type: entity
   id: BorgHoloprojectorSecurity
-  name: встроенный проектор голобарьера
+  name: integrated holobarrier projector
   parent: HoloprojectorSecurity
   suffix: borg
-  description: Проектор голографического барьера, встроенный прямо в шасси охранного киборга. Герметичный микрореактор обеспечивает самозарядку.
+  description: A holographic barrier projector integrated directly into a security cyborg's chassis. The sealed microreactor keeps it self-charging.
   components:
   - type: ItemSlots
     slots:
@@ -95,13 +99,10 @@
         startingItem: PowerCellMicroreactor
         disableEject: true
         swap: false
-        blacklist:
-          tags:
-          - MechReactor
   - type: Unremoveable
 
 - type: entity
-  name: двойная дубинка
+  name: double stun baton
   parent: [ BaseContrabandTier2, Stunbaton, BaseSecurityContraband ] # Blimpuf
   id: DoubleStunbaton
   components:
@@ -119,7 +120,7 @@
       map: [ "enum.StunbatonVisualLayers.Stunbaton_nocell" ]
 
 - type: entity
-  name: фиолетовая дубинка
+  name: purple stun baton
   parent: [ BaseContrabandTier2, Stunbaton, BaseSecurityContraband ] # Blimpuf
   id: PurpleStunbaton
   components:

@@ -24,7 +24,7 @@
 - type: entity
   id: FloorAbyssEnergyEntity
   parent: FloorWaterEntity
-  name: энергия бездны
+  name: AbyssEnergy
   components:
   - type: Sprite
     sprite: _Starlight/Tiles/Planet/abyss_energy.rsi
@@ -37,11 +37,13 @@
   - type: TileEntityEffect
     effects:
     - !type:Emp
-      rangePerUnit: 0.2
+      rangeModifier: 0.2 # FH fixed wrong argument name
       maxRange: 6
       energyConsumption: 12500
       duration: 15
       probability: 0.05
+      strengthModifier: 0.1 # FH
+      maxStrength: 5 # FH
 
 - type: decal
   id: AbyssBushOne
@@ -127,7 +129,8 @@
 - type: entity
   parent: BaseObelisk
   id: FloraObelisk01
-  name: обелиск
+  name: obelisk
+  description: This probably says something important. Too bad you can't read it.
   components:
   - type: Sprite
     state: obelisk01
@@ -135,7 +138,8 @@
 - type: entity
   parent: BaseObelisk
   id: FloraObelisk02
-  name: обелиск
+  name: obelisk
+  description: The top container is emitting a low hum. Best not to touch it.
   components:
   - type: Sprite
     state: obelisk02
@@ -143,7 +147,8 @@
 - type: entity
   parent: BaseObelisk
   id: FloraObelisk03
-  name: обелиск
+  name: obelisk
+  description: You can't read the runes, but someone DEFINITELY scratched something out.
   components:
   - type: Sprite
     state: obelisk03

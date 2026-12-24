@@ -422,7 +422,7 @@ public sealed partial class SecureCommandTerminalSystem : EntitySystem
                 return;
             }
 
-            _playerResources.TryUpdateResource(actor, "credits", -proto.Fee);
+            _playerResources.TryUpdateResource(actor, "credits", -proto.Fee, source: "Терминал командования (сбор)");
             _popup.PopupCursor(Loc.GetString("secure-terminal-fee-held", ("fee", proto.Fee)), actor, PopupType.Medium);
         }
 
@@ -991,7 +991,7 @@ public sealed partial class SecureCommandTerminalSystem : EntitySystem
         var amount = (int)(proto.Fee * fraction);
         if (amount > 0)
         {
-            _playerResources.TryUpdateResource(requester, "credits", amount);
+            _playerResources.TryUpdateResource(requester, "credits", amount, source: "Терминал командования (выплата)");
             _roundStatistics.RecordSecureTerminalRefund(proto.ID, proto.ActionType, amount);
         }
     }

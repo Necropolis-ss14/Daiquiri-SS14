@@ -5,10 +5,10 @@ namespace Content.Shared.NullLink.CCVar;
 public sealed partial class NullLinkCCVars
 {
     public static readonly CVarDef<string> DonationTier1 =
-        CVarDef.Create("nulllink.donation.tier1", "", CVar.SERVERONLY);
+        CVarDef.Create("nulllink.donation.tier1", "", CVar.SERVER | CVar.REPLICATED);
 
     public static readonly CVarDef<string> DonationTier2 =
-        CVarDef.Create("nulllink.donation.tier2", "", CVar.SERVERONLY);
+        CVarDef.Create("nulllink.donation.tier2", "", CVar.SERVER | CVar.REPLICATED);
 
     public static readonly CVarDef<string> DonationTier3 =
         CVarDef.Create("nulllink.donation.tier3", "", CVar.SERVERONLY);

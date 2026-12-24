@@ -4,10 +4,13 @@
   name: доставка еды Happy Honk
   description: Два полноценных бургер-набора Happy Honk Big Bite, с сырными фри, бутылкой Space Cola, куском яблочного пирога и игрушкой!
   components:
-  - type: StorageFill
-    contents:
-    - id: FoodMealHappyHonkBigBite
-      amount: 2
+  # Starlight-start
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: FoodMealHappyHonkBigBite
+        amount: 2
+  # Starlight-end
 
 - type: entity
   id: BoxFoodSoftdrinks
@@ -15,19 +18,23 @@
   name: коробка газировки
   description: Разнообразные газированные напитки для небольшой вечеринки, не опустошая автоматы с напитками. Включает 16 бутылок.
   components:
-  - type: StorageFill
-    contents:
-    - id: DrinkColaCan
-      amount: 4
-    - id: DrinkGrapeCan
-      amount: 2
-    - id: DrinkRootBeerCan
-      amount: 2
-    - id: DrinkIcedTeaCan
-      amount: 2
-    - id: DrinkLemonLimeCan
-      amount: 2
-    - id: DrinkLemonLimeCranberryCan
-      amount: 2
-    - id: DrinkFourteenLokoCan
-      amount: 2
+  # Starlight-start
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: DrinkColaCan
+          amount: 4
+        - id: DrinkGrapeCan
+          amount: 2
+        - id: DrinkRootBeerCan
+          amount: 2
+        - id: DrinkIcedTeaCan
+          amount: 2
+        - id: DrinkLemonLimeCan
+          amount: 2
+        - id: DrinkLemonLimeCranberryCan
+          amount: 2
+        - id: DrinkFourteenLokoCan
+          amount: 2
+  # Starlight-end

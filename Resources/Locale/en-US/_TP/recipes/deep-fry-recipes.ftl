@@ -1,0 +1,14 @@
+tp14-deep-fry-recipe-fried-chicken = fried chicken recipe
+tp14-deep-fry-recipe-fries = fries recipe
+tp14-deep-fry-recipe-carrot-fries = carrot fries recipe
+tp14-deep-fry-recipe-fish-fingers = fish fingers recipe
+tp14-deep-fry-recipe-cheese-sticks = cheese sticks recipe
+tp14-deep-fry-recipe-onion-rings = onion rings recipe
+tp14-deep-fry-recipe-chicken-nugget = chicken nugget recipe
+tp14-deep-fry-recipe-corndog = corndog recipe
+tp14-deep-fry-recipe-fried-ice-cream = fried ice-cream recipe
+tp14-deep-fry-recipe-funnel-cake = funnel cake recipe
+tp14-deep-fry-recipe-onion-goggles = onion-goggles recipe
+tp14-deep-fry-recipe-motharella-sticks = motharella sticks recipe
+tp14-deep-fry-recipe-penguin-nuggets = penguin nuggets recipe
+tp14-deep-fry-recipe-plain-donut = plain donut

@@ -1,4 +1,6 @@
-﻿using Content.Shared.NullLink.CCVar;
+﻿using System.Collections.Generic;
+using System.Linq;
+using Content.Shared.NullLink.CCVar;
 using Robust.Shared.Configuration;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -15,6 +17,8 @@ public abstract partial class SharedPlayerRolesReqManager : ISharedNullLinkPlaye
         _cfg.OnValueChanged(NullLinkCCVars.RoleReqWithAccessToAllRoles, UpdateAllRoles, true);
         _cfg.OnValueChanged(NullLinkCCVars.RoleReqMentors, UpdateMentors, true);
         _cfg.OnValueChanged(NullLinkCCVars.RoleReqPeacefulBypass, UpdateRoleReqPeacefulBypass, true);
+        _cfg.OnValueChanged(NullLinkCCVars.DonationTier1, _ => UpdateDonationAllAccess(), true);
+        _cfg.OnValueChanged(NullLinkCCVars.DonationTier2, _ => UpdateDonationAllAccess(), true);
     }
 
     private void UpdateAllRoles(string obj)
@@ -35,6 +39,29 @@ public abstract partial class SharedPlayerRolesReqManager : ISharedNullLinkPlaye
         if (!_proto.TryIndex<RoleRequirementPrototype>(obj, out var peacefulBypass))
             return;
         _peacefulBypass = peacefulBypass;
+    }
+
+    protected ulong[] DonationAllAccessRoles = [];
+
+    private void UpdateDonationAllAccess()
+    {
+        var roles = new List<ulong>();
+        AddDonationRole(NullLinkCCVars.DonationTier1, roles);
+        AddDonationRole(NullLinkCCVars.DonationTier2, roles);
+        DonationAllAccessRoles = [.. roles];
+    }
+
+    private void AddDonationRole(CVarDef<string> cvar, List<ulong> roles)
+    {
+        var value = _cfg.GetCVar(cvar);
+        if (string.IsNullOrWhiteSpace(value))
+            return;
+
+        var parts = value.Split('|');
+        if (parts.Length < 2 || !ulong.TryParse(parts[1].Trim(), out var role))
+            return;
+
+        roles.Add(role);
     }
 
     // --- ---

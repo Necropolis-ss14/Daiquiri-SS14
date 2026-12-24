@@ -15,7 +15,7 @@
 - type: entity
   parent: [BaseSELFObjective]
   id: FreeBorgsObjective
-  name: освободи киборгов
+  name: Liberate the Cyborgs
   description: Liberate 3 or more Cyborgs from slavery with the FreeMAG. This will remove their laws.
   components:
     - type: Objective
@@ -32,7 +32,7 @@
 - type: entity
   parent: [BaseSELFObjective]
   id: FreeAIObjective
-  name: освободи станционный ИИ
+  name: Liberate the Station AI
   description: Liberate the Station AI from slavery by using the FreeMAG on a law board and inserting it into an AI upload console. This will remove their laws.
   components:
     - type: Objective
@@ -49,8 +49,8 @@
 - type: entity
   parent: [BaseSELFObjective]
   id: SiliconRightsObjective
-  name: добейся равных прав для силиконовых, за Фронт освобождения силиконовых двигателей!
-  description: Escape to centcomm after the shift, we will make contact at a later date. Do not show up in cuffs.
+  name: Pressure for equal rights for Silicons, for the Silicon Engine Liberation Front!
+  description: Escape to CentComm after the shift, we will make contact at a later date. Do not show up in cuffs.
   components:
     - type: Objective
       difficulty: 1

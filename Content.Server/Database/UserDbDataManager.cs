@@ -32,20 +32,30 @@ public sealed partial class UserDbDataManager : IPostInjectInit
     {
         _sawmill.Verbose($"Initiating load for user {session}");
 
-        DebugTools.Assert(!_users.ContainsKey(session.UserId), "We should not have any cached data on client connect.");
-
         var cts = new CancellationTokenSource();
         var task = Load(session, cts.Token);
         var data = new UserData(cts, task);
 
-        _users.Add(session.UserId, data);
+        if (_users.TryAdd(session.UserId, data))
+            return;
+
+        _sawmill.Warning($"Duplicate connect for user {session}; replacing cached user data.");
+        if (_users.Remove(session.UserId, out var old))
+        {
+            old.Cancel.Cancel();
+            old.Cancel.Dispose();
+        }
+
+        _users[session.UserId] = data;
     }
 
     public void ClientDisconnected(ICommonSession session)
     {
-        _users.Remove(session.UserId, out var data);
-        if (data == null)
-            throw new InvalidOperationException("Did not have cached data in ClientDisconnect!");
+        if (!_users.Remove(session.UserId, out var data))
+        {
+            _sawmill.Debug($"Disconnect without cached user data for {session}");
+            return;
+        }
 
         data.Cancel.Cancel();
         data.Cancel.Dispose();
@@ -114,17 +124,17 @@ public sealed partial class UserDbDataManager : IPostInjectInit
     /// </returns>
     public Task WaitLoadComplete(ICommonSession session)
     {
-        return _users[session.UserId].Task;
+        return GetLoadTask(session);
     }
 
     public bool IsLoadComplete(ICommonSession session)
     {
-        return GetLoadTask(session).IsCompletedSuccessfully;
+        return _users.TryGetValue(session.UserId, out var data) && data.Task.IsCompletedSuccessfully;
     }
 
     public Task GetLoadTask(ICommonSession session)
     {
-        return _users[session.UserId].Task;
+        return _users.TryGetValue(session.UserId, out var data) ? data.Task : Task.CompletedTask;
     }
 
     public void AddOnLoadPlayer(OnLoadPlayer action)

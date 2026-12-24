@@ -1,8 +1,8 @@
 - type: entity
   parent: [ClothingEyesModularHudSunglasses, BaseRestrictedContraband]
   id: ClothingEyesGlassesBrigmedic
-  name: очки бригмедика
-  description: Высококачественный худ, защищающий от вспышек. В стиле Тамаси!
+  name: brigmedic sunglasses
+  description: Can protect against flashes much like security glasses, and track vitals!
   components:
   - type: EntityTableContainerFill
     containers:
@@ -28,8 +28,8 @@
 - type: entity
   parent: ClothingEyesBase
   id: ClothingEyesGlassesJensenChemical
-  name: улучшенные очки Дженсена
-  description: Пара складных очков с пурпурным оттенком, сканирующих химический состав раствора. Вы специально просили именно эти.
+  name: advanced jensen glasses
+  description: A pair of magenta tinted folding glasses that can scan the chemical composition of a solution. You specifically asked for these.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Eyes/Glasses/advancedjensen.rsi
@@ -45,8 +45,8 @@
 - type: entity
   parent: ClothingEyesModularHudSunglasses
   id: ClothingEyesSunGlassesHudSkill
-  name: солнцезащитные очки навыков
-  description: Солнцезащитные очки со встроенным HUD навыков, показывающим трудовую историю ближайших членов экипажа НТ.
+  name: skills sunglasses
+  description: Sunglasses with a build-in skills HUD, showing the employment history of nearby NT crew members.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -63,8 +63,8 @@
 - type: entity
   parent: ClothingEyesModularHudGlasses
   id: ClothingEyesGlassesSkillsPrescription
-  name: очки навыков по рецепту
-  description: Очки по рецепту со встроенным HUD навыков, показывающим трудовую историю ближайших членов экипажа НТ.
+  name: prescription skills glasses
+  description: Prescription glasses with a built-in skills HUD, showing the employment history of nearby NT crew members.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -80,8 +80,8 @@
 - type: entity
   parent: [ClothingEyesModularHudGlasses, BaseCommandContraband]
   id: ClothingEyesGlassesCommandPrescription
-  name: очки администрации по рецепту
-  description: Очки по рецепту с HUD администрации, отображающим статус ID и права доступа экипажа.
+  name: prescription administration glasses
+  description: Prescription glasses with an administration HUD that shows crew ID status and access permissions.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -99,8 +99,8 @@
 - type: entity
   parent: [ClothingEyesModularHudGoggles, BaseEngineeringContraband, BaseRoboticistContraband]
   id: ClothingEyesGlassesDiagnosticGoggles
-  name: диагностические очки
-  description: Очки с диагностическим HUD, отслеживающим целостность ближайших неорганических форм жизни.
+  name: diagnostic goggles
+  description: Goggles with a diagnostic HUD that monitors the integrity of nearby inorganic lifeforms.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -114,8 +114,8 @@
 - type: entity
   parent: [ClothingEyesModularHudSunglasses, BaseBlueShieldContraband]
   id: ClothingEyesGlassesBlueShield
-  name: очки блюшилда
-  description: Инновационные синие линзы скрывают глаза от вспышек света и имеют встроенный визор.
+  name: blue shield sunglasses
+  description: The innovative blue lenses hide your eyes from light flashes and have a built-in visor.
   components:
   - type: ModularHudVisuals
     innateVisuals:
@@ -154,8 +154,8 @@
 - type: entity
   parent: [ClothingEyesBase, BaseBlueShieldContraband]
   id: ClothingEyesGlassesNanotrasen
-  name: очки НаноТрейзен
-  description: Новейшие технологии NanoTrasen, воплощённые в этих очках, выдаваемых только лучшим из лучших.
+  name: NanoTrasen glasses
+  description: The latest in NanoTrasen technology has lead up to these glasses, only given to the best of the best.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Eyes/Glasses/blueshield.rsi
@@ -225,13 +225,13 @@
 - type: entity
   parent: ClothingEyesGlassesCentCommBase
   id: ClothingEyesGlassesCentComm
-  name: очки офицера ЦК
-  description: Инновационные зелёные линзы скрывают глаза от вспышек света и имеют встроенный визор.
+  name: CentComm officer's glasses
+  description: The innovative green lenses hide your eyes from light flashes and have a built-in visor.
   components:
   - type: Sprite
-    sprite: _Goobstation/Clothing/Eyes/Glasses/centcommglasses.rsi
+    sprite: _Starlight/Clothing/Eyes/Glasses/centcomm.rsi
   - type: Clothing
-    sprite: _Goobstation/Clothing/Eyes/Glasses/centcommglasses.rsi
+    sprite: _Starlight/Clothing/Eyes/Glasses/centcomm.rsi
   - type: Tag
     tags:
     - HudMedical
@@ -245,8 +245,8 @@
 - type: entity
   parent: ClothingEyesBase
   id: ClothingEyesGlassesSKBGlasses
-  name: дешёвые солнцезащитные очки
-  description: Пара чёрных солнцезащитных очков. Плохо блокирует свет, скорее аксессуар, чем полезная вещь.
+  name: cheap sunglasses
+  description: A pair of black sunglasses. Doesn't block light well, more of an accessory than something useful.
   suffix: SKB
   components:
   - type: Sprite
@@ -266,8 +266,8 @@
 - type: entity
   parent: [ClothingEyesBase, BaseSecurityContraband, BaseScienceContraband, BaseCommandContraband]
   id: ClothingEyesGlassesNullSpace
-  name: гогглы нуль-пространства
-  description: Необычная пара гогглов, разработанных во времена бесчеловечных экспериментов с участием шейдкинов. Позволяют владельцу заглянуть в Нуль-пространство.
+  name: nullspace goggles
+  description: An unusual pair of goggles developed during a time of inhumane experimentation involving Shadekin. They are designed to allow the wearer to peer into NullSpace.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Eyes/Glasses/nullspacegoogles.rsi
@@ -281,10 +281,10 @@
     node: glasses
 
 - type: entity
-  parent: [ ClothingEyesBase, BaseSalvageContraband ]
+  parent: [ ClothingEyesModularHudGlasses, BaseSalvageContraband ]
   id: ClothingEyesGlassesSalvageMercenary
-  name: очки утилизатора
-  description: Очки для утилизаторов. Защищают от сварки и вспышек.
+  name: scrapper glasses
+  description: Glasses made for salvaging. The proprietary green lens provides innate protection from welding and flashes, while leaving room for additional modules.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Eyes/Glasses/salvage.rsi
@@ -294,13 +294,36 @@
     - type: EyeProtection
     - type: IdentityBlocker
       coverage: EYES
+    - type: ModularHudVisuals
+      innateVisuals:
+        specular:
+          color: "#FFFFFF10"
+          priority: 1000
+      speciesWithDifferentClothing:
+      - arachnid
+      - moth
+      inhandExcludedLayers:
+        default:
+          - Frame
+          - Accent
+          - Lens
+          - Specular
+          - LensAccentMinor
+          - LensAccentMajor
+    - type: Item
+      sprite: _Starlight/Clothing/Eyes/Glasses/salvage.rsi
+      inhandVisuals:
+        left:
+        - state: inhand-left
+        right:
+        - state: inhand-right
 
 # Fashion
 - type: entity
   parent: [ClothingEyesBase, BaseToggleClothing]
   id: ClothingEyesSpaceCourierGoggles
-  name: гогглы космического курьера
-  description: Стильные гогглы-реплика космического курьера. Дают номинальную защиту глаз, но рассчитывать на неё не стоит.
+  name: space courier goggles
+  description: Stylish space courier replica goggles. Provides nominal eye protection, but you shouldn't count on it.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Eyes/Glasses/spacecourier.rsi
@@ -334,8 +357,8 @@
 - type: entity
   parent: ClothingEyesGlassesCentCommBase
   id: ClothingEyesGlassesJamjarCentComm
-  name: толстые очки ЦК
-  description: Чтобы смотреть на свою прибыль ещё более широко раскрытыми глазами.
+  name: CentComm jamjar glasses
+  description: For looking at their profits with even wider eyes.
   components:
     - type: Sprite
       sprite: _Starlight/Clothing/Eyes/Glasses/jamjarcentcomm.rsi
@@ -346,8 +369,8 @@
 - type: entity
   parent: ClothingEyesModularHudJamjars
   id: ClothingEyesGlassesJamjarChemist
-  name: "химические очки-банки"
-  description: "Для химика, которому нужны особенно большие очки. Говорят, они появились благодаря кому-то чрезвычайно умелому в химии."
+  name: chemical jamjar glasses
+  description: For the chemist who needs particularly large glasses. Rumoured to exist because of someone extremely skilled at chemistry.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -365,8 +388,8 @@
 - type: entity
   parent: ClothingEyesModularHudCheapSunglasses
   id: ClothingEyesGlassesNoirAssistant
-  name: дешёвые нуар-тек очки
-  description: Пара очков, показывающих, каким был мир до изобретения цвета.
+  name: cheap noir-tech sunglasses
+  description: A pair of glasses that simulate what the world looked like before the invention of color.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -382,8 +405,8 @@
 - type: entity
   parent: [ClothingEyesModularHudGlasses, BaseRestrictedContraband]
   id: ClothingEyesGlassesBrigmedicPrescription
-  name: рецептурные очки бригмедика
-  description: Набор неэкранированных рецептурных очков для бригмедиков.
+  name: prescription brigmedic glasses
+  description: A set of prescription glasses for Brigmedics.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -405,8 +428,8 @@
 - type: entity
   parent: [ClothingEyesModularHudGlasses, BaseMedicalContraband]
   id: ClothingEyeGlassesMedicalPrescription
-  name: рецептурные медицинские очки
-  description: Набор рецептурных очков для врачей. Страховкой не покрывается.
+  name: prescription medical glasses
+  description: A set of prescription glasses for Doctors. Not covered under insurance.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -427,8 +450,8 @@
 - type: entity
   parent: [ClothingEyesModularHudGlasses, BaseSecurityContraband]
   id: ClothingEyeGlassesSecurityPrescription
-  name: рецептурные очки службы безопасности
-  description: Набор неэкранированных рецептурных очков для службы безопасности.
+  name: prescription security glasses
+  description: A set of prescription glasses for Security.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -448,8 +471,8 @@
 - type: entity
   parent: ClothingEyesModularHudGlasses
   id: ClothingEyeGlassesChemicalPrescription
-  name: рецептурные очки химического анализа
-  description: Набор рецептурных очков для химиков.
+  name: prescription chemical analysis glasses
+  description: A set of prescription glasses for chemists.
   components:
   - type: EntityTableContainerFill
     containers:
@@ -466,8 +489,8 @@
 - type: entity
   parent: [ClothingEyesModularHudGlasses, BaseBlueShieldContraband]
   id: ClothingEyesGlassesBlueShieldPrescription
-  name: очки синего щита по рецепту
-  description: Очки по рецепту для офицеров Синего Щита.
+  name: prescription blue shield glasses
+  description: A set of prescription glasses for Blue Shield Officers.
   components:
   - type: ModularHudVisuals
     innateVisuals:
@@ -505,8 +528,8 @@
 - type: entity
   parent: ClothingEyesGlassesCentCommBase
   id: ClothingEyesGlassesCentCommPrescription
-  name: рецептурные очки ЦК
-  description: Набор рецептурных очков для персонала ЦК. Защищает от вспышек и имеет встроенный визор.
+  name: prescription CentComm glasses
+  description: A set of prescription glasses for CentComm personnel with a built-in visor.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Eyes/Glasses/prescriptioncentcomm.rsi

@@ -2,6 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared.CCVar;
 using Content.Shared.Humanoid.Prototypes;
+using Content.Shared.Preferences.Loadouts.Effects;
 using Content.Shared.Random;
 using Robust.Shared.Collections;
 using Robust.Shared.Configuration;
@@ -191,6 +192,39 @@ public sealed partial class RoleLoadout : IEquatable<RoleLoadout>
         foreach (var value in groupRemove)
         {
             SelectedLoadouts.Remove(value);
+        }
+
+        foreach (var group in roleProto.Groups)
+        {
+            if (!protoManager.TryIndex(group, out var groupProto))
+                continue;
+
+            if (!SelectedLoadouts.TryGetValue(group, out var loadouts))
+            {
+                loadouts = new List<Loadout>();
+                SelectedLoadouts[group] = loadouts;
+            }
+
+            foreach (var protoId in groupProto.Loadouts)
+            {
+                if (!protoManager.TryIndex(protoId, out var loadoutProto))
+                    continue;
+
+                if (!loadoutProto.Effects.Any(effect => effect is CKeyLoadoutEffect ckey && ckey.Matches(session)))
+                    continue;
+
+                if (loadouts.Any(loadout => loadout.Prototype == loadoutProto.ID))
+                    continue;
+
+                if (groupProto.MaxLimit > 0 && loadouts.Count >= groupProto.MaxLimit)
+                    break;
+
+                if (!IsValid(profile, session, loadoutProto.ID, collection, out _))
+                    continue;
+
+                loadouts.Add(new Loadout { Prototype = loadoutProto.ID });
+                Apply(loadoutProto);
+            }
         }
     }
 

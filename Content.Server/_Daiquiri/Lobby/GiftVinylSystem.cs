@@ -27,7 +27,7 @@ public sealed partial class GiftVinylSystem : EntitySystem
     {
         var isPresent = HasComp<RandomGiftComponent>(args.Used);
         if (!isPresent &&
-            TryComp<MetaDataComponent>(args.Used, out var meta) &&
+            TryComp(args.Used, out MetaDataComponent? meta) &&
             meta.EntityPrototype is { } proto)
             isPresent = proto.ID.StartsWith("Present", StringComparison.Ordinal);
 

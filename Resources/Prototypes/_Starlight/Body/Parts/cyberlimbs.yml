@@ -36,14 +36,15 @@
         left hand: LeftHandCyber
     - type: RoundstartImplantable
       cost: 1
-    - type: HumanoidEMPCompositeElement
-      effect:
-        stunAmount: 1.0
-        dropItemsFrom:
-        - body_part_slot_left hand
-        damageAmount:
-          types:
-            Shock: 10
+    - type: OrganEmpTarget
+      bodyDamageFactor: 0.4
+      baseDamage:
+        types:
+          Shock: 6
+      thresholds:
+        5:
+          dropItemsFrom:
+          - body_part_slot_left hand
 
 - type: entity
   id: RightArmCyber
@@ -67,14 +68,15 @@
         right hand: RightHandCyber
     - type: RoundstartImplantable
       cost: 1
-    - type: HumanoidEMPCompositeElement
-      effect:
-        stunAmount: 1.0
-        dropItemsFrom:
-        - body_part_slot_right hand
-        damageAmount:
-          types:
-            Shock: 10
+    - type: OrganEmpTarget
+      bodyDamageFactor: 0.4
+      baseDamage:
+        types:
+          Shock: 6
+      thresholds:
+        5:
+          dropItemsFrom:
+          - body_part_slot_right hand
 
 - type: entity
   id: LeftHandCyber
@@ -95,14 +97,15 @@
       state: "l_hand"
     - type: RoundstartImplantable
       cost: 1
-    - type: HumanoidEMPCompositeElement
-      effect:
-        stunAmount: 0.5
-        dropItemsFrom:
-        - body_part_slot_left hand
-        damageAmount:
-          types:
-            Shock: 5
+    - type: OrganEmpTarget
+      bodyDamageFactor: 0.2
+      baseDamage:
+        types:
+          Shock: 3
+      thresholds:
+        5:
+          dropItemsFrom:
+          - body_part_slot_left hand
 
 - type: entity
   id: RightHandCyber
@@ -123,14 +126,15 @@
       state: "r_hand"
     - type: RoundstartImplantable
       cost: 1
-    - type: HumanoidEMPCompositeElement
-      effect:
-        stunAmount: 0.5
-        dropItemsFrom:
-        - body_part_slot_right hand
-        damageAmount:
-          types:
-            Shock: 5
+    - type: OrganEmpTarget
+      bodyDamageFactor: 0.2
+      baseDamage:
+        types:
+          Shock: 3
+      thresholds:
+        5:
+          dropItemsFrom:
+          - body_part_slot_right hand
 
 - type: entity
   id: LeftLegCyberBase
@@ -153,16 +157,18 @@
     - type: WithAttachedBodyParts
       parts:
         left foot: LeftFootCyber
-    - type: HumanoidEMPCompositeElement
-      effect:
-        stunAmount: 1.0
-        knockdownAmount: 1.0
-        slowdownAmount: 1.0
-        walkSpeedModifier: 0.6
-        sprintSpeedModifier: 0.6
-        damageAmount:
-          types:
-            Shock: 10
+    - type: OrganEmpTarget
+      bodyDamageFactor: 0.4
+      baseDamage:
+        types:
+          Shock: 6
+      thresholds:
+        4:
+          slowdownAmount: 1.0
+          walkSpeedModifier: 0.6
+          sprintSpeedModifier: 0.6
+        8:
+          knockdownAmount: 1.0
 
 - type: entity
   id: LeftLegCyber
@@ -182,16 +188,18 @@
   components:
     - type: RoundstartImplantable
       cost: 2
-    - type: HumanoidEMPCompositeElement
-      effect:
-        stunAmount: 1.0
-        knockdownAmount: 1.0
-        slowdownAmount: 1.0
-        walkSpeedModifier: 0.6
-        sprintSpeedModifier: 0.6
-        damageAmount:
-          types:
-            Shock: 5 # Reduced from 10 for budget variant
+    - type: OrganEmpTarget
+      bodyDamageFactor: 0.4
+      baseDamage:
+        types:
+          Shock: 3
+      thresholds:
+        4:
+          slowdownAmount: 1.0
+          walkSpeedModifier: 0.6
+          sprintSpeedModifier: 0.6
+        8:
+          knockdownAmount: 1.0
 
 - type: entity
   id: RightLegCyberBase
@@ -214,16 +222,18 @@
     - type: WithAttachedBodyParts
       parts:
         right foot: RightFootCyber
-    - type: HumanoidEMPCompositeElement
-      effect:
-        stunAmount: 1.0
-        knockdownAmount: 1.0
-        slowdownAmount: 1.0
-        walkSpeedModifier: 0.6
-        sprintSpeedModifier: 0.6
-        damageAmount:
-          types:
-            Shock: 10
+    - type: OrganEmpTarget
+      bodyDamageFactor: 0.4
+      baseDamage:
+        types:
+          Shock: 6
+      thresholds:
+        4:
+          slowdownAmount: 1.0
+          walkSpeedModifier: 0.6
+          sprintSpeedModifier: 0.6
+        8:
+          knockdownAmount: 1.0
 
 - type: entity
   id: RightLegCyber
@@ -243,16 +253,18 @@
   components:
     - type: RoundstartImplantable
       cost: 2
-    - type: HumanoidEMPCompositeElement
-      effect:
-        stunAmount: 1.0
-        knockdownAmount: 1.0
-        slowdownAmount: 1.0
-        walkSpeedModifier: 0.6
-        sprintSpeedModifier: 0.6
-        damageAmount:
-          types:
-            Shock: 5 # Reduced from 10 for budget variant
+    - type: OrganEmpTarget
+      bodyDamageFactor: 0.4
+      baseDamage:
+        types:
+          Shock: 3
+      thresholds:
+        4:
+          slowdownAmount: 1.0
+          walkSpeedModifier: 0.6
+          sprintSpeedModifier: 0.6
+        8:
+          knockdownAmount: 1.0
 
 - type: entity
   id: LeftFootCyber
@@ -273,16 +285,18 @@
       state: "l_foot"
     - type: RoundstartImplantable
       cost: 1
-    - type: HumanoidEMPCompositeElement
-      effect:
-        stunAmount: 0.5
-        knockdownAmount: 0.5
-        slowdownAmount: 0.5
-        walkSpeedModifier: 0.8
-        sprintSpeedModifier: 0.8
-        damageAmount:
-          types:
-            Shock: 5
+    - type: OrganEmpTarget
+      bodyDamageFactor: 0.2
+      baseDamage:
+        types:
+          Shock: 3
+      thresholds:
+        4:
+          slowdownAmount: 0.5
+          walkSpeedModifier: 0.8
+          sprintSpeedModifier: 0.8
+        8:
+          knockdownAmount: 0.5
 
 - type: entity
   id: RightFootCyber
@@ -303,16 +317,18 @@
       state: "r_foot"
     - type: RoundstartImplantable
       cost: 1
-    - type: HumanoidEMPCompositeElement
-      effect:
-        stunAmount: 0.5
-        knockdownAmount: 0.5
-        slowdownAmount: 0.5
-        walkSpeedModifier: 0.8
-        sprintSpeedModifier: 0.8
-        damageAmount:
-          types:
-            Shock: 5
+    - type: OrganEmpTarget
+      bodyDamageFactor: 0.2
+      baseDamage:
+        types:
+          Shock: 3
+      thresholds:
+        4:
+          slowdownAmount: 0.5
+          walkSpeedModifier: 0.8
+          sprintSpeedModifier: 0.8
+        8:
+          knockdownAmount: 0.5
 
 # Speed legs
 - type: entity
@@ -429,14 +445,15 @@
       handWhitelist:
         tags:
           - CyberHandItem
-    - type: HumanoidEMPCompositeElement
-      effect:
-        stunAmount: 1.0
-        dropItemsFrom:
-        - body_part_slot_left hand
-        damageAmount:
-          types:
-            Shock: 15
+    - type: OrganEmpTarget
+      bodyDamageFactor: 0.2
+      baseDamage:
+        types:
+          Shock: 9
+      thresholds:
+        5:
+          dropItemsFrom:
+          - body_part_slot_left hand
 
 - type: entity
   id: RightArmCyberReaper
@@ -459,14 +476,15 @@
     - type: WithAttachedBodyParts
       parts:
         right hand: RightHandCyberReaper
-    - type: HumanoidEMPCompositeElement
-      effect:
-        stunAmount: 1.0
-        dropItemsFrom:
-        - body_part_slot_right hand
-        damageAmount:
-          types:
-            Shock: 15
+    - type: OrganEmpTarget
+      bodyDamageFactor: 0.4
+      baseDamage:
+        types:
+          Shock: 9
+      thresholds:
+        5:
+          dropItemsFrom:
+          - body_part_slot_right hand
 
 - type: entity
   id: RightHandCyberReaper
@@ -532,14 +550,15 @@
     - type: WithAttachedBodyParts
       parts:
         left hand: LeftHandCyberMechwright
-    - type: HumanoidEMPCompositeElement
-      effect:
-        stunAmount: 1.0
-        dropItemsFrom:
-        - body_part_slot_left hand
-        damageAmount:
-          types:
-            Shock: 15
+    - type: OrganEmpTarget
+      bodyDamageFactor: 0.4
+      baseDamage:
+        types:
+          Shock: 9
+      thresholds:
+        5:
+          dropItemsFrom:
+          - body_part_slot_left hand
 
 - type: entity
   id: LeftHandCyberMechwright
@@ -601,14 +620,15 @@
     - type: WithAttachedBodyParts
       parts:
         right hand: RightHandCyberMechwright
-    - type: HumanoidEMPCompositeElement
-      effect:
-        stunAmount: 1.0
-        dropItemsFrom:
-        - body_part_slot_right hand
-        damageAmount:
-          types:
-            Shock: 15
+    - type: OrganEmpTarget
+      bodyDamageFactor: 0.4
+      baseDamage:
+        types:
+          Shock: 9
+      thresholds:
+        5:
+          dropItemsFrom:
+          - body_part_slot_right hand
 
 - type: entity
   id: RightHandCyberMechwright
@@ -792,14 +812,15 @@
     - type: WithAttachedBodyParts
       parts:
         left hand: LeftHandCyberBulwark
-    - type: HumanoidEMPCompositeElement
-      effect:
-        stunAmount: 1.0
-        dropItemsFrom:
-        - body_part_slot_left hand
-        damageAmount:
-          types:
-            Shock: 15
+    - type: OrganEmpTarget
+      bodyDamageFactor: 0.4
+      baseDamage:
+        types:
+          Shock: 9
+      thresholds:
+        5:
+          dropItemsFrom:
+          - body_part_slot_left hand
 
 - type: entity
   id: LeftHandCyberBulwark
@@ -858,14 +879,15 @@
     - type: WithAttachedBodyParts
       parts:
         right hand: RightHandCyberBulwark
-    - type: HumanoidEMPCompositeElement
-      effect:
-        stunAmount: 1.0
-        dropItemsFrom:
-        - body_part_slot_right hand
-        damageAmount:
-          types:
-            Shock: 15
+    - type: OrganEmpTarget
+      bodyDamageFactor: 0.4
+      baseDamage:
+        types:
+          Shock: 9
+      thresholds:
+        5:
+          dropItemsFrom:
+          - body_part_slot_right hand
 
 - type: entity
   id: RightHandCyberBulwark
@@ -924,14 +946,15 @@
     - type: WithAttachedBodyParts
       parts:
         left hand: LeftHandCyberMantisBlade
-    - type: HumanoidEMPCompositeElement
-      effect:
-        stunAmount: 1.0
-        dropItemsFrom:
-        - body_part_slot_left hand
-        damageAmount:
-          types:
-            Shock: 15
+    - type: OrganEmpTarget
+      bodyDamageFactor: 0.4
+      baseDamage:
+        types:
+          Shock: 9
+      thresholds:
+        5:
+          dropItemsFrom:
+          - body_part_slot_left hand
 
 - type: entity
   id: LeftHandCyberMantisBlade
@@ -987,14 +1010,15 @@
     - type: WithAttachedBodyParts
       parts:
         right hand: RightHandCyberMantisBlade
-    - type: HumanoidEMPCompositeElement
-      effect:
-        stunAmount: 1.0
-        dropItemsFrom:
-        - body_part_slot_right hand
-        damageAmount:
-          types:
-            Shock: 15
+    - type: OrganEmpTarget
+      bodyDamageFactor: 0.4
+      baseDamage:
+        types:
+          Shock: 9
+      thresholds:
+        5:
+          dropItemsFrom:
+          - body_part_slot_right hand
 
 - type: entity
   id: RightHandCyberMantisBlade
@@ -1055,14 +1079,15 @@
     - type: Construction
       graph: RipperLeftGraph
       node: left
-    - type: HumanoidEMPCompositeElement
-      effect:
-        stunAmount: 1.0
-        dropItemsFrom:
-        - body_part_slot_left hand
-        damageAmount:
-          types:
-            Shock: 10
+    - type: OrganEmpTarget
+      bodyDamageFactor: 0.4
+      baseDamage:
+        types:
+          Shock: 6
+      thresholds:
+        5:
+          dropItemsFrom:
+          - body_part_slot_left hand
 
 - type: entity
   id: LeftHandCyberRipper
@@ -1130,14 +1155,15 @@
     - type: Construction
       graph: RipperRightGraph
       node: right
-    - type: HumanoidEMPCompositeElement
-      effect:
-        stunAmount: 1.0
-        dropItemsFrom:
-        - body_part_slot_right hand
-        damageAmount:
-          types:
-            Shock: 10
+    - type: OrganEmpTarget
+      bodyDamageFactor: 0.4
+      baseDamage:
+        types:
+          Shock: 6
+      thresholds:
+        5:
+          dropItemsFrom:
+          - body_part_slot_right hand
 
 - type: entity
   id: RightHandCyberRipper
@@ -2280,7 +2306,7 @@
       maxSpeedMod: 1.0
     - type: FootstepModifier
       footstepSoundCollection:
-        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+        path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
 
 - type: entity
   id: RightLegCyberHydraulic
@@ -2306,7 +2332,7 @@
       maxSpeedMod: 1.0
     - type: FootstepModifier
       footstepSoundCollection:
-        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+        path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
 
 # Pilebunker Legs
 - type: entity
@@ -2379,7 +2405,7 @@
       maxDensity: 155
     - type: FootstepModifier
       footstepSoundCollection:
-        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+        path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
         params:
           volume: 0.1
     - type: LimbWithAction
@@ -2433,7 +2459,7 @@
       maxDensity: 155
     - type: FootstepModifier
       footstepSoundCollection:
-        path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
+        path: /Audio/_Starlight/Mechs/sound_mecha_powerloader_step.ogg
         params:
           volume: 0.1
     - type: LimbWithAction

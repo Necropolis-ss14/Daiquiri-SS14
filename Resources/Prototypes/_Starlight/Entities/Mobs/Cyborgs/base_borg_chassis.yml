@@ -3,8 +3,8 @@
 - type: entity
   parent: [BaseXenoSiliconLanguages, BaseBorgChassis]
   id: BaseXenoborgChassisDerelict
-  name: ксеноборг
-  description: Гибрид человека и машины, стремящийся к самовоспроизводству. Этот видал лучшие дни.
+  name: xenoborg
+  description: A man-machine hybrid that aims to replicate itself. This one has seen better days.
   abstract: true
   components:
   - type: NpcFactionMember
@@ -114,7 +114,7 @@
   parent: BaseBorgChassisNotIonStormable
   id: BaseNTNCChassis
   name: NT-NC
-  description: Особое шасси, произведённое NanoTrasen для содействия силам Центкомма в их службе. # SL
+  description: A special chassis produced by NanoTrasen to aid CentComm forces in their duties. # SL
   save: false
   abstract: true
   components:
@@ -193,8 +193,8 @@
 - type: entity
   parent: BaseNTNCChassis
   id: NTNCBorgChassisHAW
-  name: НТ-НК Х.А.У
-  description: Специальное шасси, произведённое NanoTrasen для помощи силам ЦентКом. Х.А.У (опасный штурмовой ходок) оснащён тяжёлым вооружением и специальным конфигуратором доступа для немедленного прохода. # SL
+  name: NT-NC H.A.W
+  description: A special chassis produced by NanoTrasen to aid CentComm forces in their duties. The H.A.W (Hazardous Assault Walker) features heavy armaments and a specialised access configurator designed to grant immediate entry. # SL
   components:
   - type: TextToSpeech
   - type: Sprite

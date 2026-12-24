@@ -1,7 +1,11 @@
 using System;
+using System.Collections.Generic;
 using Content.Shared._Starlight.Playtime;
+using Content.Shared.Preferences;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._Starlight.Abstract.Conditions;
 
@@ -12,10 +16,9 @@ public sealed partial class ServerPlaytimeRequirement : BaseRequirement
     [DataField(required: true)]
     public TimeSpan Time = TimeSpan.Zero;
 
-    public override string GetRequirementDescription()
+    public override bool Check(IEntityManager entManager, ICommonSession? player, IPrototypeManager protoManager,
+        HumanoidCharacterProfile? profile, IReadOnlyDictionary<string, TimeSpan>? playTimes, out FormattedMessage reason)
     {
-        base.GetRequirementDescription();
-
         var hours = (int) Time.TotalHours;
         var lastTwo = hours % 100;
         var lastOne = hours % 10;
@@ -24,13 +27,17 @@ public sealed partial class ServerPlaytimeRequirement : BaseRequirement
             : lastOne >= 2 && lastOne <= 4 && (lastTwo < 12 || lastTwo > 14)
                 ? "часа"
                 : "часов";
-        return Loc.GetString("requirements-server-playtime", ("hours", hours), ("form", form));
-    }
 
-    public override bool Handle(ICommonSession user)
-    {
-        base.Handle(user);
+        reason = FormattedMessage.FromUnformatted(
+            Loc.GetString("requirements-server-playtime", ("hours", hours), ("form", form)));
 
-        return _playtime.GetOverallPlaytime(user) >= Time;
+        if (_playtime is null)
+        {
+            IoCManager.InjectDependencies(this);
+            if (_playtime is null)
+                return false;
+        }
+
+        return player != null && _playtime.GetOverallPlaytime(player) >= Time;
     }
 }

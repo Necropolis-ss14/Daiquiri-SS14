@@ -93,13 +93,25 @@ public sealed partial class ScreenPostProcessOverlay
                 var spriteHandle = new TransformedWorldHandle(handle, matrix, _wetSpriteShaderInst);
                 foreach (var (sprite, position, rotation) in _wetSprites)
                 {
-                    _sprite.RenderSprite(sprite, spriteHandle, eyeRotation, rotation, position);
+                    try
+                    {
+                        _sprite.RenderSprite(sprite, spriteHandle, eyeRotation, rotation, position);
+                    }
+                    catch (Exception e) when (e is IndexOutOfRangeException or ArgumentOutOfRangeException)
+                    {
+                    }
                 }
 
                 var coverHandle = new TransformedWorldHandle(handle, matrix, _wetCoverShaderInst);
                 foreach (var (sprite, position, rotation) in _coverSprites)
                 {
-                    _sprite.RenderSprite(sprite, coverHandle, eyeRotation, rotation, position);
+                    try
+                    {
+                        _sprite.RenderSprite(sprite, coverHandle, eyeRotation, rotation, position);
+                    }
+                    catch (Exception e) when (e is IndexOutOfRangeException or ArgumentOutOfRangeException)
+                    {
+                    }
                 }
             }, Color.Transparent);
 

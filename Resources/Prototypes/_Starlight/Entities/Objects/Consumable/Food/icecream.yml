@@ -58,10 +58,10 @@
       - IceCream
 
 - type: entity
-  name: ванильное мороженое
+  name: vanilla ice cream
   parent: FoodIceCreamBase
   id: FoodVanillaIceCream
-  description: Порция ванильного мороженого, знакомая каждому спейсеру.
+  description: A bowl of vanilla ice cream every spacer knows.
   components:
   - type: FlavorProfile
     flavors:
@@ -100,10 +100,10 @@
         Quantity: 10
 
 - type: entity
-  name: шоколадное мороженое
+  name: chocolate ice cream
   parent: FoodIceCreamBase
   id: FoodChocolateIceCream
-  description: Порция насыщенного шоколада с тёмной шоколадной крошкой и палочкой корицы.
+  description: A bowl of rich chocolate with dark chocolate chips and a cinnamon stick.
   components:
   - type: FlavorProfile
     flavors:
@@ -125,10 +125,10 @@
         Quantity: 10
 
 - type: entity
-  name: клубничное мороженое
+  name: strawberry ice cream
   parent: FoodIceCreamBase
   id: FoodStrawberryIceCream
-  description: Розовое клубничное мороженое с настоящей клубникой!
+  description: Pink strawberry ice cream with real strawberries!
   components:
   - type: FlavorProfile
     flavors:
@@ -148,10 +148,10 @@
         Quantity: 15
 
 - type: entity
-  name: мятно-шоколадное мороженое
+  name: mint chocolate ice cream
   parent: FoodIceCreamBase
   id: FoodMintChocolateIceCream
-  description: Освежающее мятное мороженое с хрустящей шоколадной крошкой.
+  description: Crisp mint ice cream with crunchy chocolate chips.
   components:
   - type: FlavorProfile
     flavors:
@@ -173,10 +173,10 @@
         Quantity: 13
 
 - type: entity
-  name: кофейное мороженое
+  name: coffee ice cream
   parent: FoodIceCreamBase
   id: FoodCoffeeIceCream
-  description: Мороженое со вкусом кофе с парой жареных кофейных зёрен.
+  description: Coffee flavored ice cream with a few toasted coffee beans.
   components:
   - type: FlavorProfile
     flavors:
@@ -198,10 +198,10 @@
         Quantity: 5
 
 - type: entity
-  name: фирменное мороженое «Снежный крем»
+  name: snowcream special ice cream
   parent: FoodIceCreamBase
   id: FoodSnowcreamIceCream
-  description: Ванильное мороженое с вафельным печеньем знакомой формы.
+  description: Vanilla ice cream with wafer cookies in a familiar shape.
   components:
   - type: FlavorProfile
     flavors:
@@ -221,10 +221,10 @@
         Quantity: 15
 
 - type: entity
-  name: щербет
+  name: sherbet ice cream
   parent: FoodIceCreamBase
   id: FoodSherbetIceCream
-  description: Лимон, лайм, апельсин и клубника во фруктово-кислой смеси.
+  description: Lemon, Lime, Orange, and Strawberry in a fruity tangy blend.
   components:
   - type: Tag
     tags:
@@ -248,10 +248,10 @@
         Quantity: 15
 
 - type: entity
-  name: мороженое «Банановый рай»
+  name: banana split ice cream
   parent: FoodIceCreamBase
   id: FoodBananaSplitIceCream
-  description: Святая троица мороженого.
+  description: The holy trio of ice cream.
   components:
   - type: FlavorProfile
     flavors:
@@ -274,10 +274,10 @@
 
 
 - type: entity
-  name: мороженое «Апельсиновый вихрь»
+  name: orange swirl ice cream
   parent: FoodIceCreamBase
   id: FoodOrangeSwirlIceCream
-  description: Ванильное мороженое с апельсиновым щербетом вперемешку.
+  description: Vanilla ice cream with orange sherbet swirled together.
   components:
   - type: Tag
     tags:
@@ -301,10 +301,10 @@
         Quantity: 15
 
 - type: entity
-  name: черничное мороженое
+  name: blueberry ice cream
   parent: FoodIceCreamBase
   id: FoodBlueberryIceCream
-  description: Мороженое с синими ягодами.
+  description: Ice cream mixed with blue berries.
   components:
   - type: FlavorProfile
     flavors:
@@ -324,10 +324,10 @@
         Quantity: 15
 
 - type: entity
-  name: неаполитанское мороженое
+  name: neapolitan ice cream
   parent: FoodIceCreamBase
   id: FoodNeapolitanIceCream
-  description: Ваниль, клубника и шоколад слоями.
+  description: Vanilla, strawberry, and chocolate stacked together.
   components:
   - type: FlavorProfile
     flavors:
@@ -349,10 +349,10 @@
         Quantity: 10
 
 - type: entity
-  name: мороженое с солёной карамелью
+  name: salted caramel ice cream
   parent: FoodIceCreamBase
   id: FoodSaltedCaramelIceCream
-  description: Ваниль с щепоткой соли и карамельной глазурью.
+  description: Vanilla with a small amount of salt and caramel glaze.
   components:
   - type: FlavorProfile
     flavors:
@@ -372,10 +372,10 @@
         Quantity: 15
 
 - type: entity
-  name: мороженое «Каменистая дорога»
+  name: rocky road ice cream
   parent: FoodIceCreamBase
   id: FoodRockyRoadIceCream
-  description: Шоколадное мороженое с маршмеллоу и миндалём.
+  description: Chocolate ice cream with marshmallows and almonds.
   components:
   - type: FlavorProfile
     flavors:
@@ -397,10 +397,10 @@
         Quantity: 10
 
 - type: entity
-  name: мороженое с матчей
+  name: matcha ice cream
   parent: FoodIceCreamBase
   id: FoodMatchaIceCream
-  description: Землистое мороженое с порошком матча.
+  description: Earthy ice cream infused with matcha powder.
   components:
   - type: FlavorProfile
     flavors:
@@ -422,10 +422,10 @@
         Quantity: 5
 
 - type: entity
-  name: фисташковое мороженое
+  name: pistachio ice cream
   parent: FoodIceCreamBase
   id: FoodPistachioIceCream
-  description: Мороженое с фисташками.
+  description: Ice cream infused with pistachios.
   components:
   - type: FlavorProfile
     flavors:
@@ -445,10 +445,10 @@
         Quantity: 15
 
 - type: entity
-  name: мороженое с арахисовой пастой
+  name: peanut butter ice cream
   parent: FoodIceCreamBase
   id: FoodPeanutButterIceCream
-  description: Арахисовая паста с мороженым, чтобы набрать калорий.
+  description: Peanut butter and ice cream together to raise your calories
   components:
   - type: FlavorProfile
     flavors:
@@ -468,10 +468,10 @@
         Quantity: 15
 
 - type: entity
-  name: вишнёвое мороженое
+  name: cherry ice cream
   parent: FoodIceCreamBase
   id: FoodCherryIceCream
-  description: Насыщенное вишнёвое мороженое.
+  description: Rich cherry ice cream.
   components:
   - type: FlavorProfile
     flavors:
@@ -491,10 +491,10 @@
         Quantity: 15
 
 - type: entity
-  name: мороженое с яблоком и корицей
+  name: apple cinnamon ice cream
   parent: FoodIceCreamBase
   id: FoodAppleCinnamonIceCream
-  description: Ванильное мороженое с яблочными дольками и корицей.
+  description: Vanilla ice cream with apple slices and cinnamon toppings.
   components:
   - type: FlavorProfile
     flavors:
@@ -533,10 +533,10 @@
         Quantity: 20
 
 - type: entity
-  name: мороженое с золотым яблоком и корицей
+  name: gold apple cinnamon ice cream
   parent: FoodIceCreamBase
   id: FoodGoldAppleCinnamonIceCream
-  description: Мороженое, излучающее здоровье.
+  description: Ice cream that radiates health.
   components:
   - type: FlavorProfile
     flavors:
@@ -556,10 +556,10 @@
         Quantity: 13
 
 - type: entity
-  name: мороженое со святой дыней
+  name: holy melon ice cream
   parent: FoodIceCreamBase
   id: FoodHolyMelonIceCream
-  description: Сорбет из святой дыни, очищающий душу.
+  description: Holy Melon Sorbet that cleanses your soul.
   components:
   - type: FlavorProfile
     flavors:
@@ -579,10 +579,10 @@
         Quantity: 15
 
 - type: entity
-  name: мороженое «Радужный приход»
+  name: rainbow high ice cream
   parent: FoodIceCreamBase
   id: FoodRainbowHighIceCream
-  description: Это мороженое где-то далеко...
+  description: This ice cream is way out there...
   components:
   - type: FlavorProfile
     flavors:
@@ -604,10 +604,10 @@
         Quantity: 6
 
 - type: entity
-  name: мясное мороженое
+  name: meat ice cream
   parent: FoodIceCreamBase
   id: FoodMeatIceCream
-  description: Сырой стейк Ти-бон с мороженым.
+  description: A raw T-bone steak with ice cream on it.
   components:
   - type: FlavorProfile
     flavors:
@@ -627,10 +627,10 @@
         Quantity: 15
 
 - type: entity
-  name: мороженое «Вех»
+  name: weh ice cream
   parent: FoodIceCreamBase
   id: FoodWehIceCream
-  description: Лаймовое мороженое в форме любимой плюшевой игрушки.
+  description: Lime ice cream in the shape of a beloved plush.
   components:
   - type: Tag
     tags:
@@ -656,10 +656,10 @@
         Quantity: 5
 
 - type: entity
-  name: мороженое с космическим драконом
+  name: space dragon ice cream
   parent: FoodIceCreamBase
   id: FoodSpaceDragonIceCream
-  description: Черничное мороженое с... мясом космического дракона внутри.
+  description: Blueberry ice cream with... space dragon meat in it.
   components:
   - type: FlavorProfile
     flavors:
@@ -681,10 +681,10 @@
         Quantity: 10
 
 - type: entity
-  name: мороженое из шёлковых нитей
+  name: silk thread ice cream
   parent: FoodIceCreamBase
   id: FoodMothSilkIceCream
-  description: Шёлковые нити со вкусом ванильного мороженого для моли.
+  description: Silk threads flavored like vanilla ice cream for moths.
   components:
   - type: FlavorProfile
     flavors:
@@ -706,10 +706,10 @@
         Quantity: 5
 
 - type: entity
-  name: межпространственное мороженое «Наполеон»
+  name: interdimensional napoleon ice cream
   parent: FoodIceCreamBase
   id: FoodDimensionalIceCream
-  description: Мороженое, от которого вы почувствуете иные измерения.
+  description: An ice cream that will make you feel different dimensions.
   components:
   - type: Tag
     tags:
@@ -735,10 +735,10 @@
         Quantity: 6
 
 - type: entity
-  name: омнизиновое мороженое
+  name: omnizine ice cream
   parent: FoodIceCreamBase
   id: FoodOmnizineIceCream
-  description: Невероятно успокаивающее мороженое, заживляющее раны.
+  description: An incredibly soothing ice cream that mends your wounds.
   components:
   - type: FlavorProfile
     flavors:
@@ -760,10 +760,10 @@
         Quantity: 8
 
 - type: entity
-  name: мороженое стервозной девчонки
+  name: mean girl ice cream
   parent: FoodIceCreamBase
   id: FoodMeanGirlIceCream
-  description: Сила стервозных девчонок сияет в этом мороженом.
+  description: The power of mean girls shines in this ice cream.
   components:
   - type: FlavorProfile
     flavors:
@@ -783,10 +783,10 @@
         Quantity: 15
 
 - type: entity
-  name: мороженое «Хью»
+  name: hew ice cream
   parent: FoodIceCreamBase
   id: FoodHewIceCream
-  description: Черничное мороженое в форме милого перевёрнутого веха.
+  description: Blueberry ice cream in the shape of a lovable inverted weh.
   components:
   - type: FlavorProfile
     flavors:
@@ -808,10 +808,10 @@
         Quantity: 5
 
 - type: entity
-  name: мороженое пушистика
+  name: fluffy boy ice cream
   parent: FoodIceCreamBase
   id: FoodFluffyBoyIceCream
-  description: Сила пушистиков сияет в этом мороженом.
+  description: The power of fluffy boys shines in this ice cream.
   components:
   - type: Tag
     tags:
@@ -835,10 +835,10 @@
         Quantity: 15
 
 - type: entity
-  name: мороженое лидера
+  name: leader ice cream
   parent: FoodIceCreamBase
   id: FoodLeaderIceCream
-  description: Сила этого мороженого сияет вместе с тобой.
+  description: The power of this ice cream shines with you.
   components:
   - type: FlavorProfile
     flavors:
@@ -858,10 +858,10 @@
         Quantity: 15
 
 - type: entity
-  name: мороженое «Тесла»
+  name: tesla ice cream
   parent: FoodIceCreamBase
   id: FoodTeslaIceCream
-  description: Мороженое, чтобы добавить искры твоему шагу!
+  description: Ice cream to give you a good zap in your step!
   components:
   - type: FlavorProfile
     flavors:
@@ -883,10 +883,10 @@
         Quantity: 5
 
 - type: entity
-  name: банановое мороженое
+  name: banana ice cream
   parent: FoodIceCreamBase
   id: FoodBananaIceCream
-  description: Мороженое с бананом, от которого ты сойдёшь с бананов.
+  description: Banana infused ice cream to make you go nanners.
   components:
   - type: FlavorProfile
     flavors:
@@ -906,10 +906,10 @@
         Quantity: 15
 
 - type: entity
-  name: клоунское мороженое
+  name: clown ice cream
   parent: FoodIceCreamBase
   id: FoodClownIceCream
-  description: Озорное мороженое в форме станционного клоуна. Гудки included.
+  description: Mischievous ice cream in the shape of the station clown. Honks included.
   components:
   - type: FlavorProfile
     flavors:
@@ -931,10 +931,10 @@
         Quantity: 3
 
 - type: entity
-  name: кокосовое мороженое
+  name: coconut ice cream
   parent: FoodIceCreamBase
   id: FoodCoconutIceCream
-  description: Кокос с мороженым в простом освежающем дуэте.
+  description: Coconut and ice cream mixed in a simple refreshing combo.
   components:
   - type: FlavorProfile
     flavors:
@@ -956,10 +956,10 @@
         Quantity: 5
 
 - type: entity
-  name: мороженое «Иан»
+  name: ian ice cream
   parent: FoodIceCreamBase
   id: FoodIanIceCream
-  description: Апельсиново-ванильное мороженое в форме любимого Иана.
+  description: Orange and vanilla ice cream in the shape of beloved Ian.
   components:
   - type: Tag
     tags:
@@ -983,10 +983,10 @@
         Quantity: 15
 
 - type: entity
-  name: мороженое НаноТрейзен
+  name: NanoTrasen ice cream
   parent: FoodIceCreamBase
   id: FoodNTIceCream
-  description: Насыщенная черника с маршмеллоу во славу любимого космического работодателя!
+  description: Rich blueberry and marshmallows to showcase your favorite space employer!
   components:
   - type: FlavorProfile
     flavors:
@@ -1006,10 +1006,10 @@
         Quantity: 15
 
 - type: entity
-  name: мороженое морпехов НаноТрейзен
+  name: NanoTrasen marine ice cream
   parent: FoodIceCreamBase
   id: FoodNTMarineIceCream
-  description: Спонсорские черника с лаймом, чтобы завербовать твои вкусовые сосочки.
+  description: Sponsored blueberry and lime ice cream to enlist your taste buds.
   components:
   - type: Tag
     tags:
@@ -1033,10 +1033,10 @@
         Quantity: 15
 
 - type: entity
-  name: ананасовое мороженое
+  name: pineapple ice cream
   parent: FoodIceCreamBase
   id: FoodPineappleIceCream
-  description: Стаканчик тропического ананасового мороженого.
+  description: A cup of tropical pineapple ice cream not under the sea.
   components:
   - type: FlavorProfile
     flavors:
@@ -1056,10 +1056,10 @@
         Quantity: 15
 
 - type: entity
-  name: мороженое «Восходящее солнце»
+  name: rising sun ice cream
   parent: FoodIceCreamBase
   id: FoodRisingSunIceCream
-  description: Малина, апельсин и лимон вместе — предельно кислое мороженое.
+  description: Raspberry, orange, and lemon mixed together to make the ultimate tart ice cream.
   components:
   - type: Tag
     tags:
@@ -1083,10 +1083,10 @@
         Quantity: 15
 
 - type: entity
-  name: мороженое «Рудная порода»
+  name: rocky ore ice cream
   parent: FoodIceCreamBase
   id: FoodRockyOreIceCream
-  description: Любимое вишнёвое мороженое шахтёров с кучей печенья в форме руды — есть что покопать.
+  description: Mining's favorite cherry ice cream with plenty of ore shaped cookies to dig into.
   components:
   - type: FlavorProfile
     flavors:
@@ -1106,10 +1106,10 @@
         Quantity: 15
 
 - type: entity
-  name: мороженое-дубинка
+  name: stun baton ice cream
   parent: FoodIceCreamBase
   id: FoodStunBatonIceCream
-  description: Оранжевое мороженое в форме дубинки. Теперь дубинкой можно и по-хорошему!
+  description: An orange ice cream fashioned in the shape of a stun baton. Now you can harm baton with ice cream!
   components:
   - type: Tag
     tags:
@@ -1140,10 +1140,10 @@
         Quantity: 15
 
 - type: entity
-  name: мороженое «Синдиленд»
+  name: syndie-land ice cream
   parent: FoodIceCreamBase
   id: FoodSyndieLandIceCream
-  description: Вишня с лаймом в форме любимых героев под-войн.
+  description: Cherry and lime ice cream in the shape of your favorite pod war protagonists.
   components:
   - type: Tag
     tags:
@@ -1167,10 +1167,10 @@
         Quantity: 15
 
 - type: entity
-  name: мороженое тирамису
+  name: tiramisu ice cream
   parent: FoodIceCreamBase
   id: FoodTiramisuIceCream
-  description: Кофе, шоколад и корица в мороженом без горелки.
+  description: Coffee, chocolate, and cinnamon in an ice cream without the blow torch.
   components:
   - type: FlavorProfile
     flavors:
@@ -1192,10 +1192,10 @@
         Quantity: 5
 
 - type: entity
-  name: урановое мороженое
+  name: uranium ice cream
   parent: FoodIceCreamBase
   id: FoodUraniumIceCream
-  description: Счётчик Гейгера к этому радиоактивному мороженому не прилагается.
+  description: Geiger counter not included for this radioactive ice cream.
   components:
   - type: FlavorProfile
     flavors:
@@ -1217,10 +1217,10 @@
         Quantity: 5
 
 - type: entity
-  name: мороженое воксов
+  name: vox ice cream
   parent: FoodIceCreamBase
   id: FoodVoxIceCream
-  description: Холодное лакомство для птиц покрупнее. Пахнет странновато, но дайте его воксу — и он с радостью откусит разок-другой... или всё целиком.
+  description: A cold treat for a bit larger than other birds. It smells a bit odd, but give it to a Vox and they'll be glad to give it a bite or two... or all of it.
   components:
   - type: FlavorProfile
     flavors:
