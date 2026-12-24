@@ -343,8 +343,8 @@
 - type: entity
   parent: ClothingHeadBase
   id: ClothingHeadHelmetAtmosian
-  name: atmosian helmet
-  description: An atmos fire helmet bolstered with metal hydrogen.
+  name: атмос-шлем
+  description: Пожарный атмос-шлем, усиленный металлическим водородом.
   components:
   - type: Sprite
     sprite: _Starlight/Clothing/Head/Helmets/atmosian_helmet.rsi

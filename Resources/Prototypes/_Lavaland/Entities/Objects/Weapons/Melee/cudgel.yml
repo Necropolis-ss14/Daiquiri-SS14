@@ -3,7 +3,7 @@
   name: base cudgel
   parent: [ BaseItem, BaseMinorContraband ]
   id: WeaponCudgelBase
-  description: A piece of wood sharpened for easier grip. A primitive hunters favorite, perfect for barbaric destruction!
+  description: Кусок дерева, заострённый для более удобного хвата. Любимое орудие первобытного охотника, идеальна для варварского разрушения!
   components:
   - type: MeleeWeapon
     animationRotation: -135
@@ -29,7 +29,7 @@
   - type: UndetectableContraband
 
 - type: entity
-  name: wood cudgel
+  name: деревянная дубина
   parent: WeaponCudgelBase
   id: WeaponCudgelWood
   components:
@@ -60,7 +60,7 @@
     node: cudgel
 
 - type: entity
-  name: ashwood cudgel
+  name: дубинка из пепельного дерева
   parent: WeaponCudgelBase
   id: WeaponCudgelAshwood
   components:

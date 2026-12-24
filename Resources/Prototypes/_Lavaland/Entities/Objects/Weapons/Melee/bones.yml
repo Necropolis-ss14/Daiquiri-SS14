@@ -1,8 +1,8 @@
 - type: entity
-  name: bone axe
+  name: костяной топор
   parent: [ BaseItem, BaseMajorContraband ]
   id: WeaponBoneAxe
-  description: An axe made of bones. A primitive hunters favorite... probably.
+  description: Топор из костей. Любимое оружие первобытных охотников... наверное.
   components:
   - type: Sprite
     sprite: _Lavaland/Objects/Weapons/Melee/bone_axe.rsi

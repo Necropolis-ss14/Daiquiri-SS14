@@ -59,7 +59,7 @@
 - type: entity
   parent: MaterialBase
   id: MaterialAshwoodStick
-  name: ashwood stick
+  name: палка пепельного дерева
   suffix: Full
   components:
   - type: Material
@@ -120,7 +120,7 @@
 - type: entity
   parent: MaterialBase
   id: MaterialWoodStick
-  name: wood stick
+  name: деревянная палка
   suffix: Full
   components:
   - type: Material
