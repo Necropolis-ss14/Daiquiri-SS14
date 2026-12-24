@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
@@ -20,7 +21,14 @@ public abstract partial class SharedBiomeSystem : EntitySystem
     [Dependency] private TileSystem _tile = default!;
     [Dependency] private SharedMapSystem _map = default!;
 
-    protected const byte ChunkSize = 8;
+    public const byte ChunkSize = 8;
+
+    private readonly ConcurrentDictionary<(FastNoiseLite, int), FastNoiseLite> _noiseCache = new();
+
+    protected void ClearNoiseCache()
+    {
+        _noiseCache.Clear();
+    }
 
     private T Pick<T>(List<T> collection, float value)
     {
@@ -411,11 +419,15 @@ public abstract partial class SharedBiomeSystem : EntitySystem
 
     private FastNoiseLite GetNoise(FastNoiseLite seedNoise, int seed)
     {
+        if (_noiseCache.TryGetValue((seedNoise, seed), out var cached))
+            return cached;
+
         var noiseCopy = new FastNoiseLite();
         _serManager.CopyTo(seedNoise, ref noiseCopy, notNullableOverride: true);
         noiseCopy.SetSeed(noiseCopy.GetSeed() + seed);
         // Ensure re-calculate is run.
         noiseCopy.SetFractalOctaves(noiseCopy.GetFractalOctaves());
+        _noiseCache[(seedNoise, seed)] = noiseCopy;
         return noiseCopy;
     }
 

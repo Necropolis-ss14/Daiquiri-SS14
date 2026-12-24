@@ -42,3 +42,4 @@ research-technology-bluespace-manipulation = Манипуляции с блюс�
 research-technology-darkbreacher = Тёмный прорыватель
 
 research-technology-basic-xenobiology = Базовая ксенобиология
+research-technology-gene-engineering = Генная инженерия

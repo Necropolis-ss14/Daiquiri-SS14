@@ -1,0 +1,608 @@
+# миньоны босса: грейтайдеры
+
+- type: entity
+  parent: BaseMobHuman
+  id: MobGreytiderThug
+  name: грейтайдер
+  description: Один из многих...
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: NoSlip
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: Loadout
+    prototypes:
+    - GreytiderThugGear
+  - type: InputMover
+  - type: MobMover
+  - type: HTN
+    rootTask:
+      task: SimpleHumanoidHostileCompound
+    blackboard:
+      NavInteract: !type:Bool
+        true
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      100: Dead
+
+- type: startingGear
+  id: GreytiderThugGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorGrey
+    shoes: ClothingShoesBootsWork
+    head: ClothingHeadHatWelding
+  inhand:
+  - ToolboxEmergency
+
+- type: entity
+  parent: BaseMobHuman
+  id: MobGreytiderKnight
+  name: сварщик тайдеров
+  description:
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: NoSlip
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: Loadout
+    prototypes:
+    - GreytiderKnightGear
+  - type: InputMover
+  - type: MobMover
+  - type: HTN
+    rootTask:
+      task: SimpleHumanoidHostileCompound
+    blackboard:
+      NavInteract: !type:Bool
+        true
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      150: Dead
+
+- type: entity
+  parent: SwordFlaming
+  id: SwordFlamingActivated
+  suffix: Activated
+  components:
+  - type: ItemToggle
+    activated: true
+  - type: SolutionRegeneration
+    solution: Welder
+    generated:
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 10
+
+- type: startingGear
+  id: GreytiderKnightGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitAncient
+    outerClothing: ClothingOuterArmorForged
+    head: ClothingHeadHelmetForged
+    neck: ClothingNeckMantle
+    shoes: ClothingShoesBootsJack
+    mask: ClothingMaskWeldingGas
+    eyes: ClothingEyesWeldingGoggles
+  inhand:
+    - SwordFlamingActivated # правая
+    - ForgedShieldBuckler # левая
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobGreytiderKnight
+  name: спавнер сварщика тайдеров
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+  - type: ConditionalSpawner
+    prototypes:
+    - MobGreytiderKnight
+
+- type: humanoidProfile
+  id: GreytiderDarkBeardProfile
+  profile:
+    species: Human
+    sex: Male
+    gender: Male
+    appearance:
+      skinColor: "#362216"
+      eyeColor: "#3b2314"
+      markings:
+      - markingId: HumanFacialHairLongbeard
+        markingColors:
+        - "#1f1c1a"
+
+- type: entity
+  parent: BaseMobHuman
+  id: MobGreytiderBomber
+  name: тайдер-подрывник
+  description: Безумный ассистент, с его рук капает топливо, а тело обмотано проводами.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: NoSlip
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: Loadout
+    prototypes:
+    - GreytiderBomberGear
+  - type: HumanoidAppearance
+    initial: GreytiderDarkBeardProfile
+  - type: InputMover
+  - type: MobMover
+  - type: HTN
+    rootTask:
+      task: SimpleHumanoidHostileCompound
+    blackboard:
+      NavInteract: !type:Bool
+        true
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.0
+    baseSprintSpeed: 5.2
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      70: Critical
+      90: Dead
+  - type: TriggerOnMobstateChange
+    mobState:
+    - Critical
+    - Dead
+  - type: TimerTrigger
+    delay: 1.5
+    beepInterval: 0.3
+    beepSound:
+      path: /Audio/Effects/beep1.ogg
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 60
+    intensitySlope: 5
+    maxIntensity: 15
+    canCreateVacuum: false
+
+- type: startingGear
+  id: GreytiderBomberGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorGrey
+    outerClothing: ClothingOuterArmorSovietPlate
+    head: ClothingHeadHatWeldingMaskFlame
+    neck: ClothingNeckExplosiveCollar
+    mask: ClothingMaskBandSkull
+    eyes: ClothingEyesWeldingGoggles
+    gloves: ClothingHandsGlovesColorYellow
+    shoes: ClothingShoesBootsWork
+    belt: ClothingBeltMilitaryWebbingERT
+  inhand:
+    - PlushieNuke
+    - Molotov
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobGreytiderBomber
+  name: спавнер тайдера-подрывника
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+  - type: ConditionalSpawner
+    prototypes:
+    - MobGreytiderBomber
+
+- type: entity
+  parent: fuelsworddouble
+  id: FuelSwordDoubleActivated
+  suffix: Activated
+  components:
+  - type: ItemToggle
+    activated: true
+  - type: SolutionRegeneration
+    solution: Welder
+    generated:
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 10
+
+- type: entity
+  parent: BaseMobHuman
+  id: MobGreytiderJedi
+  name: серый джедай
+  description: Слепой мастер сварки и пламени.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: NoSlip
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: Loadout
+    prototypes:
+    - GreytiderJediGear
+  - type: InputMover
+  - type: MobMover
+  - type: HTN
+    rootTask:
+      task: SimpleHumanoidHostileCompound
+    blackboard:
+      NavInteract: !type:Bool
+        true
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.2
+    baseSprintSpeed: 7
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      200: Dead
+
+- type: startingGear
+  id: GreytiderJediGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitHoSBlack
+    outerClothing: ClothingOuterCoatSuspiciousTiderTrenchcoat
+    head: ClothingHeadHatHoodVoidCloak
+    neck: ClothingNeckMantleUnidentified
+    mask: ClothingMaskMuzzle
+    eyes: ClothingEyesBlindfold
+    gloves: ClothingHandsGlovesCombat
+    shoes: ClothingShoesBootsJack
+  inhand:
+    - FuelSwordDoubleActivated
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobGreytiderJedi
+  name: спавнер серого джедая
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+  - type: ConditionalSpawner
+    prototypes:
+    - MobGreytiderJedi
+
+- type: entity
+  parent: ChainsawSword
+  id: GreytiderChainsawSword
+  name: цепной меч тайдера
+  description: Самодельный одноручный цепной меч с выкрученными до предела оборотами.
+  components:
+  - type: MeleeWeapon
+    attackRate: 4
+    autoAttack: true
+    angle: 60
+    damage:
+      types:
+        Holy: 0
+        Slash: 6
+        Blunt: 2
+        Structural: 8
+
+- type: entity
+  parent: ClothingUniformJumpsuitRoboticist
+  id: ClothingUniformJumpsuitRoboticistRolled
+  suffix: Rolled
+  components:
+  - type: Foldable
+    folded: true
+
+- type: entity
+  parent: BaseMobHuman
+  id: MobGreytiderBerserker
+  name: тайдер-берсерк
+  description: Убивать так весело!
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: NoSlip
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: Loadout
+    prototypes:
+    - GreytiderBerserkerGear
+  - type: InputMover
+  - type: MobMover
+  - type: HTN
+    rootTask:
+      task: SimpleHumanoidHostileCompound
+    blackboard:
+      NavInteract: !type:Bool
+        true
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.5
+    baseSprintSpeed: 5.6
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      70: 1.15
+      140: 1.30
+      200: 1.45
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      240: Critical
+      310: Dead
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    - Critical
+    damageCap: 300
+    damage:
+      types:
+        Blunt: -1.5
+        Slash: -1.5
+        Piercing: -1.5
+        Heat: -1.0
+
+- type: startingGear
+  id: GreytiderBerserkerGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitRoboticistRolled
+    outerClothing: ClothingOuterVestTank
+    head: ClothingHeadPropellerHat
+    mask: ClothingMaskJoy
+    gloves: ClothingHandsGlovesCombat
+    shoes: ClothingShoesBootsJack
+  inhand:
+    - GreytiderChainsawSword
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobGreytiderBerserker
+  name: спавнер тайдера-берсерка
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+  - type: ConditionalSpawner
+    prototypes:
+    - MobGreytiderBerserker
+
+- type: entity
+  parent: Spear
+  id: GreytiderToxicSpear
+  name: копьё мусорного алхимика
+  description: Самодельное копьё, с наконечника которого капает переливающаяся всеми цветами радуги химическая дрянь.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      melee:
+        maxVol: 24
+        reagents:
+        - ReagentId: TearGas
+          Quantity: 8
+        - ReagentId: Licoxide
+          Quantity: 8
+        - ReagentId: ChloralHydrate
+          Quantity: 8
+  - type: MeleeChemicalInjector
+    solution: melee
+    transferAmount: 6
+  - type: SolutionRegeneration
+    solution: melee
+    generated:
+      reagents:
+      - ReagentId: TearGas
+        Quantity: 2
+      - ReagentId: Licoxide
+        Quantity: 2
+      - ReagentId: ChloralHydrate
+        Quantity: 2
+
+- type: entity
+  parent: BaseMobHuman
+  id: MobGreytiderChemist
+  name: тайдер-химик
+  description: В его глаза видна радуга... Как мило
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: NoSlip
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: Loadout
+    prototypes:
+    - GreytiderChemistGear
+  - type: InputMover
+  - type: MobMover
+  - type: HTN
+    rootTask:
+      task: SimpleHumanoidHostileCompound
+    blackboard:
+      NavInteract: !type:Bool
+        true
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.1
+    baseSprintSpeed: 5.0
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      110: Dead
+
+- type: startingGear
+  id: GreytiderChemistGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitChemistry
+    outerClothing: ClothingOuterCoatLabSeniorChemistLongOpened
+    mask: ClothingMaskGasHalf
+    eyes: ClothingEyesGlassesJensenChemical
+    gloves: ClothingHandsGlovesColorYellow
+    shoes: ClothingShoesGaloshes
+  inhand:
+    - GreytiderToxicSpear
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobGreytiderChemist
+  name: спавнер тайдера-химика
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+  - type: ConditionalSpawner
+    prototypes:
+    - MobGreytiderChemist
+    
+- type: damageModifierSet
+  id: GreytiderPyroImmune
+  coefficients:
+    Heat: 0.0
+
+- type: damageModifierSet
+  id: GreytiderBucketImmune
+  coefficients:
+    Blunt: 0.0
+    Slash: 0.0
+    Piercing: 0.0
+    Heat: 0.0
+    Shock: 0.0
+    Structural: 0.0
+
+- type: entity
+  parent: Bucket
+  id: GreytiderNapalmBucket
+  name: ведро с огненной смесью
+  description: Проржавевшее, но намертво проваренное металлическое ведро, до краёв наполненное шипящей смесью термита и флогистона.
+  components:
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: GreytiderBucketImmune
+  - type: Destructible
+    thresholds: [] # Полностью отключает пороги поломки и уничтожения от родителя
+  - type: SolutionContainerManager
+    solutions:
+      bucket:
+        maxVol: 60
+        reagents:
+        - ReagentId: Thermite
+          Quantity: 30
+        - ReagentId: Phlogiston
+          Quantity: 30
+  - type: Spillable
+    solution: bucket
+    spillWillingly: true
+    spillWhenThrown: true
+  - type: MeleeWeapon
+    attackRate: 1.2
+    damage:
+      types:
+        Blunt: 5
+  - type: SolutionRegeneration
+    solution: bucket
+    generated:
+      reagents:
+      - ReagentId: Thermite
+        Quantity: 5
+      - ReagentId: Phlogiston
+        Quantity: 5
+
+- type: entity
+  parent: BaseMobHuman
+  id: MobGreytiderPyro
+  name: тайдер-поджигатель
+  description: Безумный пироман в огнеупорном костюме. Вместо крови по его венам течёт чистый напалм.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: NoSlip
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: Loadout
+    prototypes:
+    - GreytiderPyroGear
+  - type: Bloodstream
+    bloodMaxVolume: 1000
+    bloodRefreshAmount: 25
+    bleedPuddleThreshold: 1
+    bloodlossDamage:
+      types:
+        Bloodloss: 0
+    bloodlossHealDamage:
+      types:
+        Bloodloss: -10
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Napalm
+        Quantity: 1000
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: GreytiderPyroImmune
+  - type: Flammable
+    fireSpread: true
+    canResistFire: true
+    damage:
+      types:
+        Heat: 0
+  - type: Temperature
+    heatDamageThreshold: 99999
+    coldDamageThreshold: 0
+  - type: TriggerOnMobstateChange
+    mobState:
+    - Dead
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: FireBomb
+    totalIntensity: 30
+    intensitySlope: 5
+    maxIntensity: 8
+    canCreateVacuum: false
+  - type: InputMover
+  - type: MobMover
+  - type: HTN
+    rootTask:
+      task: SimpleHumanoidHostileCompound
+    blackboard:
+      NavInteract: !type:Bool
+        true
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.1
+    baseSprintSpeed: 5.1
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      130: Dead
+
+- type: entity
+  parent: ClothingOuterCoatLeatherJacketFiery
+  id: ClothingOuterCoatLeatherJacketFieryGreytiderPyro
+  name: пропитанная огнеупорная кожанка тайдера
+  description: Огненная кожаная куртка, пропитанная термостойкой мастикой. Не горит даже в эпицентре пожара.
+  components:
+  - type: FireProtection
+    reduction: 1.0
+  - type: TemperatureProtection
+    heatingCoefficient: 0.0
+    coolingCoefficient: 0.1
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.95
+        Heat: 0.0
+
+- type: startingGear
+  id: GreytiderPyroGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitEngineeringHazard
+    outerClothing: ClothingOuterCoatLeatherJacketFieryGreytiderPyro
+    head: ClothingHeadHatWeldingMaskFlame
+    mask: ClothingMaskGas
+    gloves: ClothingHandsGlovesColorYellow
+    shoes: SlickShoes
+  inhand:
+    - GreytiderNapalmBucket
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobGreytiderPyro
+  name: спавнер тайдера-поджигателя
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+  - type: ConditionalSpawner
+    prototypes:
+    - MobGreytiderPyro

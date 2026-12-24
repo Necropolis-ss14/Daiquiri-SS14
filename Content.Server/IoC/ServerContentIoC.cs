@@ -119,6 +119,7 @@ internal static class ServerContentIoC
         // nulllink start
         deps.Register<IActorRouter, ActorRouter>();
         deps.Register<Content.Server._Daiquiri.CartridgeLoader.Cartridges.BookLibraryManager>();
+        deps.Register<Content.Server._Daiquiri.CartridgeLoader.Cartridges.NTTimesManager>();
         deps.Register<NullLinkPlayerManager>();
         deps.Register<INullLinkPlayerManager, NullLinkPlayerManager>();
                 deps.Register<INullLinkPlayTimeManager, NullLinkPlayTimeManager>();

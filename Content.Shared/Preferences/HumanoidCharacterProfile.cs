@@ -710,7 +710,14 @@ namespace Content.Shared.Preferences
                 flavortext = FormattedMessage.RemoveMarkupOrThrow(FlavorText);
             }
 
-            var appearance = HumanoidCharacterAppearance.EnsureValid(Appearance, Species, Sex);
+// Starlight block start
+            var traits = GetValidTraits(TraitPreferences, prototypeManager);
+            var appearance = HumanoidCharacterAppearance.EnsureValid(
+                Appearance,
+                Species,
+                Sex,
+                traits.Select(trait => trait.Id).ToHashSet());
+// starlight block end
 
             var spawnPriority = SpawnPriority switch
             {
@@ -728,10 +735,6 @@ namespace Content.Shared.Preferences
                 .Where(id => prototypeManager.TryIndex(id, out var antag) && antag.SetPreference)
                 .ToList();
 
-            var traits = TraitPreferences
-                         .Where(prototypeManager.HasIndex)
-                         .ToList();
-
             Name = name;
             CustomSpecieName = customspeciename; // Starlight
             FlavorText = flavortext;
@@ -747,7 +750,7 @@ namespace Content.Shared.Preferences
             _antagPreferences.UnionWith(antags);
 
             _traitPreferences.Clear();
-            _traitPreferences.UnionWith(GetValidTraits(traits, prototypeManager));
+            _traitPreferences.UnionWith(traits);
 
             // Checks prototypes exist for all loadouts and dump / set to default if not.
             var toRemove = new ValueList<string>();

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Robust.Client.Graphics;
+using System.Numerics;
 
 namespace Content.Client._Daiquiri.Harpy.Flight.Components;
 
@@ -29,13 +29,8 @@ public sealed partial class FlightVisualsComponent : Component
     ///     Are we animating layers or the entire sprite?
     /// </summary>
     public bool AnimateLayer = false;
-    public int? TargetLayer;
+    public string? TargetLayer;
 
     [DataField]
     public string AnimationKey = "default";
-
-    [ViewVariables(VVAccess.ReadWrite)]
-    public ShaderInstance Shader = default!;
-
-
 }

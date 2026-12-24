@@ -18,6 +18,7 @@ public sealed partial class MarqueeLabel : Label
     private string _fullText = string.Empty;
     private int _offset;
     private bool _running;
+    private int _generation;
     private Content.Client.Audio.ContentAudioSystem? _audio;
 
     private bool AnimPaused()
@@ -51,29 +52,34 @@ public sealed partial class MarqueeLabel : Label
     {
         base.EnteredTree();
         _running = true;
-        Tick();
+        var generation = ++_generation;
+        UpdateScroll();
+        Timer.Spawn(ScrollMs, () => Tick(generation));
     }
 
     protected override void ExitedTree()
     {
         base.ExitedTree();
         _running = false;
+        _generation++;
     }
 
-    private void Tick()
+    private void Tick(int generation)
     {
-        if (!_running)
+        if (!_running || generation != _generation || Disposed)
             return;
         if (!AnimPaused())
             UpdateScroll();
-        Timer.Spawn(ScrollMs, Tick);
+        Timer.Spawn(ScrollMs, () => Tick(generation));
     }
 
     private void UpdateScroll()
     {
         if (string.IsNullOrEmpty(_fullText))
         {
-            Text = _fullText;
+            if (Text != _fullText)
+                Text = _fullText;
+            _offset = 0;
             return;
         }
 

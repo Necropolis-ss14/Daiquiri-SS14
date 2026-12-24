@@ -48,8 +48,17 @@ public sealed partial class GoogolplexUi : UIFragment
             case ColdBerriesUiState coldBerriesState:
                 _fragment.OnColdBerriesStateReceived(coldBerriesState);
                 break;
+            case CasinoUiState casinoState:
+                _fragment.OnCasinoStateReceived(casinoState);
+                break;
             case SnakeUiState snakeState:
                 _fragment.OnSnakeStateReceived(snakeState);
+                break;
+            case BookWriterUiState bookState:
+                _fragment.OnBookWriterStateReceived(bookState);
+                break;
+            case NTTimesUiState ntTimesState:
+                _fragment.OnNTTimesStateReceived(ntTimesState);
                 break;
         }
     }

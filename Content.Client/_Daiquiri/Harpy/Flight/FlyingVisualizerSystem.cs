@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using System.Numerics;
 using Content.Client._Daiquiri.Harpy.Flight.Components;
 using Robust.Client.GameObjects;
-using Robust.Client.Graphics;
-using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 
 namespace Content.Client._Daiquiri.Harpy.Flight;
 
@@ -12,53 +12,75 @@ namespace Content.Client._Daiquiri.Harpy.Flight;
 /// </summary>
 public sealed partial class FlyingVisualizerSystem : EntitySystem
 {
-    [Dependency] private IPrototypeManager _protoMan = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private IGameTiming _timing = default!;
+
+    private const float LayerOffsetScale = 16f;
+
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<FlightVisualsComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<FlightVisualsComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<FlightVisualsComponent, BeforePostShaderRenderEvent>(OnBeforeShaderPost);
-    }
-
-    private void OnStartup(EntityUid uid, FlightVisualsComponent comp, ComponentStartup args)
-    {
-        comp.Shader = _protoMan.Index<ShaderPrototype>(comp.AnimationKey).InstanceUnique();
-        AddShader(uid, comp.Shader, comp.AnimateLayer, comp.TargetLayer);
-        SetValues(comp, comp.Speed, comp.Offset, comp.Multiplier);
     }
 
     private void OnShutdown(EntityUid uid, FlightVisualsComponent comp, ComponentShutdown args)
     {
-        AddShader(uid, null, comp.AnimateLayer, comp.TargetLayer);
-    }
-
-    private void AddShader(Entity<SpriteComponent?> entity, ShaderInstance? shader, bool animateLayer, int? layer)
-    {
-        if (!Resolve(entity, ref entity.Comp, false))
+        if (!comp.AnimateLayer || string.IsNullOrEmpty(comp.TargetLayer) || !TryComp<SpriteComponent>(uid, out var sprite))
             return;
 
-        //entity.Comp.PostShader = shader;
-
-        if (animateLayer && layer is not null)
-            entity.Comp.LayerSetShader(layer.Value, shader);
-
-        //entity.Comp.GetScreenTexture = shader is not null;
-        entity.Comp.RaiseShaderEvent = shader is not null;
+        for (var i = 0; i < sprite.LayerData.Count; i++)
+        {
+            if (MatchesLayer(sprite.LayerData[i], comp.TargetLayer))
+                _sprite.LayerSetOffset((uid, sprite), i, Vector2.Zero);
+        }
     }
 
-    /// <summary>
-    ///     This function can be used to modify the shader's values while its running.
-    /// </summary>
-    private void OnBeforeShaderPost(EntityUid uid, FlightVisualsComponent comp, ref BeforePostShaderRenderEvent args)
+    public override void Update(float frameTime)
     {
-        SetValues(comp, comp.Speed, comp.Offset, comp.Multiplier);
+        base.Update(frameTime);
+
+        var query = EntityQueryEnumerator<FlightVisualsComponent, SpriteComponent>();
+        while (query.MoveNext(out var uid, out var comp, out var sprite))
+        {
+            if (!comp.AnimateLayer || string.IsNullOrEmpty(comp.TargetLayer))
+                continue;
+
+            var verticalOffset = (MathF.Sin((float)_timing.CurTime.TotalSeconds * comp.Speed) + comp.Offset)
+                * comp.Multiplier * LayerOffsetScale;
+
+            for (var i = 0; i < sprite.LayerData.Count; i++)
+            {
+                if (!MatchesLayer(sprite.LayerData[i], comp.TargetLayer))
+                    continue;
+
+                _sprite.LayerSetOffset((uid, sprite), i, new Vector2(0f, verticalOffset));
+            }
+        }
     }
 
-    private void SetValues(FlightVisualsComponent comp, float speed, float offset, float multiplier)
+    private static bool MatchesLayer(ISpriteLayer layer, string targetLayer)
     {
-        comp.Shader.SetParameter("Speed", speed);
-        comp.Shader.SetParameter("Offset", offset);
-        comp.Shader.SetParameter("Multiplier", multiplier);
+        var rsi = layer.ActualRsi;
+        if (rsi == null)
+            return false;
+
+        return PathMatches(rsi.Path.ToString(), targetLayer);
+    }
+
+    private static bool PathMatches(string layerPath, string targetLayer)
+    {
+        layerPath = layerPath.Replace('\\', '/').TrimStart('/');
+        targetLayer = targetLayer.Replace('\\', '/').TrimStart('/');
+
+        if (layerPath.Equals(targetLayer, StringComparison.OrdinalIgnoreCase))
+            return true;
+
+        const string textures = "Textures/";
+        if (layerPath.StartsWith(textures, StringComparison.OrdinalIgnoreCase))
+            layerPath = layerPath[textures.Length..];
+        if (targetLayer.StartsWith(textures, StringComparison.OrdinalIgnoreCase))
+            targetLayer = targetLayer[textures.Length..];
+
+        return layerPath.Equals(targetLayer, StringComparison.OrdinalIgnoreCase);
     }
 }

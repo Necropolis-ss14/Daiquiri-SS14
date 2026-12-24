@@ -67,7 +67,8 @@ public sealed partial class ContentAudioSystem : SharedContentAudioSystem
     private void OnRoundCleanup(RoundRestartCleanupEvent ev)
     {
         SilenceAudio();
-        SetPostRoundPlaylist();
+        _lobbyPlaylist = ShuffleLobbyPlaylist();
+        RaiseNetworkEvent(new LobbyPlaylistChangedEvent(_lobbyPlaylist, false));
     }
 
     private void OnProtoReload(PrototypesReloadedEventArgs obj)

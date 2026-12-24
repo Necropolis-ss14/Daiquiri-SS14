@@ -14,7 +14,7 @@
     <!--  Left side  -->
     <BoxContainer Margin="8" HorizontalExpand="True" Orientation="Vertical" SeparationOverride="8">
         <!--  Name and profile actions, one row  -->
-        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+        <BoxContainer Name="NameRow" Orientation="Horizontal" SeparationOverride="4">
             <Label Text="{Loc 'humanoid-profile-editor-name-label'}" VAlign="Center" />
             <LineEdit Name="NameEdit" HorizontalExpand="True" MinWidth="140" />
             <Button Name="NameRandomize" Text="{Loc 'humanoid-profile-editor-name-random-button'}" />
@@ -47,7 +47,7 @@
         </ScrollContainer>
         <TabContainer Name="TabContainer" VerticalExpand="True">
             <ui1:BodyTab Name="BodyTab" />
-            <ScrollContainer Name="AppearanceTab" VerticalExpand="True" HScrollEnabled="False">
+            <ScrollContainer Name="AppearanceTab" VerticalExpand="True" HScrollEnabled="True">
                 <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="6">
                     <BoxContainer Name="CCustomSpecieName" Orientation="Horizontal" SeparationOverride="8" MinHeight="28">
                         <Label Text="{Loc 'humanoid-profile-editor-customspeciename-label'}" SetWidth="190" VAlign="Center" ClipText="True" />

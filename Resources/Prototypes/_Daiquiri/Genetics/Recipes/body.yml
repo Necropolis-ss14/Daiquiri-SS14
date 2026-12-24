@@ -6,3 +6,17 @@
   required:
   - MutationRockEater
   - MutationStoner
+
+- type: mutationRecipe
+  id: AntiGlow
+  result: MutationAntiGlow
+  required:
+  - MutationGlowy
+  - MutationVoidMagnet
+
+- type: mutationRecipe
+  id: InternalMartyrdom
+  result: MutationInternalMartyrdom
+  required:
+  - MutationStrength
+  - MutationStimmed

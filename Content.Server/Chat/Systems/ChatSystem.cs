@@ -1081,6 +1081,10 @@ public sealed partial class ChatSystem : SharedChatSystem
         if ((language.Speech.ObfuscationFont ?? false) && (!obfuscated ?? false))
             fonttype = speech.FontId;
 
+        var fontEv = new Content.Shared._Daiquiri.Genetics.Speech.SpeechFontOverrideEvent(source, fonttype);
+        RaiseLocalEvent(source, ref fontEv);
+        fonttype = fontEv.Font;
+
         // Apply default styling before the font tag so it does not replace a language's custom font.
         if (fonttype == "Default")
         {

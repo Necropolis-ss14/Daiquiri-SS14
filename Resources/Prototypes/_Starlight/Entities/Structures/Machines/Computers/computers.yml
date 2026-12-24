@@ -990,7 +990,7 @@
 
 - type: entity
   id: ComputerShipyard
-  parent: BaseComputer
+  parent: BaseComputerAiAccess
   name: консоль верфи
   description: Покупка шаттлов.
   components:
@@ -1017,6 +1017,8 @@
     interfaces:
       enum.ShipyardConsoleUiKey.Shipyard:
         type: ShipyardConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
   - type: Computer
     board: ShipyardComputerCircuitboard
   - type: PointLight

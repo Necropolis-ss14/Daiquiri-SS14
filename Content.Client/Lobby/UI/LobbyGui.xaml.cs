@@ -28,10 +28,12 @@ namespace Content.Client.Lobby.UI
         [Dependency] private IClientConsoleHost _consoleHost = default!;
         [Dependency] private IConfigurationManager _configurationManager = default!;
         [Dependency] private IPrototypeManager _prototypeManager = default!;
+        private int _hoverPollGeneration;
 
         private readonly INullLinkPlayerRolesManager _playerRoles = IoCManager.Resolve<INullLinkPlayerRolesManager>();
 
         private string _serverName = string.Empty;
+        private float _desiredRightWidth = 650f;
 
         // Daiquiri
         // Fades only the panel's own background: ModulateSelf never reaches children,
@@ -56,26 +58,120 @@ namespace Content.Client.Lobby.UI
             AchievementsButton.OnPressed += _ => UserInterfaceManager.GetUIController<AchievementUIController>().ToggleWindow();
             GuidebookButton.OnPressed += _ => UserInterfaceManager.GetUIController<GuidebookUIController>().ToggleGuidebook();
             DiscordLinkButton.OnPressed += _ => DiscordLink.Open();
-            _playerRoles.PlayerRolesChanged += UpdateDiscordLinkButton;
             UpdateDiscordLinkButton();
-
-            _configurationManager.OnValueChanged(DaiquiriCCVars.LobbyVinylEnabled, OnVinylEnabledChanged, true);
 
             CollapseButton.OnPressed += _ => TogglePanel(false);
             ExpandButton.OnPressed += _ => TogglePanel(true);
 
             //Starlight start
             _serverName = _configurationManager.GetCVar(StarlightCCVars.ServerName);
-            _configurationManager.OnValueChanged(StarlightCCVars.ServerName, OnServerNameChanged, true);
-
             ServerName.Text = Loc.GetString("ui-lobby-welcome", ("name", _serverName));
             //Starlight end
 
-        // Daiquiri
-        Timer.Spawn(120, () => PollPanelHover());
-        // Daiquiri
-        _configurationManager.OnValueChanged(StarlightCCVars.StyleTheme, _ => ResetPanelFades());
+        RightTopBar.OnResized += UpdateResponsiveLayout;
+        UpdateResponsiveLayout();
+    }
+
+    protected override void EnteredTree()
+    {
+        base.EnteredTree();
+
+        _playerRoles.PlayerRolesChanged += UpdateDiscordLinkButton;
+        _configurationManager.OnValueChanged(DaiquiriCCVars.LobbyVinylEnabled, OnVinylEnabledChanged, true);
+        _configurationManager.OnValueChanged(StarlightCCVars.ServerName, OnServerNameChanged, true);
+        _configurationManager.OnValueChanged(StarlightCCVars.StyleTheme, OnStyleThemeChanged);
+
+        var generation = ++_hoverPollGeneration;
+        Timer.Spawn(120, () => PollPanelHover(generation));
+    }
+
+    protected override void ExitedTree()
+    {
+        base.ExitedTree();
+
+        _hoverPollGeneration++;
+        _playerRoles.PlayerRolesChanged -= UpdateDiscordLinkButton;
+        _configurationManager.UnsubValueChanged(DaiquiriCCVars.LobbyVinylEnabled, OnVinylEnabledChanged);
+        _configurationManager.UnsubValueChanged(StarlightCCVars.ServerName, OnServerNameChanged);
+        _configurationManager.UnsubValueChanged(StarlightCCVars.StyleTheme, OnStyleThemeChanged);
+    }
+
+    private void OnStyleThemeChanged(string _)
+    {
+        ResetPanelFades();
+    }
+
+    public void SetRightPanelWidth(float width)
+    {
+        _desiredRightWidth = Math.Max(0f, width);
+        UpdateResponsiveLayout();
+    }
+
+    protected override void Resized()
+    {
+        base.Resized();
+        UpdateResponsiveLayout();
+    }
+
+    private void UpdateResponsiveLayout()
+    {
+        if (Disposed || RightSide == null || LeftSide == null || MusicSwitcher == null)
+            return;
+
+        var totalWidth = Width;
+        var totalHeight = Height;
+        if (totalWidth <= 0f || totalHeight <= 0f)
+            return;
+
+        var innerWidth = Math.Max(0f, totalWidth - MainContainer.Margin.SumHorizontal);
+        var innerHeight = Math.Max(0f, totalHeight - MainContainer.Margin.SumVertical);
+        var splitWidth = LobbySplit?.SplitWidth ?? 10f;
+
+        var minLeftWidth = Math.Min(220f, innerWidth * 0.4f);
+        var minRightWidth = Math.Clamp(innerWidth * 0.38f, 160f, 300f);
+        var maxRightBySpace = innerWidth - splitWidth - minLeftWidth;
+        if (maxRightBySpace < minRightWidth)
+            maxRightBySpace = minRightWidth;
+
+        var rightCap = innerWidth >= 1200f ? _desiredRightWidth : innerWidth * 0.56f;
+        var desired = Math.Min(_desiredRightWidth, rightCap);
+        var rightWidth = Math.Clamp(desired, minRightWidth, Math.Max(minRightWidth, maxRightBySpace));
+        if (Math.Abs(RightSide.SetWidth - rightWidth) > 0.5f)
+            RightSide.SetWidth = rightWidth;
+
+        var leftWidth = RightSide.Visible
+            ? Math.Max(0f, innerWidth - splitWidth - rightWidth)
+            : innerWidth;
+
+        if (Math.Abs(DefaultState.MinHeight - innerHeight) > 0.5f)
+            DefaultState.MinHeight = innerHeight;
+
+        var vinylByHeight = Math.Clamp(innerHeight - 305f, 64f, 192f);
+        var vinylByWidth = Math.Clamp(leftWidth - 16f, 64f, 192f);
+        MusicSwitcher.SetVinylSize(Math.Min(vinylByHeight, vinylByWidth));
+
+        var topHeight = RightTopBar.Height > 1f
+            ? RightTopBar.Height
+            : rightWidth < 420f ? 92f : 48f;
+        var chatMin = Math.Clamp(innerHeight * 0.26f, 90f, 200f);
+        if (Math.Abs(ChatCard.MinHeight - chatMin) > 0.5f)
+            ChatCard.MinHeight = chatMin;
+        var infoMax = Math.Max(70f, innerHeight - topHeight - 8f - chatMin);
+        if (Math.Abs(RightInfoScroll.MaxHeight - infoMax) > 0.5f)
+            RightInfoScroll.MaxHeight = infoMax;
+
+        var stacked = rightWidth < 500f;
+        var orientation = stacked ? BoxContainer.LayoutOrientation.Vertical : BoxContainer.LayoutOrientation.Horizontal;
+        if (CharacterRow.Orientation != orientation)
+            CharacterRow.Orientation = orientation;
+
+        var infoWidth = stacked ? Math.Min(300f, Math.Max(0f, rightWidth)) : 300f;
+        if (Math.Abs(ServerInfoCard.MinWidth - infoWidth) > 0.5f)
+        {
+            ServerInfoCard.MinWidth = infoWidth;
+            ServerInfoCard.MaxWidth = infoWidth;
         }
+    }
 
         private void UpdateDiscordLinkButton()
         {
@@ -111,11 +207,11 @@ namespace Content.Client.Lobby.UI
 
         private readonly Dictionary<PanelContainer, float> _panelTargets = new();
 
-        private void PollPanelHover()
+        private void PollPanelHover(int generation)
         {
-            if (Disposed)
+            if (Disposed || generation != _hoverPollGeneration)
                 return;
-            Timer.Spawn(120, () => PollPanelHover());
+            Timer.Spawn(120, () => PollPanelHover(generation));
 
             Vector2 mouse;
             try
@@ -220,16 +316,20 @@ namespace Content.Client.Lobby.UI
         public void SwitchState(LobbyGuiState state)
         {
             DefaultState.Visible = false;
+            LeftScroll.Visible = false;
             CharacterSetupState.Visible = false;
 
             switch (state)
             {
                 case LobbyGuiState.Default:
+                    LeftScroll.Visible = true;
                     DefaultState.Visible = true;
                     RightSide.Visible = true;
+                    UpdateResponsiveLayout();
                     break;
                 case LobbyGuiState.CharacterSetup:
                     CharacterSetupState.Visible = true;
+                    UpdateResponsiveLayout();
 
                     var actualWidth = (float) UserInterfaceManager.RootControl.PixelWidth;
                     var setupWidth = (float) LeftSide.PixelWidth;
@@ -255,6 +355,7 @@ namespace Content.Client.Lobby.UI
         {
             RightSide.Visible = value;
             ExpandPanel.Visible = !value;
+            UpdateResponsiveLayout();
         }
 
         public enum LobbyGuiState : byte

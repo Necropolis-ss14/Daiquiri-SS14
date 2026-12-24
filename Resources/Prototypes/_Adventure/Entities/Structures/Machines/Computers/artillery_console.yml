@@ -20,11 +20,11 @@
     connectionKey: other
   - type: ArtilleryConsole
   - type: ActivatableUI
-    key: enum.ArtilleryConsoleUiKey.Key
+    key: enum.ArtilleryConsoleUiKey.Main
   - type: UserInterface
     interfaces:
-      enum.ArtilleryConsoleUiKey.Key:
-        type: ArtilleryConsoleBoundUserInterface
+      enum.ArtilleryConsoleUiKey.Main:
+        type: AdventureArtilleryConsoleBoundUserInterface
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
   - type: AccessReader

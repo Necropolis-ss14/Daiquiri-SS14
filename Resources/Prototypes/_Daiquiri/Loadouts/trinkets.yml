@@ -9,5 +9,5 @@
 - type: entity
   parent: WeaponLaserVizier
   id: WeaponLaserVizierKoRaN
-  name: "визитёр (KoRaN)"
+  name: "визитёр"
   categories: [ HideSpawnMenu ]

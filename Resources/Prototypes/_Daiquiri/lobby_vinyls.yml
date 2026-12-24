@@ -55,3 +55,10 @@
   sprite: /Textures/_Daiquiri/Interface/Vinyl/newyear
   requiredAchievement: new_year_gift
   unlockHint: lobby-vinyl-newyear-hint
+
+- type: lobbyVinyl
+  id: Nyan
+  name: lobby-vinyl-nyan
+  sprite: /Textures/_Daiquiri/Interface/Vinyl/nyan
+  grantOnly: true
+  unlockHint: lobby-vinyl-nyan-hint

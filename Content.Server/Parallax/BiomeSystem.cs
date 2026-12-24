@@ -94,6 +94,8 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
 
     private void ProtoReload(PrototypesReloadedEventArgs obj)
     {
+        ClearNoiseCache();
+
         if (!obj.ByType.TryGetValue(typeof(BiomeTemplatePrototype), out var reloads))
             return;
 
@@ -215,6 +217,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
             break;
         }
 
+        ClearNoiseCache();
         Dirty(uid, component);
     }
 
@@ -246,6 +249,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
             break;
         }
 
+        ClearNoiseCache();
         Dirty(uid, component);
     }
 
@@ -447,6 +451,12 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
 
         foreach (var chunk in active)
         {
+            var ev = new _Lavaland.Procedural.BeforeLoadChunkEvent(chunk);
+            RaiseLocalEvent(gridUid, ref ev);
+
+            if (ev.Cancelled)
+                continue;
+
             LoadChunkMarkers(component, gridUid, grid, chunk, seed);
 
             if (!component.LoadedChunks.Add(chunk))
@@ -465,6 +475,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
     {
         var markers = _markerChunks[component];
         var loadedMarkers = component.LoadedMarkers;
+        var groups = new Dictionary<(int Size, Vector2i Chunk), List<(string Layer, BiomeMarkerLayerPrototype Proto, bool Forced, int LocalIdx)>>();
         var idx = 0;
 
         foreach (var (layer, chunks) in markers)
@@ -472,30 +483,48 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
             // I know dictionary ordering isn't guaranteed but I just need something to differentiate seeds.
             idx++;
             var localIdx = idx;
+            var layerProto = ProtoManager.Index<BiomeMarkerLayerPrototype>(layer);
+            var forced = component.ForcedMarkerLayers.Contains(layer);
 
-            Parallel.ForEach(chunks, new ParallelOptions() { MaxDegreeOfParallelism = _parallel.ParallelProcessCount }, chunk =>
+            foreach (var chunk in chunks)
             {
                 if (loadedMarkers.TryGetValue(layer, out var mobChunks) && mobChunks.Contains(chunk))
-                    return;
+                    continue;
 
-                var forced = component.ForcedMarkerLayers.Contains(layer);
+                var key = (layerProto.Size, chunk);
+                if (!groups.TryGetValue(key, out var list))
+                {
+                    list = new List<(string, BiomeMarkerLayerPrototype, bool, int)>();
+                    groups[key] = list;
+                }
 
+                list.Add((layer, layerProto, forced, localIdx));
+            }
+        }
+
+        Parallel.ForEach(groups, new ParallelOptions() { MaxDegreeOfParallelism = _parallel.ParallelProcessCount }, group =>
+        {
+            var (size, chunk) = group.Key;
+            var layers = group.Value;
+            Dictionary<Vector2i, string?>? entityCache = layers.Count > 1 ? new Dictionary<Vector2i, string?>() : null;
+
+            foreach (var (layer, layerProto, forced, localIdx) in layers)
+            {
                 // Make a temporary version and copy back in later.
                 var pending = new Dictionary<Vector2i, Dictionary<string, List<Vector2i>>>();
 
                 // Essentially get the seed + work out a buffer to adjacent chunks so we don't
                 // inadvertantly spawn too many near the edges.
-                var layerProto = ProtoManager.Index<BiomeMarkerLayerPrototype>(layer);
                 var markerSeed = seed + chunk.X * ChunkSize + chunk.Y + localIdx;
                 var rand = new RobustRandom();
                 rand.SetSeed(markerSeed);
                 var buffer = (int)(layerProto.Radius / 2f);
-                var bounds = new Box2i(chunk + buffer, chunk + layerProto.Size - buffer);
+                var bounds = new Box2i(chunk + buffer, chunk + size - buffer);
                 var count = (int)(bounds.Area / (layerProto.Radius * layerProto.Radius));
                 count = Math.Min(count, layerProto.MaxCount);
 
                 GetMarkerNodes(gridUid, component, grid, layerProto, forced, bounds, count, rand,
-                    out var spawnSet, out var existing);
+                    out var spawnSet, out var existing, entityCache: entityCache);
 
                 // Forcing markers to spawn so delete any that were found to be in the way.
                 if (forced && existing.Count > 0)
@@ -539,7 +568,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
 
                     lockMobChunks.Add(chunk);
 
-                    foreach (var (chunkOrigin, layers) in pending)
+                    foreach (var (chunkOrigin, pendingLayers) in pending)
                     {
                         if (!component.PendingMarkers.TryGetValue(chunkOrigin, out var lockMarkers))
                         {
@@ -547,14 +576,14 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
                             component.PendingMarkers[chunkOrigin] = lockMarkers;
                         }
 
-                        foreach (var (lockLayer, nodes) in layers)
+                        foreach (var (lockLayer, nodes) in pendingLayers)
                         {
                             lockMarkers[lockLayer] = nodes;
                         }
                     }
                 }
-            });
-        }
+            }
+        });
 
         component.ForcedMarkerLayers.Clear();
     }
@@ -574,12 +603,12 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
         IRobustRandom rand,
         out Dictionary<Vector2i, string?> spawnSet,
         out HashSet<EntityUid> existingEnts,
-        bool emptyTiles = true)
+        bool emptyTiles = true,
+        Dictionary<Vector2i, string?>? entityCache = null)
     {
         DebugTools.Assert(count > 0);
         var remainingTiles = _tilePool.Get();
-        var nodeEntities = new Dictionary<Vector2i, EntityUid?>();
-        var nodeMask = new Dictionary<Vector2i, string?>();
+        var nodeData = new Dictionary<Vector2i, (EntityUid? Entity, string? Mask)>();
 
         // Okay so originally we picked a random tile and BFS outwards
         // the problem is if you somehow get a cooked frontier then it might drop entire veins
@@ -603,7 +632,20 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
                     continue;
 
                 // Check if mask matches // anything blocking.
-                TryGetEntity(node, biome, (gridUid, grid), out var proto);
+                string? proto;
+                if (entityCache == null)
+                {
+                    TryGetEntity(node, biome, (gridUid, grid), out proto);
+                }
+                else if (entityCache.TryGetValue(node, out var cachedProto))
+                {
+                    proto = cachedProto;
+                }
+                else
+                {
+                    TryGetEntity(node, biome, (gridUid, grid), out proto);
+                    entityCache[node] = proto;
+                }
 
                 // If there's an existing entity and it doesn't match the mask then skip.
                 if (layerProto.EntityMask.Count > 0 &&
@@ -621,8 +663,8 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
 
                 DebugTools.Assert(layerProto.EntityMask.Count == 0 || !string.IsNullOrEmpty(proto));
                 remainingTiles.Add(node);
-                nodeEntities.Add(node, existing);
-                nodeMask.Add(node, proto);
+                if (existing != null || proto != null)
+                    nodeData[node] = (existing, proto);
             }
         }
 
@@ -671,14 +713,16 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
                     }
 
                     // Tile valid salad so add it.
-                    var mask = nodeMask[node];
+                    string? mask = null;
+                    if (nodeData.TryGetValue(node, out var data))
+                    {
+                        mask = data.Mask;
+                        if (data.Entity is { } existingEntity)
+                            Del(existingEntity);
+                    }
+
                     spawnSet.Add(node, mask);
                     groupSize--;
-
-                    if (nodeEntities.TryGetValue(node, out var existing))
-                    {
-                        Del(existing);
-                    }
                 }
             }
 
@@ -756,6 +800,10 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
         {
             component.ModifiedTiles.Remove(chunk);
             _tilePool.Return(modified);
+        }
+        else
+        {
+            component.ModifiedTiles[chunk] = modified;
         }
 
         component.PendingMarkers.Remove(chunk);
@@ -884,10 +932,17 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
     {
         var active = _activeChunks[component];
         List<(Vector2i, Tile)>? tiles = null;
+        TryComp<_Lavaland.Biome.BiomeOptimizeComponent>(gridUid, out var optimize);
 
         foreach (var chunk in component.LoadedChunks)
         {
-            if (active.Contains(chunk) || !component.LoadedChunks.Remove(chunk))
+            if (active.Contains(chunk))
+                continue;
+
+            if (optimize != null && optimize.LoadedChunks.Contains(chunk))
+                continue;
+
+            if (!component.LoadedChunks.Remove(chunk))
                 continue;
 
             // Unload NOW!

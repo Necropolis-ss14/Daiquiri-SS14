@@ -429,6 +429,7 @@
   name: сантехнический реактор
   description: Забирает целевые реагенты в заданных количествах со входа и запускает реакции. Требует питания.
   components:
+  - type: StationAiWhitelist
   - type: Sprite
     sprite: _Starlight/Structures/Piping/Plumbing/plumbers.rsi
     layers:
@@ -529,6 +530,7 @@
   name: умный сантехнический раздатчик
   description: Забирает все реагенты со входов и хранит до 240 ед. каждого типа. Используйте маркированную ёмкость для автовыдачи подходящего реагента или многоразовую ёмкость для ручной выдачи. Для автовыдачи требуется питание.
   components:
+  - type: StationAiWhitelist
   - type: Transform
     noRot: true
   - type: Sprite
@@ -642,6 +644,7 @@
   name: сантехнический пресс для таблеток
   description: Забирает реагенты и прессует их в таблетки или пластыри с настраиваемой дозировкой. Имеет дополнительные смесительные входы для смешивания в заданных пропорциях. Требует питания.
   components:
+  - type: StationAiWhitelist
   - type: Sprite
     sprite: _Starlight/Structures/Piping/Plumbing/plumbers.rsi
     layers:
@@ -751,6 +754,7 @@
   name: сантехнический фильтр
   description: Фильтрует до 10 определённых реагентов из сети труб. Отфильтрованные реагенты направляются в боковой выход, а остальные проходят дальше.
   components:
+  - type: StationAiWhitelist
   - type: Physics
     bodyType: Static
     canCollide: false
@@ -894,6 +898,7 @@
   name: встроенный сантехнический фильтр
   description: Устанавливается в разрыв трубы и отбирает до 10 определённых реагентов, удерживая по 10 ед. каждого. Всё остальное остаётся в сети.
   components:
+  - type: StationAiWhitelist
   - type: Physics
     bodyType: Static
     canCollide: false
@@ -974,6 +979,7 @@
   name: сантехнический синтезатор
   description: Генерирует базовые реагенты, используя энергию внутренней батареи.
   components:
+  - type: StationAiWhitelist
   - type: Sprite
     sprite: _Starlight/Structures/Piping/Plumbing/plumbers.rsi
     noRot: false

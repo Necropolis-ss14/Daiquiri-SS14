@@ -264,6 +264,21 @@ namespace Content.Client._Starlight.Lobby.UI
             IsDirty = true;
         }
 
+        protected override void Resized()
+        {
+            base.Resized();
+            if (NameRow == null || Width <= 0f)
+                return;
+
+            var narrow = Width < 540f;
+            var orientation = narrow ? LayoutOrientation.Vertical : LayoutOrientation.Horizontal;
+            if (NameRow.Orientation != orientation)
+                NameRow.Orientation = orientation;
+
+            if (PreviewPanel != null)
+                PreviewPanel.Visible = Width >= 620f;
+        }
+
         private void ReloadPreview()
         {
             if (Profile == null)

@@ -297,8 +297,9 @@ namespace Content.Shared.Examine
             float range = ExamineRange,
             Ignored? predicate = null)
         {
-            var ev = new InRangeOverrideEvent(origin, other);
+            var ev = new InRangeOverrideEvent(origin, other, range);
             RaiseLocalEvent(origin, ref ev);
+            range = ev.Range;
 
             if (ev.Handled)
             {

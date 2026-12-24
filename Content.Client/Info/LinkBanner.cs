@@ -16,8 +16,14 @@ namespace Content.Client.Info
 
         public LinkBanner()
         {
-            Orientation = LayoutOrientation.Horizontal;
-            SeparationOverride = 4;
+            var wrap = new WrapContainer
+            {
+                LayoutAxis = Axis.Horizontal,
+                SeparationOverride = 4,
+                CrossSeparationOverride = 4,
+                HorizontalExpand = true,
+            };
+            AddChild(wrap);
 
             var uriOpener = IoCManager.Resolve<IUriOpener>();
             _cfg = IoCManager.Resolve<IConfigurationManager>();
@@ -40,7 +46,7 @@ namespace Content.Client.Info
                     VerticalAlignment = Control.VAlignment.Center,
                 };
                 button.OnPressed += _ => uriOpener.OpenUri(_cfg.GetCVar(cVar));
-                AddChild(button);
+                wrap.AddChild(button);
                 _infoLinks.Add((cVar, button));
             }
         }

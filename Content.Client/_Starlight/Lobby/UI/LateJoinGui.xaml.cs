@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Numerics;
 using Content.Client.CrewManifest;
@@ -35,6 +36,7 @@ namespace Content.Client._Starlight.Lobby.UI
         [Dependency] private IClientPreferencesManager _preferencesManager = default!;
         [Dependency] private ISharedPlayerManager _playerManager = default!;
         [Dependency] private ILogManager _logManager = default!;
+    [Dependency] private IUserInterfaceManager _ui = default!;
 
         /// <summary>
         /// Action invoked when a job is pressed
@@ -58,6 +60,7 @@ namespace Content.Client._Starlight.Lobby.UI
         {
             RobustXamlLoader.Load(this);
             IoCManager.InjectDependencies(this);
+            FitToScreen();
             _sprites = _entitySystem.GetEntitySystem<SpriteSystem>();
             _crewManifest = _entitySystem.GetEntitySystem<CrewManifestSystem>();
             _gameTicker = _entitySystem.GetEntitySystem<ClientGameTicker>();
@@ -77,6 +80,18 @@ namespace Content.Client._Starlight.Lobby.UI
             };
 
             _gameTicker.LobbyJobsAvailableUpdated += JobsAvailableUpdated;
+        }
+
+        private void FitToScreen()
+        {
+            var screen = _ui.WindowRoot.Size;
+            if (screen.X <= 0f || screen.Y <= 0f)
+                return;
+
+            var avail = new Vector2(MathF.Max(240f, screen.X - 24f), MathF.Max(160f, screen.Y - 24f));
+            var size = new Vector2(MathF.Min(685f, avail.X), MathF.Min(560f, avail.Y));
+            MinSize = new Vector2(MathF.Min(360f, size.X), MathF.Min(240f, size.Y));
+            SetSize = size;
         }
 
         /// <summary>

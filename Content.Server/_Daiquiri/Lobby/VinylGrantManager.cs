@@ -4,6 +4,7 @@ using System.IO;
 using System.Text.Json;
 using Robust.Shared.ContentPack;
 using Robust.Shared.IoC;
+using Robust.Shared.Log;
 
 namespace Content.Server._Daiquiri.Lobby;
 
@@ -14,10 +15,14 @@ namespace Content.Server._Daiquiri.Lobby;
 public sealed partial class VinylGrantManager : IVinylGrants
 {
     [Dependency] private IResourceManager _resources = default!;
+    [Dependency] private ILogManager _log = default!;
 
     private const string GrantsFileName = "vinyl_grants.json";
 
     private Dictionary<Guid, HashSet<string>>? _grants;
+    private ISawmill? _sawmill;
+
+    private ISawmill Sawmill => _sawmill ??= _log.GetSawmill("daiquiri.vinyl_grants");
 
     public bool HasGrant(Guid userId, string vinylId)
     {
@@ -40,6 +45,24 @@ public sealed partial class VinylGrantManager : IVinylGrants
         SaveGrants();
     }
 
+    public void GrantMany(IEnumerable<Guid> userIds, string vinylId)
+    {
+        var any = false;
+        foreach (var userId in userIds)
+        {
+            any = true;
+            if (!Grants.TryGetValue(userId, out var vinyls))
+            {
+                vinyls = new HashSet<string>();
+                Grants[userId] = vinyls;
+            }
+            vinyls.Add(vinylId);
+        }
+
+        if (any)
+            SaveGrants();
+    }
+
     private Dictionary<Guid, HashSet<string>> Grants
     {
         get
@@ -58,39 +81,76 @@ public sealed partial class VinylGrantManager : IVinylGrants
 
     private Dictionary<Guid, HashSet<string>> LoadGrants()
     {
+        var path = GrantsPath();
+        if (path == null || !File.Exists(path))
+            return new Dictionary<Guid, HashSet<string>>();
+
         try
         {
-            var path = GrantsPath();
-            if (path != null && File.Exists(path))
-            {
-                var json = File.ReadAllText(path);
-                var data = JsonSerializer.Deserialize<Dictionary<Guid, HashSet<string>>>(json);
-                if (data != null)
-                    return data;
-            }
+            var json = File.ReadAllText(path);
+            var data = JsonSerializer.Deserialize<Dictionary<Guid, HashSet<string>>>(json);
+            if (data != null)
+                return data;
+
+            Sawmill.Error($"Vinyl grants file '{path}' contains no data; starting with empty grants.");
+            BackupCorruptFile(path);
         }
-        catch
+        catch (Exception e)
         {
-            // Corrupt file? Start fresh rather than crash.
+            Sawmill.Error($"Failed to read vinyl grants file '{path}': {e}");
+            BackupCorruptFile(path);
         }
+
         return new Dictionary<Guid, HashSet<string>>();
+    }
+
+    private void BackupCorruptFile(string path)
+    {
+        try
+        {
+            var backup = $"{path}.corrupt-{DateTime.UtcNow:yyyyMMddHHmmssfff}.bak";
+            File.Copy(path, backup, overwrite: false);
+            Sawmill.Warning($"Saved a backup of the unreadable vinyl grants file to '{backup}'.");
+        }
+        catch (Exception e)
+        {
+            Sawmill.Error($"Failed to back up unreadable vinyl grants file '{path}': {e}");
+        }
     }
 
     private void SaveGrants()
     {
+        var path = GrantsPath();
+        if (path == null || _grants == null)
+            return;
+
+        string? tempPath = null;
         try
         {
-            var path = GrantsPath();
-            if (path == null || _grants == null)
-                return;
             var dir = Path.GetDirectoryName(path);
-            if (dir != null)
+            if (!string.IsNullOrEmpty(dir))
                 Directory.CreateDirectory(dir);
-            File.WriteAllText(path, JsonSerializer.Serialize(_grants));
+
+            tempPath = $"{path}.tmp";
+            File.WriteAllText(tempPath, JsonSerializer.Serialize(_grants));
+            File.Move(tempPath, path, overwrite: true);
+            tempPath = null;
         }
-        catch
+        catch (Exception e)
         {
-            // Best effort persistence, never break gameplay.
+            Sawmill.Error($"Failed to save vinyl grants to '{path}': {e}");
+            if (tempPath != null)
+            {
+                try
+                {
+                    if (File.Exists(tempPath))
+                        File.Delete(tempPath);
+                }
+                catch (Exception cleanupError)
+                {
+                    Sawmill.Warning($"Failed to clean up temporary vinyl grants file '{tempPath}': {cleanupError}");
+                }
+            }
         }
     }
 }

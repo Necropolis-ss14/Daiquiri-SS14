@@ -1,5 +1,6 @@
 using System.Net;
 using Content.Shared._Starlight.CCVar;
+using Robust.Shared.Network;
 
 // ReSharper disable once CheckNamespace
 namespace Content.Server.Connection;
@@ -8,6 +9,7 @@ public sealed partial class ConnectionManager
 {
     private readonly object _rateLock = new();
     private readonly Dictionary<IPAddress, Queue<TimeSpan>> _rateByIp = new();
+    private readonly Dictionary<NetUserId, Queue<TimeSpan>> _rateByUser = new();
     private readonly Queue<TimeSpan> _rateGlobal = new();
     private TimeSpan _lastRatePrune;
 
@@ -57,6 +59,30 @@ public sealed partial class ConnectionManager
         }
     }
 
+    private string? PerUserRateLimitDeny(NetUserId user)
+    {
+        if (!_cfg.GetCVar(StarlightCCVars.ConnRateLimitEnabled))
+            return null;
+
+        var now = _gameTiming.RealTime;
+        lock (_rateLock)
+        {
+            var window = TimeSpan.FromSeconds(_cfg.GetCVar(StarlightCCVars.ConnRateLimitPerUserSeconds));
+            if (!_rateByUser.TryGetValue(user, out var hits))
+                _rateByUser[user] = hits = new Queue<TimeSpan>();
+
+            Trim(hits, now - window);
+            if (hits.Count >= _cfg.GetCVar(StarlightCCVars.ConnRateLimitPerUserCount))
+            {
+                _sawmill.Warning($"connection rate-limited (per-user) {user}: {hits.Count} attempts in {window.TotalSeconds}s");
+                return Loc.GetString("starlight-conn-ratelimited");
+            }
+
+            hits.Enqueue(now);
+            return null;
+        }
+    }
+
     private static void Trim(Queue<TimeSpan> q, TimeSpan cutoff)
     {
         while (q.Count > 0 && q.Peek() < cutoff)
@@ -81,6 +107,20 @@ public sealed partial class ConnectionManager
         {
             foreach (var ip in stale)
                 _rateByIp.Remove(ip);
+        }
+
+        List<NetUserId>? staleUsers = null;
+        var userCutoff = now - TimeSpan.FromSeconds(_cfg.GetCVar(StarlightCCVars.ConnRateLimitPerUserSeconds));
+        foreach (var (user, q) in _rateByUser)
+        {
+            Trim(q, userCutoff);
+            if (q.Count == 0)
+                (staleUsers ??= []).Add(user);
+        }
+        if (staleUsers != null)
+        {
+            foreach (var user in staleUsers)
+                _rateByUser.Remove(user);
         }
     }
 }

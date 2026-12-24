@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: technology
+  id: GeneEngineering
+  name: research-technology-gene-engineering
+  icon:
+    sprite: Objects/Specific/Research/anomalyscanner.rsi
+    state: icon
+  discipline: Biochemical
+  tier: 1
+  cost: 10000
+  recipeUnlocks:
+  - GeneticsConsoleCircuitboard
+  - GeneticsDisk
+  - HandheldGeneticsScanner
+  radioChannels:
+  - Medical
+  - Science

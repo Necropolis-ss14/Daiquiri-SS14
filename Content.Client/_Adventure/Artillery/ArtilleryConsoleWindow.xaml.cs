@@ -107,10 +107,10 @@ public sealed partial class ArtilleryConsoleWindow : BaseWindow, IComputerWindow
 }
 
 [UsedImplicitly]
-public sealed class ArtilleryConsoleBoundUserInterface
+public sealed class AdventureArtilleryConsoleBoundUserInterface
     : ComputerBoundUserInterface<ArtilleryConsoleWindow, ArtilleryConsoleBoundUserInterfaceState>
 {
-    public ArtilleryConsoleBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
+    public AdventureArtilleryConsoleBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
     }
 }

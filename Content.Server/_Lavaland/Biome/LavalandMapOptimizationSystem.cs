@@ -12,8 +12,6 @@ namespace Content.Server._Lavaland.Biome;
 /// </summary>
 public sealed partial class LavalandMapOptimizationSystem : EntitySystem
 {
-    private const int ChunkSize = 8;
-
     public override void Initialize()
     {
         base.Initialize();
@@ -24,11 +22,11 @@ public sealed partial class LavalandMapOptimizationSystem : EntitySystem
 
     private void OnMapInit(Entity<BiomeOptimizeComponent> ent, ref MapInitEvent args)
     {
-        var enumerator = new ChunkIndicesEnumerator(ent.Comp.LoadArea, ChunkSize);
+        var enumerator = new ChunkIndicesEnumerator(ent.Comp.LoadArea, SharedBiomeSystem.ChunkSize);
 
         while (enumerator.MoveNext(out var chunk))
         {
-            var chunkOrigin = chunk * ChunkSize;
+            var chunkOrigin = chunk * SharedBiomeSystem.ChunkSize;
             ent.Comp.LoadedChunks.Add(chunkOrigin.Value);
         }
     }

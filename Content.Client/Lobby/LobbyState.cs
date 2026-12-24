@@ -3,7 +3,10 @@ using System.Linq;
 using Content.Client.Audio;
 using Content.Client.GameTicking.Managers;
 using Content.Client.Lobby.UI;
+using Content.Client.Players.PlayTimeTracking;
+using Content.Client._Daiquiri.Lobby;
 using Content.Client._Daiquiri.Lobby.UI; // Daiquiri
+using Content.Client._Starlight.Achievement;
 using Content.Client.Message;
 using Content.Client.Options.UI; // Daiquiri
 using Content.Client.Playtime;
@@ -51,6 +54,9 @@ namespace Content.Client.Lobby
         [Dependency] private IClientPreferencesManager _preferences = default!; //Starlight
         [Dependency] private IPrototypeManager _protoMan = default!;
         [Dependency] private ISharedPlayerManager _playerManager = default!;
+        [Dependency] private IClientAchievementManager _achievements = default!;
+        [Dependency] private JobRequirementsManager _playtime = default!;
+        [Dependency] private IClientVinylGrants _vinylGrants = default!;
 
         private ClientGameTicker _gameTicker = default!;
         private ContentAudioSystem _contentAudioSystem = default!;
@@ -91,7 +97,7 @@ namespace Content.Client.Lobby
             // STARLIGHT-END
 
             var width = _cfg.GetCVar(CCVars.ServerLobbyRightPanelWidth);
-            Lobby.RightSide.SetWidth = width;
+            Lobby.SetRightPanelWidth(width);
 
             UpdateLobbyUi();
 
@@ -104,6 +110,9 @@ namespace Content.Client.Lobby
             Lobby.MusicSwitcher.QueueButton.OnPressed += OnMusicQueuePressed;
             Lobby.VinylButton.OnPressed += OnVinylPressed;
             _cfg.OnValueChanged(DaiquiriCCVars.LobbyVinyl, OnLobbyVinylChanged, true);
+            _achievements.AchievementsUpdated += UpdateVinylIcon;
+            _playtime.Updated += UpdateVinylIcon;
+            _vinylGrants.Updated += UpdateVinylIcon;
             Lobby.CharacterPreview.PrioritiesUpdated += UpdateReadyAllowed;
             Lobby.ReadyButton.OnPressed += OnReadyPressed;
             Lobby.ReadyButton.OnToggled += OnReadyToggled;
@@ -165,10 +174,47 @@ namespace Content.Client.Lobby
             Lobby!.MusicSwitcher.QueueButton.OnPressed -= OnMusicQueuePressed;
             Lobby!.VinylButton.OnPressed -= OnVinylPressed;
             _cfg.UnsubValueChanged(DaiquiriCCVars.LobbyVinyl, OnLobbyVinylChanged);
+            _achievements.AchievementsUpdated -= UpdateVinylIcon;
+            _playtime.Updated -= UpdateVinylIcon;
+            _vinylGrants.Updated -= UpdateVinylIcon;
+            Lobby!.CharacterPreview.PrioritiesUpdated -= UpdateReadyAllowed;
             Lobby!.ReadyButton.OnPressed -= OnReadyPressed;
             Lobby!.ReadyButton.OnToggled -= OnReadyToggled;
 
+            var lobbyController = _userInterfaceManager.GetUIController<LobbyUIController>();
+            lobbyController.OnAnyCharacterOrJobChange -= UpdateReadyAllowed;
+            lobbyController.OnAnyCharacterOrJobChange -= UpdateCharacterCard;
+            _preferences.OnServerDataLoaded -= UpdateReadyAllowed;
+
+            CloseLobbyWindows();
+            _contentAudioSystem.SetActivePlaylist(null);
+
             Lobby = null;
+        }
+
+        private void CloseLobbyWindows()
+        {
+            if (_queueWindow != null)
+            {
+                if (!_queueWindow.Disposed)
+                {
+                    if (_queueWindow.IsOpen)
+                        _queueWindow.Close();
+                    _queueWindow.Dispose();
+                }
+                _queueWindow = null;
+            }
+
+            if (_vinylWindow != null)
+            {
+                if (!_vinylWindow.Disposed)
+                {
+                    if (_vinylWindow.IsOpen)
+                        _vinylWindow.Close();
+                    _vinylWindow.Dispose();
+                }
+                _vinylWindow = null;
+            }
         }
 
         public void SwitchState(LobbyGui.LobbyGuiState state)
@@ -431,7 +477,7 @@ namespace Content.Client.Lobby
             {
                 // Daiquiri
                 Lobby!.LobbySong.SetMarkup(Loc.GetString("lobby-state-song-no-song-text"));
-                Lobby!.MusicSwitcher.TrackLabel.FullText = "Ничего не выбрано";
+                Lobby!.MusicSwitcher.TrackLabel.FullText = Loc.GetString("lobby-state-song-nothing-selected");
                 return;
             }
 
@@ -478,8 +524,10 @@ namespace Content.Client.Lobby
                     existing.Close();
                     return;
                 }
+                existing.OpenCentered();
+                return;
             }
-            _queueWindow = _userInterfaceManager.CreateWindow<LobbyMusicQueueWindow>();
+            _queueWindow = new LobbyMusicQueueWindow();
             _queueWindow.OpenCentered();
         }
 
@@ -493,8 +541,10 @@ namespace Content.Client.Lobby
                     existing.Close();
                     return;
                 }
+                existing.OpenCentered();
+                return;
             }
-            _vinylWindow = _userInterfaceManager.CreateWindow<LobbyVinylWindow>();
+            _vinylWindow = new LobbyVinylWindow();
             _vinylWindow.OpenCentered();
         }
 
@@ -510,8 +560,11 @@ namespace Content.Client.Lobby
 
             var id = _cfg.GetCVar(DaiquiriCCVars.LobbyVinyl);
             if (!_protoMan.TryIndex<LobbyVinylPrototype>(id, out var vinyl)
-                && !_protoMan.TryIndex<LobbyVinylPrototype>(LobbyVinyls.DefaultId, out vinyl))
-                return;
+                || !LobbyVinyls.IsUnlocked(vinyl, _achievements, _playtime.FetchOverallPlaytime(), _vinylGrants))
+            {
+                if (!_protoMan.TryIndex<LobbyVinylPrototype>(LobbyVinyls.DefaultId, out vinyl))
+                    return;
+            }
 
             Lobby.VinylButton.TexturePath = LobbyVinyls.Icon(vinyl);
         }

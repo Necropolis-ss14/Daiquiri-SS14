@@ -43,7 +43,7 @@ public abstract partial class SharedFlightSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<FlightComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<FlightComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<FlightComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<FlightComponent, ToggleFlightEvent>(OnToggleFlight);
         SubscribeLocalEvent<FlightComponent, RefreshWeightlessModifiersEvent>(OnRefreshWeightlessMoveSpeed);
@@ -82,7 +82,7 @@ public abstract partial class SharedFlightSystem : EntitySystem
     }
 
     #region Core Functions
-    private void OnStartup(EntityUid uid, FlightComponent component, ComponentStartup args)
+    private void OnMapInit(EntityUid uid, FlightComponent component, MapInitEvent args)
     {
         _actionsSystem.AddAction(uid, ref component.ToggleActionEntity, component.ToggleAction);
     }
@@ -272,7 +272,7 @@ public abstract partial class SharedFlightSystem : EntitySystem
     private void OnMobStateChangedEvent(EntityUid uid, FlightComponent component, MobStateChangedEvent args)
     {
         if (!component.On
-            || args.NewMobState is MobState.Critical or MobState.Dead)
+            || args.NewMobState is not (MobState.Critical or MobState.Dead))
             return;
 
         ToggleActive(args.Target, false, component, gracefulStop: false);

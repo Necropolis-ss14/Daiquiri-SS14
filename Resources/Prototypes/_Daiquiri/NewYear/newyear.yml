@@ -65,13 +65,6 @@
     energy: 2.5
   - type: LimitedItemGiver
     spawnEntries:
-    - id: PresentRandom
-      orGroup: present
-    - id: PresentRandomCash
-      prob: 0.20
-      orGroup: present
-    - id: PresentRandomCoal
-      prob: 0.05
-      orGroup: present
+    - id: PresentRandomInsane
     receivedPopup: christmas-tree-got-gift
     deniedPopup: christmas-tree-no-gift

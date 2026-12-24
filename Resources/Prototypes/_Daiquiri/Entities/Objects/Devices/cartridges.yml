@@ -18,3 +18,7 @@
   - type: ChessCartridge
   - type: ColdBerriesCartridge
   - type: SnakeCartridge
+  - type: BookWriterCartridge
+  - type: NTTimesCartridge
+  - type: CasinoCartridge
+  - type: GoogolplexSoundCartridge

@@ -82,7 +82,7 @@ public sealed partial class RandomGiftSystem : EntitySystem
 
         _hands.PickupOrDrop(user, handsEnt);
 
-        RaiseLocalEvent(user, new GiftUnwrappedEvent { User = user, Used = uid });
+        RaiseLocalEvent(user, new GiftUnwrappedEvent { User = user, Used = uid }, true);
     }
 
     private void OnGetWrapperVerbs(EntityUid uid, RandomGiftComponent component, ref GetVerbsEvent<AlternativeVerb> args)

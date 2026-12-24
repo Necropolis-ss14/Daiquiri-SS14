@@ -1,0 +1,57 @@
+# оружие босса: бола самонаводящаяся и копьё с тазинидом
+
+- type: entity
+  parent: BaseBulletTrigger
+  id: BossHomingBola
+  name: кустарная бола
+  description: Связанные на коленке верёвки с грузом. Обвивает ноги и не даёт убежать.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Throwable/bola.rsi
+    layers:
+    - state: icon
+  - type: Projectile
+    impactEffect: BulletImpactEffect
+    damage:
+      types:
+        Blunt: 0 # бола не бьёт, она сковывает
+    soundHit:
+      path: /Audio/Effects/hit_kick.ogg
+  - type: Ensnaring
+    freeTime: 2.0
+    breakoutTime: 4.0      # снимается быстрее наручников, но всё ж надо повозиться
+    walkSpeed: 0.35        # сковывает ноги
+    sprintSpeed: 0.35
+    staminaDamage: 0
+    canThrowTrigger: false
+    canImpactTrigger: true # срабатывает при попадании
+    canMoveBreakout: true
+    maxEnsnares: 1
+    ensnareFreedPrototype: BolaWeakened # в контейнер летит «ослабленная» бола
+  - type: TimedDespawn
+    lifetime: 12
+  - type: BossHomingBola
+    turnRate: 240
+
+- type: entity
+  name: копьё с тазинидом
+  parent: Spear
+  id: SpearBossTazinide
+  description: Кустарное копьё, наконечник которого обмазан токсином. При ударе вводит в жертву дозу тазинида. Не ломается и возвращается в руку владельца.
+  components:
+  - type: InjectOnHit
+    limit: 20
+    reagents:
+    - ReagentId: Tazinide
+      Quantity: 5
+  # пустые пороги разрушения — копьё не сломать
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds: []
+  # хуйня для возвращения копья: воткнулось (или упало) — летит через всю карту в руку
+  - type: ReturnableProjectile
+    returnSpeed: 22
+    pickupRange: 1.5
+    hitsToReturn: 1

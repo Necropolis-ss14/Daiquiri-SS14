@@ -311,12 +311,23 @@ public sealed partial class GlassThemePrompt : Control
 
     private void ArrangeCard()
     {
-        var width = MathF.Min(CardWidth, MathF.Max(480f, Size.X - ScreenMargin * 2f));
-        var height = MathF.Min(CardHeight, MathF.Max(240f, Size.Y - ScreenMargin * 2f));
+        if (Size.X <= 0f || Size.Y <= 0f)
+            return;
+
+        var margin = Size.X < 700f || Size.Y < 500f ? 12f : ScreenMargin;
+        var availW = MathF.Max(0f, Size.X - margin * 2f);
+        var availH = MathF.Max(0f, Size.Y - margin * 2f);
+        var width = MathF.Min(CardWidth, availW);
+        var height = MathF.Min(CardHeight, availH);
+        if (width <= 0f || height <= 0f)
+            return;
+
         if (Card.SetWidth != width)
             Card.SetWidth = width;
         if (Card.SetHeight != height)
             Card.SetHeight = height;
+        if (Art != null)
+            Art.Visible = width >= 720f && height >= 280f;
 
         var progress = 1f - MathF.Pow(1f - Math.Clamp(_slide, 0f, 1f), 3f);
         if (Math.Abs(progress - _entrance) < 0.001f)
@@ -325,14 +336,14 @@ public sealed partial class GlassThemePrompt : Control
         _entrance = progress;
 
         var distance = (1f - progress) * SlideInDistance * 2f;
-        var margin = _enterSide switch
+        var slideMargin = _enterSide switch
         {
             EnterSide.Right => new Thickness(distance, 0f, 0f, 0f),
             EnterSide.Left => new Thickness(0f, 0f, distance, 0f),
             _ => new Thickness(0f, distance, 0f, 0f),
         };
 
-        Card.Margin = margin;
+        Card.Margin = slideMargin;
         Card.Modulate = new Color(1f, 1f, 1f, progress);
     }
 }

@@ -1,0 +1,68 @@
+# броня босса: сварена из мусора, но держит удар.
+# отдельные прототипы, чтоб не трогать общие вещи
+
+- type: entity
+  parent: ClothingOuterCoatGreytiderTrenchcoat
+  id: ClothingOuterCoatBossJunkyard
+  name: пропитанный мазутом плащ
+  description: Прожжённый, тяжёлый плащ, обшитый кусками бронепластин из деталей шлюзов. Внушает ложное чувство бессмертия.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.35
+        Slash: 0.35
+        Piercing: 0.40
+        Heat: 0.50
+        Cold: 0.70
+        Caustic: 0.70
+        Radiation: 0.50
+  - type: ExplosionResistance
+    damageCoefficient: 0.70
+
+- type: entity
+  parent: ClothingHeadHatWelding
+  id: ClothingHeadHatBossWelding
+  name: сварная маска босса
+  description: Поцарапанная маска сварщика, под шов которой вварены свинцовые пластины. Ни искры, ни пули ему не страшны.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.50
+        Slash: 0.50
+        Piercing: 0.60
+        Heat: 0.35
+        Radiation: 0.20
+
+- type: entity
+  parent: ClothingShoesBootsJack
+  id: ClothingShoesBootsBossJunkyard
+  name: окованные ботинки
+  description: Рабочие ботинки с наваренными стальными носами. Ходят по техтоннелям уверенно и больно.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.65
+        Slash: 0.65
+        Piercing: 0.75
+
+- type: entity
+  parent: ClothingHandsGlovesColorYellow
+  id: ClothingHandsGlovesBossJunkyard
+  name: бронированные изолирующие перчатки
+  description: Изолирующие перчатки, поверх которых приклёпаны металлические пластины. Босс не горит и не мерзнет.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.70
+        Slash: 0.70
+        Piercing: 0.80
+        Heat: 0.50
+        Cold: 0.60

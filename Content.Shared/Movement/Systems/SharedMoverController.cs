@@ -425,13 +425,9 @@ public abstract partial class SharedMoverController : VirtualController
 
     public void SetWishDir(Entity<InputMoverComponent> mover, Vector2 wishDir)
     {
-        if (mover.Comp.WishDir.Equals(wishDir))
-            return;
-
+        // Starlight-start: upstream #47313, WishDir isn't part of the state, dirtying it only spammed states.
         mover.Comp.WishDir = wishDir;
-        // Starlight start
-        DirtyMover(mover.Owner, mover.Comp);
-        // Starlight end
+        // Starlight-end
     }
 
     // Starlight start
@@ -912,7 +908,16 @@ public abstract partial class SharedMoverController : VirtualController
     )
     {
         var distanceToDestination = (tileMovement.Destination - tileMovement.Origin.Position).Length();
-        var minPressedTime = Math.Min((1.05f / movementSpeed) * distanceToDestination, 20);
+        float minPressedTime;
+
+        if (movementSpeed == 0)
+        {
+            minPressedTime = 0.5f;
+        }
+        else
+        {
+            minPressedTime = Math.Min((1.05f / movementSpeed) * distanceToDestination, 20);
+        }
 
         float destinationTolerance = movementSpeed / 100f;
 

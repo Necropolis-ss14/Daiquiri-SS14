@@ -49,16 +49,35 @@ public sealed partial class VinylUnlockNotifier : EntitySystem
 
     private void CheckUnlocks()
     {
-        var announced = _cfg.GetCVar(DaiquiriCCVars.LobbyVinylAnnounced)
+        var announcedRaw = _cfg.GetCVar(DaiquiriCCVars.LobbyVinylAnnounced);
+        var announced = announcedRaw
             .Split(',', StringSplitOptions.RemoveEmptyEntries)
             .ToHashSet();
 
         var playtime = _playtime.FetchOverallPlaytime();
-        var changed = false;
 
         var vinyls = _prototypes.EnumeratePrototypes<LobbyVinylPrototype>()
             .OrderBy(vinyl => vinyl.RequiredPlaytime)
-            .ThenBy(vinyl => vinyl.ID, StringComparer.Ordinal);
+            .ThenBy(vinyl => vinyl.ID, StringComparer.Ordinal)
+            .ToList();
+
+        if (announced.Count == 0)
+        {
+            announced.Add(LobbyVinyls.DefaultId);
+            foreach (var vinyl in vinyls)
+            {
+                if (vinyl.ID == LobbyVinyls.DefaultId)
+                    continue;
+
+                if (LobbyVinyls.IsUnlocked(vinyl, _achievements, playtime, _vinylGrants))
+                    announced.Add(vinyl.ID);
+            }
+
+            _cfg.SetCVar(DaiquiriCCVars.LobbyVinylAnnounced, string.Join(',', announced));
+            return;
+        }
+
+        var changed = false;
 
         foreach (var vinyl in vinyls)
         {

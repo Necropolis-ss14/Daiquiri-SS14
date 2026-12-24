@@ -217,6 +217,7 @@
     - Janitor
     - Instruments
     - Equipment
+    - GeneticsEquipment
   - type: EmagLatheRecipes
     emagDynamicPacks:
     # - SecurityAmmo // Starlight - This pack commented and can't be changed in partials
@@ -272,6 +273,7 @@
     - ScienceBoards
     - CameraBoards
     - ShuttleBoards
+    - GeneticsBoards
   - type: EmagLatheRecipes
     emagDynamicPacks:
     - SecurityBoards

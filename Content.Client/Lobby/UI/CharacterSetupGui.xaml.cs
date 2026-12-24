@@ -92,6 +92,17 @@ namespace Content.Client.Lobby.UI
             profileEditor.BodyTabVisibilityChanged += bodyTab => CharacterPickerPanel.Visible = !bodyTab;
         }
 
+        protected override void Resized()
+        {
+            base.Resized();
+            if (CharacterPickerPanel == null || Width <= 0f)
+                return;
+
+            var width = Math.Clamp(Width * 0.3f, 220f, 380f);
+            if (Math.Abs(CharacterPickerPanel.SetWidth - width) > 0.5f)
+                CharacterPickerPanel.SetWidth = width;
+        }
+
         /// <summary>
         /// Disposes and reloads all character picker buttons from the preferences data.
         /// </summary>

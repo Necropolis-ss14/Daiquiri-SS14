@@ -359,8 +359,7 @@ public sealed partial class LavalandSystem
         // Copy all tiles
         _tiles.Clear();
 
-        var tiles = _map.GetAllTiles(grid.Owner, grid.Comp).ToList();
-        foreach (var tileRef in tiles)
+        foreach (var tileRef in _map.GetAllTiles(grid.Owner, grid.Comp))
         {
             _tiles.Add((tileRef.GridIndices + offset, tileRef.Tile));
         }

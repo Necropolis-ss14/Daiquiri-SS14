@@ -1,0 +1,77 @@
+# скиллы босса (кнопки-действия)
+
+- type: entity
+  id: ActionBossThrowJunk
+  name: Шрапнель из техтоннелей
+  description: Швыряет веер острых инструментов и осколков из пояса в сторону курсора.
+  components:
+  - type: Action
+    useDelay: 12
+    icon:
+      sprite: Clothing/Belt/utility.rsi
+      state: icon
+  - type: TargetAction
+    checkCanAccess: false # кидаем в точку под курсором, без проверки доступа
+    range: 0               # 0 или меньше = без лимита дальности
+  - type: WorldTargetAction
+    event: !type:BossJunkThrowActionEvent
+
+- type: entity
+  id: ActionBossHomingBolas
+  name: Путы Техтоннелей
+  description: Мечет самонаводящиеся болы по каждому живому существу поблизости. Болы догоняют цель куда бы она ни убежала и сковывают ей ноги.
+  components:
+  - type: Action
+    useDelay: 20
+    icon:
+      sprite: Objects/Weapons/Throwable/bola.rsi
+      state: icon
+  - type: InstantAction
+    event: !type:BossHomingBolasActionEvent
+
+- type: entity
+  id: ActionBossMagnetVortex
+  name: Магнит-вихрь
+  description: Притягивает весь свободный хлам вокруг, раскручивает его кольцом и одним залпом швыряет в живых врагов.
+  components:
+  - type: Action
+    useDelay: 25
+    icon:
+      sprite: Objects/Materials/Scrap/generic.rsi
+      state: metal-1
+  - type: InstantAction
+    event: !type:BossMagnetVortexActionEvent
+
+- type: entity
+  id: ActionBossSummonTiders
+  name: Призвать грейтайдеров
+  description: Зовёт техтоннельных громил в серой униформе с тулбоксами — они вступают в драку на стороне босса.
+  components:
+  - type: Action
+    useDelay: 40
+    icon:
+      sprite: Objects/Tools/Toolboxes/toolbox_red.rsi
+      state: icon
+  - type: InstantAction
+    event: !type:BossSummonTidersActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionBossCommandSuicide
+  name: Приказ
+  description: Указывает на гуманоида и повелевает ему покончить с собой. На союзников не действует.
+  components:
+  - type: Action
+    useDelay: 30
+    icon:
+      sprite: Objects/Magic/magicactions.rsi
+      state: gib
+  - type: TargetAction
+    checkCanAccess: false # приказ на любом расстоянии
+    range: 0
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - MobState
+    event: !type:BossCommandSuicideActionEvent

@@ -7,3 +7,5 @@ chat-emote-msg-flip = does a flip!
 chat-emote-msg-spin = spins!
 chat-emote-msg-jump = jumps!
 chat-emote-msg-dance = dances!
+chat-emote-name-twitch = Twitch
+chat-emote-msg-twitch = twitches.
