@@ -1,3 +1,5 @@
+using Content.Shared.Humanoid;
+
 namespace Content.Server.CharacterAppearance.Components;
 
 [RegisterComponent]
@@ -8,4 +10,9 @@ public sealed partial class RandomHumanoidAppearanceComponent : Component
     /// After randomizing, sets the hair style to this, if possible
     /// </summary>
     [DataField] public string? Hair = null;
+
+    /// <summary>
+    /// If set, overrides the randomized sex (and matching grammatical gender).
+    /// </summary>
+    [DataField] public Sex? Sex = null;
 }

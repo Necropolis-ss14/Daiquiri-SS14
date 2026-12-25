@@ -2,6 +2,17 @@
   id: RobotCompanionCompound
   branches:
     - preconditions:
+        - !type:KeyExistsPrecondition
+          key: FleeTarget
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:MoveToOperator
+            pathfindInPlanning: false
+            targetKey: FleeTarget
+            rangeKey: FleeRange
+            removeKeyOnFinish: false
+
+    - preconditions:
         - !type:KeyBoolEqualsPrecondition
           key: StandStill
           value: true
@@ -16,6 +27,17 @@
       tasks:
         - !type:HTNCompoundTask
           task: RobotChargeCompound
+
+    - preconditions:
+        - !type:KeyExistsPrecondition
+          key: GiveTarget
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:MoveToOperator
+            pathfindInPlanning: false
+            targetKey: GiveTarget
+            rangeKey: GiveRange
+            removeKeyOnFinish: false
 
     - preconditions:
         - !type:KeyExistsPrecondition

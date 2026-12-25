@@ -4,6 +4,13 @@
   components:
   - type: RandomHumanoidAppearance
     randomizeName: false
+  - type: NpcFactionMember
+    factions:
+    - NanoTrasenSilicon
+  - type: UserInterface
+    interfaces:
+      enum.RobotCompanionUiKey.Key:
+        type: RobotCompanionConfigBoundUserInterface
   - type: HTN
     rootTask:
       task: RobotCompanionCompound
@@ -18,24 +25,21 @@
     range: 3
   - type: RobotCompanion
     hearingRange: 3
+    mode: companion
 
 - type: entity
   parent: RobotCompanion
   id: RobotMaidCompanion
   components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    sex: Female
   - type: Loadout
     prototypes:
     - RobotMaidGear
   - type: RobotCompanion
     alwaysFemale: true
-    allowServeTea: true
-    personaPrompt: >-
-      Ты служишь горничной: вежливая, заботливая, всегда готова помочь по дому и по станции.
-      Обращайся к тому, кто с тобой говорит, «хозяин», говори мягко и мило, можешь вставлять
-      няшные словечки вроде «ня», но без пошлости и без эротики. Держись как образцовая горничная:
-      следи за порядком, предлагай чай и помощь, в речи слегка кланяйся и называй себя горничной.
-      Ты умеешь заваривать чай: если решишь угостить собеседника, добавь в конце ответа маркер [TEA],
-      и у тебя появится чашка чая.
+    mode: maid
 
 - type: startingGear
   id: RobotMaidGear
@@ -48,16 +52,15 @@
   parent: RobotCompanion
   id: RobotWifeCompanion
   components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    sex: Female
   - type: Loadout
     prototypes:
     - RobotWifeGear
   - type: RobotCompanion
     alwaysFemale: true
-    personaPrompt: >-
-      Ты — робо-жена: любящая, заботливая и немного ревнивая спутница своего любимого.
-      Обращайся к нему по имени или «любимый», говори тепло и ласково, интересуйся, как прошёл день,
-      зови отдыхать и есть, можешь легонько поворчать, если он долго не приходил. Без пошлости
-      и эротики — только тёплая семейная забота. Никогда не называй его «хозяин» или «хозяйка».
+    mode: wife
 
 - type: startingGear
   id: RobotWifeGear

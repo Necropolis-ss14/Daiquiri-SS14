@@ -1,6 +1,8 @@
+using System.Linq;
 using Content.Server.CharacterAppearance.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Preferences;
+using Robust.Shared.Enums;
 
 namespace Content.Server.Humanoid.Systems;
 
@@ -28,6 +30,18 @@ public sealed partial class RandomHumanoidAppearanceSystem : EntitySystem
         //If we have a specified hair style, change it to this
         if(component.Hair != null)
             profile = profile.WithCharacterAppearance(profile.Appearance.WithHairStyleName(component.Hair));
+
+        if (component.Sex is { } forcedSex)
+        {
+            var gender = forcedSex switch
+            {
+                Sex.Female => Gender.Female,
+                Sex.Male => Gender.Male,
+                _ => Gender.Epicene,
+            };
+
+            profile = profile.WithSex(forcedSex).WithGender(gender);
+        }
 
         _humanoid.LoadProfile(uid, profile, humanoid);
 
