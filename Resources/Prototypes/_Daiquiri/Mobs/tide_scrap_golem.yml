@@ -1,0 +1,192 @@
+# Мусорный Голем Тайда: всасывает свободный хлам вокруг себя, собирает из него тело
+# (торс/голову/руки/ноги) и усиливается от количества приваренного. Под уроном из груды
+# выбивает куски, а пока ранен — заваривает раны, тратя на ремонт приваренный хлам.
+# Кислород ему не нужен; стреляет залпом из приваренного огнестрела.
+
+- type: entity
+  parent: SimpleMobBase
+  id: MobTideScrapGolem
+  name: Мусорный Голем Тайда
+  description: Гора сваренного воедино мусора, что собирает себя в человекообразную фигуру с каждым поглощённым предметом.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - state: golem
+      sprite: Mobs/Aliens/flesh.rsi
+  - type: InputMover
+  - type: MobMover
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  # радиальное меню выбора приваренных стволов (открывается действием «Выбор оружия»)
+  - type: UserInterface
+    interfaces:
+      enum.TideScrapGolemWeaponSelectUiKey.Key:
+        type: TideScrapGolemWeaponSelectBoundUserInterface
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.2
+    baseSprintSpeed: 3.6
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.45
+        density: 200
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: MobState
+    allowedStates:
+    - Alive
+    - Dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      200: Dead
+  # кулаки/дубина: базовый Blunt, сверху голем добавляет бонус за каждый приваренный предмет
+  - type: MeleeWeapon
+    attackRate: 1.2
+    angle: 0
+    animation: WeaponArcBite
+    damage:
+      types:
+        Blunt: 12
+  # голем — мёртвый металлолом: крови в нём нет, кровотечение невозможно
+  - type: Bloodstream
+    maxBleedAmount: 0
+    bleedReductionAmount: 100
+    bloodlossThreshold: 0.0
+  # защита: разгерметизация, холод и жара голему нипочём
+  - type: PressureImmunity
+  - type: TemperatureProtection
+    heatingCoefficient: 0.0
+    coolingCoefficient: 0.0
+  - type: TideScrapGolem
+    absorbRange: 6.0
+    maxScrap: 0            # 0 = без лимита
+    absorbInterval: 0.6
+    pullSpeed: 9.0
+    bonusDamagePerItem: 1.2
+    bonusMaxHealthPerItem: 15.0
+    maxBonusDamage: 30.0
+    maxBonusHealth: 300.0
+    # стрельба приваренным огнестрелом
+    fireInterval: 2.0
+    fireRange: 12.0
+    maxVolleyGuns: 3       # абсолютный предел одновременных стволов (растёт по массе: 1 / 2 / 3)
+    volleySpread: 0.35
+    chunkHurlSpeed: 22.0
+    # синтез патронов: голем сам снаряжает стволы из груды, игнорируя пустой магазин и открытый затвор
+    synthesizeAmmo: true
+    synthesizedAmmo: CartridgePistolSP
+    # предел одновременных стволов растёт с массой: 1 ствол, с 15 предметов — 2, с 35 — 3
+    gunsTier2At: 15
+    gunsTier3At: 35
+    # перенимание свойств материалов/брони
+    armorAbsorbFactor: 0.5
+    minResistance: 0.2
+    # базовая защита от жара и холода (0 = голем не боится ни того, ни другого)
+    environmentalResistance: 0.0
+    # осыпание кусков под уроном
+    chunkLossPerDamage: 12.0
+    chunkLossCooldown: 0.5
+    chunkThrowSpeed: 6.0
+    chunkReabsorbDelay: 4.0
+    # ремонт: пока голем ранен, он заваривает раны, тратя на это по куску хлама
+    repairInterval: 1.5
+    repairHealPerScrap: 50.0
+    # обволакивание гуманоида мусором + срыв и поглощение его одежды
+    envelopRange: 3.5
+    envelopInterval: 12.0
+    envelopScrapCost: 6
+    envelopDuration: 6.0
+    envelopStun: 3.0
+    envelopStripInterval: 1.0
+    # с этой массы голем начинает пожирать структуры (столы/шкафы/консоли) и живых мобов
+    massAbsorbThreshold: 20
+    absorbStructures: false   # выключено: голем не ест объекты/мебель
+    crushDamage: 8.0
+    crushInterval: 1.0
+    # «Мусорная нова»
+    novaScrapCost: 6
+    novaRadius: 3.2
+    novaDamage: 25.0
+    novaThrowSpeed: 9.0
+    novaStun: 3.0
+    novaCooldown: 15.0
+    novaScrapVisualCount: 40
+    novaVisualDuration: 0.8
+  # скиллы голема — отдельные действия, выдаваемые через ActionGrant
+  - type: ActionGrant
+    actions:
+    - ActionTideScrapEnvelop
+    - ActionTideScrapNova
+    - ActionTideScrapSelectWeapons
+
+- type: entity
+  id: ActionTideScrapEnvelop
+  name: Обволакивание мусором
+  description: Направляет часть мусора, чтобы полностью обволочь ближайшего гуманоида и постепенно сорвать с него одежду.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 12
+    checkCanInteract: false
+    checkConsciousness: false
+    icon:
+      sprite: _Daiquiri/Mobs/tide_golem_eyes.rsi
+      state: eyes
+  - type: InstantAction
+    event: !type:TideScrapEnvelopActionEvent
+
+- type: entity
+  id: ActionTideScrapNova
+  name: Мусорная нова
+  description: Голем вырывает наружу сноп мусора — расширяющееся кольцо обломков бьёт, сбивает с ног и расшвыривает всё живое вокруг.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 15
+    checkCanInteract: false
+    checkConsciousness: false
+    icon:
+      sprite: _Daiquiri/Mobs/tide_golem_eyes.rsi
+      state: eyes
+  - type: InstantAction
+    event: !type:TideScrapNovaActionEvent
+
+- type: entity
+  id: ActionTideScrapSelectWeapons
+  name: Выбор оружия
+  description: Открывает колесо выбора — отметь приваренные стволы, из которых голем будет вести огонь. Сколько стволов можно отметить разом, растёт вместе с големом.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 0.25
+    checkCanInteract: false
+    checkConsciousness: false
+    icon:
+      sprite: _Daiquiri/Mobs/tide_golem_eyes.rsi
+      state: eyes
+  - type: InstantAction
+    event: !type:TideScrapGolemSelectWeaponsActionEvent
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobTideScrapGolem
+  name: спавнер мусорного голема тайда
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+  - type: ConditionalSpawner
+    prototypes:
+    - MobTideScrapGolem

@@ -1,5 +1,7 @@
+using System.Numerics;
 using Content.Server._Daiquiri.Masks;
 using Content.Shared._Daiquiri.Boss;
+using Content.Shared.Camera;
 using Content.Shared.Chat;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
@@ -13,17 +15,15 @@ using Content.Shared.Popups;
 using Content.Shared.Stunnable;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Ranged.Components;
+using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Robust.Shared.Timing;
 
 namespace Content.Server._Daiquiri.Boss;
 
-// скилл босса «приказ»: босс тычет в гуманоида, и тот должен сам с собой покончить.
-// смерть не сразу, а через полоску действия: пока идёт — жертва «поднимает» оружие.
-// в конце убивает себя — из пушки выстрелом, холодным ударом, без оружия насмерть голыми.
-// на время полоски жертва обездвижена и сама не сорвёт; сбить могут только другие — уроном.
-// на союзников (сам босс, миньоны) приказ не действует
 public sealed partial class BossCommandSuicideSystem : EntitySystem
 {
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
@@ -34,13 +34,25 @@ public sealed partial class BossCommandSuicideSystem : EntitySystem
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private NpcFactionSystem _faction = default!;
+    [Dependency] private PointLightSystem _light = default!;
+    [Dependency] private SharedCameraRecoilSystem _recoil = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
 
-    // скок идёт полоска, прежде чем жертва себя убьёт
     private static readonly TimeSpan CommandDelay = TimeSpan.FromSeconds(2.5);
-
-    // урон для «удара насмерть» без оружия
     private static readonly ProtoId<DamageTypePrototype>[] BareHandedDamageTypes = { "Blunt", "Bloodloss" };
+
+    private sealed class ActiveCommandVisual
+    {
+        public TimeSpan EndTime;
+        public TimeSpan NextDripTime;
+        public bool CreatedLight;
+        public EntityUid? MarkEffect;
+    }
+
+    private readonly Dictionary<EntityUid, ActiveCommandVisual> _activeVisuals = new();
 
     public override void Initialize()
     {
@@ -50,6 +62,45 @@ public sealed partial class BossCommandSuicideSystem : EntitySystem
         SubscribeLocalEvent<BossCommandSuicideDoAfterEvent>(OnCommandDoAfter);
     }
 
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        if (_activeVisuals.Count == 0)
+            return;
+
+        var curTime = _timing.CurTime;
+        var finished = new List<EntityUid>();
+
+        foreach (var (victim, vis) in _activeVisuals)
+        {
+            if (!Exists(victim) || TerminatingOrDeleted(victim) || _mobState.IsDead(victim) || curTime >= vis.EndTime)
+            {
+                finished.Add(victim);
+                continue;
+            }
+
+            if (curTime >= vis.NextDripTime)
+            {
+                vis.NextDripTime = curTime + TimeSpan.FromSeconds(0.55);
+                var coords = _transform.GetMapCoordinates(victim);
+                Spawn("PuddleBloodSmall", coords);
+                _recoil.KickCamera(victim, _random.NextVector2(0.35f));
+            }
+        }
+
+        foreach (var v in finished)
+        {
+            if (_activeVisuals.TryGetValue(v, out var vis))
+            {
+                if (vis.CreatedLight && Exists(v))
+                    RemComp<PointLightComponent>(v);
+                if (vis.MarkEffect is { } mk && Exists(mk))
+                    QueueDel(mk);
+            }
+            _activeVisuals.Remove(v);
+        }
+    }
     private void OnCommand(Entity<BossMaskOwnerComponent> ent, ref BossCommandSuicideActionEvent args)
     {
         if (args.Handled)
@@ -58,7 +109,6 @@ public sealed partial class BossCommandSuicideSystem : EntitySystem
         var boss = ent.Owner;
         var victim = args.Target;
 
-        // приказывать можно только живому
         if (victim == boss
             || !TryComp<MobStateComponent>(victim, out var mobState)
             || _mobState.IsDead(victim, mobState))
@@ -66,7 +116,6 @@ public sealed partial class BossCommandSuicideSystem : EntitySystem
             return;
         }
 
-        // нельзя приказать союзнику: самому боссу или его миньонам
         if (HasComp<BossMaskOwnerComponent>(victim)
             || _faction.IsEntityFriendly((boss, null), (victim, null)))
         {
@@ -74,29 +123,38 @@ public sealed partial class BossCommandSuicideSystem : EntitySystem
             return;
         }
 
-        // жертва поднимает своё оружие. нет — и голыми справится
         var weapon = FindWeapon(victim);
         var hasWeapon = weapon != null;
 
         _popup.PopupEntity("Приказ! Ты умрёшь за меня.", victim, victim, PopupType.LargeCaution);
         _popup.PopupEntity($"Босс приказывает {Name(victim)} покончить с собой!", boss, PopupType.Medium);
 
-        // обездвиживаем жертву на время полоски, чтоб сама не сорвала.
-        // drop: false — оружие остаётся в руках и идёт на «казнь»
         _stun.TryKnockdown(victim, CommandDelay + TimeSpan.FromSeconds(0.5), drop: false);
 
-        // полоска идёт у жертвы: она сама себя убивает
+        var hadLight = HasComp<PointLightComponent>(victim);
+        var light = _light.EnsureLight(victim);
+        _light.SetRadius(victim, 2.6f, light);
+        _light.SetEnergy(victim, 2.2f, light);
+        _light.SetColor(victim, Color.FromHex("#DC2626"), light);
+
+        var markUid = Spawn("EffectBossCommandMark", Transform(victim).Coordinates);
+        _transform.SetParent(markUid, victim);
+
+        _activeVisuals[victim] = new ActiveCommandVisual
+        {
+            EndTime = _timing.CurTime + CommandDelay,
+            NextDripTime = _timing.CurTime + TimeSpan.FromSeconds(0.45),
+            CreatedLight = !hadLight,
+            MarkEffect = markUid
+        };
+
         EnsureComp<DoAfterComponent>(victim);
 
         var doAfter = new DoAfterArgs(EntityManager, victim, CommandDelay, new BossCommandSuicideDoAfterEvent(),
             eventTarget: victim, target: victim, used: weapon)
         {
-            // важно: событие конца do-after должно быть широковещательным, иначе
-            // не дойдёт до бескомпонентной подписки и смерть не сработает
             Broadcast = true,
-            // жертва обездвижена и сама не сорвёт: движение, смена руки, выброс предмета
-            // и невозможность взаимодействия полоску НЕ сбивают.
-            // сорвать приказ могут только другие — уроном
+            Hidden = true,
             BreakOnMove = false,
             BreakOnDamage = true,
             NeedHand = hasWeapon,
@@ -111,10 +169,19 @@ public sealed partial class BossCommandSuicideSystem : EntitySystem
 
     private void OnCommandDoAfter(BossCommandSuicideDoAfterEvent args)
     {
+        var victim = args.User;
+
+        if (_activeVisuals.TryGetValue(victim, out var vis))
+        {
+            if (vis.CreatedLight && Exists(victim))
+                RemComp<PointLightComponent>(victim);
+            if (vis.MarkEffect is { } mk && Exists(mk))
+                QueueDel(mk);
+            _activeVisuals.Remove(victim);
+        }
+
         if (args.Handled || args.Cancelled)
             return;
-
-        var victim = args.User;
 
         if (!TryComp<MobStateComponent>(victim, out var mobState) || _mobState.IsDead(victim, mobState))
             return;
@@ -123,13 +190,10 @@ public sealed partial class BossCommandSuicideSystem : EntitySystem
             return;
 
         args.Handled = true;
+        PlayExecutionVisuals(victim, args.Used is { } w && HasComp<GunComponent>(w));
 
-        // юзаем оружие в руке, иначе «разбиваемся насмерть» голыми
         if (args.Used is { } weapon)
         {
-            // огнестрел: выстрел себе в голову. проверяем ДО холодного, т.к. у большинства
-            // пушек тоже есть MeleeWeaponComponent (удар прикладом), иначе огнестрел
-            // считался бы холодным и не давал «выстрела»
             if (TryComp<GunComponent>(weapon, out var gun))
             {
                 if (gun.SoundGunshot != null)
@@ -139,7 +203,6 @@ public sealed partial class BossCommandSuicideSystem : EntitySystem
                 return;
             }
 
-            // холодное: бьём себя его собственным уроном
             if (TryComp<MeleeWeaponComponent>(weapon, out var melee))
             {
                 _sharedSuicide.ApplyLethalDamage((victim, damageable), melee.Damage);
@@ -147,12 +210,30 @@ public sealed partial class BossCommandSuicideSystem : EntitySystem
             }
         }
 
-        // без оружия: насмерть «голыми руками»
         var fallback = _random.Pick(BareHandedDamageTypes);
         _sharedSuicide.ApplyLethalDamage((victim, damageable), fallback);
     }
 
-    // ищет огнестрел или холодное в руках жертвы. сперва активная рука, потом любая
+    private void PlayExecutionVisuals(EntityUid victim, bool isGunshot)
+    {
+        var pos = _transform.GetMapCoordinates(victim);
+        Spawn("PuddleBlood", pos);
+
+        for (var i = 0; i < 4; i++)
+        {
+            var offset = _random.NextVector2(0.85f);
+            Spawn("PuddleBloodSmall", pos.Offset(offset));
+        }
+
+        if (isGunshot)
+            Spawn("EffectSparks", pos);
+
+        var players = new HashSet<Entity<ActorComponent>>();
+        _lookup.GetEntitiesInRange(pos, 5f, players, LookupFlags.Uncontained);
+        foreach (var (player, _) in players)
+            _recoil.KickCamera(player, new Vector2(0f, isGunshot ? 0.65f : 0.4f));
+    }
+
     private EntityUid? FindWeapon(EntityUid victim)
     {
         if (_hands.TryGetActiveItem(victim, out var active) && IsWeapon(active.Value))

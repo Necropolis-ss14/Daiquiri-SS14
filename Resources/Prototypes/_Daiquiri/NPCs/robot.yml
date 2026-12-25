@@ -41,6 +41,17 @@
 
     - preconditions:
         - !type:KeyExistsPrecondition
+          key: BeaconTarget
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:MoveToOperator
+            pathfindInPlanning: false
+            targetKey: BeaconTarget
+            rangeKey: BeaconRange
+            removeKeyOnFinish: false
+
+    - preconditions:
+        - !type:KeyExistsPrecondition
           key: StepTarget
       tasks:
         - !type:HTNPrimitiveTask

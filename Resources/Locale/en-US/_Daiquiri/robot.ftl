@@ -11,6 +11,11 @@ robot-companion-thinking = thinks
 
 robot-companion-no-charger = There is no charging station nearby — nowhere to recharge.
 
+robot-companion-stopped = Stopping.
+robot-companion-beacon-en-route = Heading to beacon "{$beacon}".
+robot-companion-beacon-not-found = I could not find beacon "{$beacon}" on this grid.
+robot-companion-beacon-lost = Beacon lost.
+
 robot-companion-charged = Charge is full, I am ready to work again.
 
 robot-companion-ui-title = Robot Configuration

@@ -92,7 +92,7 @@ public sealed partial class BossMagnetVortexSystem : EntitySystem
                 // BodyType не трогаем: предметы и так Dynamic, а мобам вихрь не даём
                 _physics.SetBodyStatus(uid, physics, BodyStatus.InAir); // игнорим трение пола
                 _physics.SetCanCollide(uid, false); // пока крутится — не втыкается в стены и мобов
-                _physics.SetAwake((uid, physics), true);
+                _physics.SetAwake(uid, physics, true);
             }
 
             vortex.HeldItems.Add(uid);

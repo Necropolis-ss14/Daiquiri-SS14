@@ -301,6 +301,7 @@ public sealed partial class VoteCallWindow : BaseWindow
         StandardVoteType.ExtendLobby => "ui-vote-type-extend-lobby",
         StandardVoteType.Preset => "ui-vote-type-gamemode",
         StandardVoteType.Map => "ui-vote-type-map",
+        StandardVoteType.Smes => "ui-vote-type-smes",
         _ => type.ToString(),
     };
 
@@ -311,6 +312,7 @@ public sealed partial class VoteCallWindow : BaseWindow
         StandardVoteType.ExtendLobby => "ui-vote-type-extend-lobby-desc",
         StandardVoteType.Preset => "ui-vote-type-gamemode-desc",
         StandardVoteType.Map => "ui-vote-type-map-desc",
+        StandardVoteType.Smes => "ui-vote-type-smes-desc",
         _ => type.ToString(),
     };
 }

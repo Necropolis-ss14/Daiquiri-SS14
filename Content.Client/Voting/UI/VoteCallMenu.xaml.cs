@@ -43,7 +43,8 @@ namespace Content.Client.Voting.UI
             { StandardVoteType.Map, new CreateVoteOption("ui-vote-type-map", new(), false, null) },
             // Starlight-start
             { StandardVoteType.Votekick, new CreateVoteOption("ui-vote-type-votekick", new(), true, 0) },
-            { StandardVoteType.ExtendLobby, new CreateVoteOption("ui-vote-type-extend-lobby", new(), false, null) }
+            { StandardVoteType.ExtendLobby, new CreateVoteOption("ui-vote-type-extend-lobby", new(), false, null) },
+            { StandardVoteType.Smes, new CreateVoteOption("ui-vote-type-smes", new(), false, null) }
             // Starlight-end
         };
 

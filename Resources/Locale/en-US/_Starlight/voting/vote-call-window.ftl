@@ -3,6 +3,7 @@ ui-vote-type-votekick-desc = Vote to remove a player who is raiding, cheating or
 ui-vote-type-extend-lobby-desc = Vote to add more time to the lobby countdown, so everyone has time to rest and set up their characters before the round starts.
 ui-vote-type-gamemode-desc = Vote for the gamemode of the next round.
 ui-vote-type-map-desc = Vote for the map of the next round.
+ui-vote-type-smes-desc = Vote to connect the station's SMES units to the bluespace power channel. Available while at most 5 living players are on station.
 ui-vote-type-votekick-not-allowed = You are not eligible to call a votekick right now
 ui-vote-type-votekick-no-targets = There are no players who can be votekicked
 ui-vote-call-unavailable = You cannot call a vote right now. Another vote may be in progress.

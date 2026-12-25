@@ -19,6 +19,9 @@ public sealed partial class BossActionsSystem : EntitySystem
         "ActionBossMagnetVortex",  // магнит-вихрь
         "ActionBossSummonTiders",  // призвать грейтайдеров
         "ActionBossCommandSuicide",// приказ
+        "ActionBossRaiseCorpses",  // восстание в противогазах
+        "ActionBossFleshColossus", // колосс из плоти и железа
+		"ActionBossFlyingSpear", // танец копья Йонду
     };
 
     public override void Initialize()

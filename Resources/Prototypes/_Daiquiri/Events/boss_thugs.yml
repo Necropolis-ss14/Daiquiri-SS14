@@ -7,6 +7,7 @@
   description: Один из многих...
   categories: [ HideSpawnMenu ]
   components:
+  - type: TideMinion
   - type: NoSlip
   - type: NpcFactionMember
     factions:
@@ -43,6 +44,8 @@
   description:
   categories: [ HideSpawnMenu ]
   components:
+  - type: TideMinion
+  - type: TideKnightBash
   - type: NoSlip
   - type: NpcFactionMember
     factions:
@@ -113,7 +116,10 @@
       skinColor: "#362216"
       eyeColor: "#3b2314"
       markings:
-      - markingId: HumanFacialHairLongbeard
+      - markingId: HumanHairBald
+        markingColors:
+        - "#1f1c1a"
+      - markingId: HumanFacialHairVeryLongbeard
         markingColors:
         - "#1f1c1a"
 
@@ -124,6 +130,7 @@
   description: Безумный ассистент, с его рук капает топливо, а тело обмотано проводами.
   categories: [ HideSpawnMenu ]
   components:
+  - type: TideMinion
   - type: NoSlip
   - type: NpcFactionMember
     factions:
@@ -215,6 +222,8 @@
   description: Слепой мастер сварки и пламени.
   categories: [ HideSpawnMenu ]
   components:
+  - type: TideMinion
+  - type: TideJediThrowBlade
   - type: NoSlip
   - type: NpcFactionMember
     factions:
@@ -296,6 +305,8 @@
   description: Убивать так весело!
   categories: [ HideSpawnMenu ]
   components:
+  - type: TideMinion
+  - type: TideBerserkerSpin
   - type: NoSlip
   - type: NpcFactionMember
     factions:
@@ -398,6 +409,8 @@
   description: В его глаза видна радуга... Как мило
   categories: [ HideSpawnMenu ]
   components:
+  - type: TideMinion
+  - type: TideChemistGas
   - type: NoSlip
   - type: NpcFactionMember
     factions:
@@ -466,6 +479,7 @@
   name: ведро с огненной смесью
   description: Проржавевшее, но намертво проваренное металлическое ведро, до краёв наполненное шипящей смесью термита и флогистона.
   components:
+  - type: Unremoveable
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: GreytiderBucketImmune
@@ -505,6 +519,8 @@
   description: Безумный пироман в огнеупорном костюме. Вместо крови по его венам течёт чистый напалм.
   categories: [ HideSpawnMenu ]
   components:
+  - type: TideMinion
+  - type: TidePyroFrenzy
   - type: NoSlip
   - type: NpcFactionMember
     factions:

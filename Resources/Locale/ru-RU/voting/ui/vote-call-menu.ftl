@@ -2,6 +2,15 @@ ui-vote-type-restart = Перезапуск раунда
 ui-vote-type-gamemode = Следующий режим игры
 ui-vote-type-map = Следующая карта
 ui-vote-type-votekick = Голосование за кик
+ui-vote-type-smes = Дебаг СМЭСов
+
+## SMES debug vote
+ui-vote-smes-title = Подключить станционные СМЭСы к блюспейс каналу питания?
+ui-vote-smes-yes = Подключить
+ui-vote-smes-no = Не подключать
+ui-vote-smes-abstain = Воздержаться
+ui-vote-smes-success = Центком подключил станционные СМЭСы к блюспейс каналу питания.
+ui-vote-smes-failed = Голосование за подключение СМЭСов не прошло (требуется {$ratio} голосов за).
 
 # Votekick reasons
 ui-vote-votekick-type-raiding = Набег

@@ -8,8 +8,8 @@
   - type: Action
     useDelay: 12
     icon:
-      sprite: Clothing/Belt/utility.rsi
-      state: icon
+      sprite: _Daiquiri/Interface/Actions/boss_actions.rsi
+      state: sharpnel
   - type: TargetAction
     checkCanAccess: false # кидаем в точку под курсором, без проверки доступа
     range: 0               # 0 или меньше = без лимита дальности
@@ -24,8 +24,8 @@
   - type: Action
     useDelay: 20
     icon:
-      sprite: Objects/Weapons/Throwable/bola.rsi
-      state: icon
+      sprite: _Daiquiri/Interface/Actions/boss_actions.rsi
+      state: bola
   - type: InstantAction
     event: !type:BossHomingBolasActionEvent
 
@@ -37,8 +37,8 @@
   - type: Action
     useDelay: 25
     icon:
-      sprite: Objects/Materials/Scrap/generic.rsi
-      state: metal-1
+      sprite: _Daiquiri/Interface/Actions/boss_actions.rsi
+      state: magnit
   - type: InstantAction
     event: !type:BossMagnetVortexActionEvent
 
@@ -50,8 +50,8 @@
   - type: Action
     useDelay: 40
     icon:
-      sprite: Objects/Tools/Toolboxes/toolbox_red.rsi
-      state: icon
+      sprite: _Daiquiri/Interface/Actions/boss_actions.rsi
+      state: Grey_tide
   - type: InstantAction
     event: !type:BossSummonTidersActionEvent
 
@@ -64,8 +64,8 @@
   - type: Action
     useDelay: 30
     icon:
-      sprite: Objects/Magic/magicactions.rsi
-      state: gib
+      sprite: _Daiquiri/Interface/Actions/boss_actions.rsi
+      state: suicide
   - type: TargetAction
     checkCanAccess: false # приказ на любом расстоянии
     range: 0
@@ -75,3 +75,55 @@
       components:
       - MobState
     event: !type:BossCommandSuicideActionEvent
+
+- type: entity
+  id: ActionBossRaiseCorpses
+  name: Восстание в противогазах
+  description: Вскидывает павших гуманоидов вокруг, вооружает их тулбоксами и натравливает на живых. Через время они снова падают замертво.
+  components:
+  - type: Action
+    useDelay: 35
+    icon:
+      sprite: _Daiquiri/Interface/Actions/boss_actions.rsi
+      state: corspe
+  - type: InstantAction
+    event: !type:BossRaiseCorpsesActionEvent
+
+- type: entity
+  id: ActionBossFleshColossus
+  name: Колосс из плоти и железа
+  description: Притягивает павших воинов и сращивает их в единого гиганта. Тела становятся руками и ногами колосса, а его удары сметают всё на пути.
+  components:
+  - type: Action
+    useDelay: 60
+    icon:
+      sprite: _Daiquiri/Interface/Actions/boss_actions.rsi
+      state: colos
+  - type: InstantAction
+    event: !type:BossFleshColossusActionEvent
+
+- type: entity
+  id: ActionBossBulletDeflect
+  name: Магнитный купол
+  description: Искривляет пространство вокруг на 8 секунд — все вражеские пули и лазеры огибают вас по дуге.
+  components:
+  - type: Action
+    useDelay: 30
+    icon:
+      sprite: Objects/Tools/magboots.rsi
+      state: icon-on
+  - type: InstantAction
+    event: !type:BossBulletDeflectActionEvent
+
+- type: entity
+  id: ActionBossFlyingSpear
+  name: Танец Копья
+  description: Выпускает копьё в автономный полёт — оно со свистом пронзает до 5 врагов подряд и возвращается в руку.
+  components:
+  - type: Action
+    useDelay: 25
+    icon:
+      sprite: _Daiquiri/Interface/Actions/boss_actions.rsi
+      state: spear
+  - type: InstantAction
+    event: !type:BossFlyingSpearActionEvent

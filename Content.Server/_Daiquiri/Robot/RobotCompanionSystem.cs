@@ -33,6 +33,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Systems;
+using Content.Shared.Pinpointer;
 using Content.Shared.Popups;
 using Content.Shared.Power.Components;
 using Content.Shared.Power.EntitySystems;
@@ -104,6 +105,8 @@ public sealed partial class RobotCompanionSystem : EntitySystem
     private const string FleeRangeKey = "FleeRange";
     private const string GiveTargetKey = "GiveTarget";
     private const string GiveRangeKey = "GiveRange";
+    private const string BeaconTargetKey = "BeaconTarget";
+    private const string BeaconRangeKey = "BeaconRange";
 
     private const float StandStillSeconds = 86400f;
     private const float ChargeEnterSlack = 0.5f;
@@ -140,8 +143,32 @@ public sealed partial class RobotCompanionSystem : EntitySystem
     private static readonly Regex GiveMarker =
         new(@"\[GIVE(?:\s+[^\]]+)?\]", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
+    private static readonly Regex BeaconMarker =
+        new(@"\[BEACON\s+([^\]]+)\]", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+    private static readonly Regex StopOrderRegex =
+        new(@"(?:^|\s)(?:стой|стоп|остановись|замри|перестань|stop|halt)(?:\s|$|[!?.,;:])", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+    private static readonly Regex BeaconWordRegex =
+        new(@"(?:^|\s)(?:маяк|маяка|маяку|маяком|маяке|маяки|beacon|beacons)(?:\s|$|[!?.,;:])", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+    private static readonly Regex MoveWordRegex =
+        new(@"(?:^|\s)(?:иди|пойди|двигайся|направляйся|отправляйся|беги|go|move|head|navigate|walk)(?:\s|$|[!?.,;:])", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+    private static readonly Regex BeaconQueryRegex =
+        new(@"(?:маяк[а-я]*|beacon[s]?)\s*[:№#-]?\s*(.+)$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+    private static readonly Regex MoveBeaconQueryRegex =
+        new(@"(?:иди|пойди|двигайся|направляйся|отправляйся|беги|go|move|head|navigate|walk)\s+(?:на|к|ко|до|в|to|toward|towards)\s+(.+)$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+    private static readonly Regex BeaconNoiseRegex =
+        new(@"\b(?:маяк|маяка|маяку|маяком|маяке|маяки|beacon|beacons|пожалуйста|please|the|a|an)\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+    private static readonly Regex WhitespaceRegex =
+        new(@"\s+", RegexOptions.Compiled);
+
     private static readonly Regex AnyMarker = new(
-        @"\[(?:FOLLOW|STOP|STAY|FREE|CHARGE|TEA|GIVE(?:\s+[^\]]+)?|EMOTE(?:\s+[^\]]+)?|DRINK(?:\s+[^\]]+)?|FOOD(?:\s+[^\]]+)?|MOVE\s+-?\d+(?:[.,]\d+)?\s+-?\d+(?:[.,]\d+)?|TURN\s+-?\d+(?:[.,]\d+)?)\]",
+        @"\[(?:FOLLOW|STOP|STAY|FREE|CHARGE|TEA|GIVE(?:\s+[^\]]+)?|BEACON\s+[^\]]+|EMOTE(?:\s+[^\]]+)?|DRINK(?:\s+[^\]]+)?|FOOD(?:\s+[^\]]+)?|MOVE\s+-?\d+(?:[.,]\d+)?\s+-?\d+(?:[.,]\d+)?|TURN\s+-?\d+(?:[.,]\d+)?)\]",
         RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
     private static readonly string[] AddressedKeywords = { "робо", "robot", "ботик", "железяка" };
@@ -288,6 +315,7 @@ public sealed partial class RobotCompanionSystem : EntitySystem
 
             UpdateGive(uid, comp, state);
             UpdateStep(uid, state);
+            UpdateBeacon(uid, comp, state);
 
             if (state.FollowTarget is not { } target)
                 continue;
@@ -717,9 +745,6 @@ public sealed partial class RobotCompanionSystem : EntitySystem
         if (!heard.Any(char.IsLetterOrDigit))
             return;
 
-        if (!IsAddressedTo(robot, ent.Comp, heard))
-            return;
-
         var robotXform = Transform(robot);
         var sourceXform = Transform(args.Source);
         if (sourceXform.MapID != robotXform.MapID)
@@ -729,6 +754,13 @@ public sealed partial class RobotCompanionSystem : EntitySystem
             return;
 
         var state = GetState(robot);
+
+        // Direct orders for stop/beacon navigation must work even without an AI round-trip.
+        if (TryHandleDirectOrder(robot, args.Source, heard, ent.Comp, state))
+            return;
+
+        if (!IsAddressedTo(robot, ent.Comp, heard))
+            return;
 
         if (!ent.Comp.RespondToSpeech || state.Busy)
             return;
@@ -780,6 +812,7 @@ public sealed partial class RobotCompanionSystem : EntitySystem
             return;
 
         StopGive(robot, state, replan: false);
+        ClearBeaconTarget(robot, state);
         state.FollowTarget = target;
         ReleaseStandStill(htn);
         htn.Blackboard.Remove<EntityCoordinates>(ChargeTargetKey);
@@ -792,6 +825,7 @@ public sealed partial class RobotCompanionSystem : EntitySystem
     private void StopFollow(EntityUid robot, RobotState state)
     {
         state.FollowTarget = null;
+        ClearBeaconTarget(robot, state);
 
         if (!TryComp<HTNComponent>(robot, out var htn))
             return;
@@ -804,6 +838,7 @@ public sealed partial class RobotCompanionSystem : EntitySystem
     private void StartStandStill(EntityUid robot, RobotState state)
     {
         state.FollowTarget = null;
+        ClearBeaconTarget(robot, state);
 
         if (!TryComp<HTNComponent>(robot, out var htn))
             return;
@@ -822,6 +857,7 @@ public sealed partial class RobotCompanionSystem : EntitySystem
     private void ReleaseOrders(EntityUid robot, RobotState state)
     {
         state.FollowTarget = null;
+        ClearBeaconTarget(robot, state);
 
         if (!TryComp<HTNComponent>(robot, out var htn))
             return;
@@ -830,6 +866,353 @@ public sealed partial class RobotCompanionSystem : EntitySystem
         htn.Blackboard.Remove<EntityCoordinates>(NPCBlackboard.FollowTarget);
         ReleaseStandStill(htn);
         Replan(htn);
+    }
+
+    private void ClearBeaconTarget(EntityUid robot, RobotState state)
+    {
+        state.BeaconTarget = null;
+        if (!TryComp<HTNComponent>(robot, out var htn))
+            return;
+
+        htn.Blackboard.Remove<EntityCoordinates>(BeaconTargetKey);
+        htn.Blackboard.Remove<float>(BeaconRangeKey);
+    }
+
+    private void StartBeaconNavigation(EntityUid robot, EntityUid beacon, RobotCompanionComponent comp, RobotState state)
+    {
+        if (!TryComp<HTNComponent>(robot, out var htn))
+            return;
+
+        if (!TryComp<NavMapBeaconComponent>(beacon, out var beaconComp))
+            return;
+
+        var robotXform = Transform(robot);
+        var beaconXform = Transform(beacon);
+        if (beaconXform.GridUid is not { } grid || robotXform.GridUid != grid)
+            return;
+
+        if (state.Charging || state.ChargeTarget != null)
+            AbortCharging(robot, state);
+
+        StopGive(robot, state, replan: false);
+        state.FollowTarget = null;
+        state.BeaconTarget = beacon;
+        state.StepTarget = null;
+
+        ReleaseStandStill(htn);
+        htn.Blackboard.Remove<EntityCoordinates>(NPCBlackboard.FollowTarget);
+        htn.Blackboard.Remove<EntityCoordinates>(StepTargetKey);
+        htn.Blackboard.Remove<EntityCoordinates>(ChargeTargetKey);
+        _npc.SetBlackboard(robot, BeaconTargetKey, new EntityCoordinates(beacon, Vector2.Zero), htn);
+        _npc.SetBlackboard(robot, BeaconRangeKey, 0.8f, htn);
+        _npc.WakeNPC(robot, htn);
+        Replan(htn);
+        _sawmill.Info($"[ROBOT] {ToPrettyString(robot)}: идёт к маяку {GetBeaconName(beacon, beaconComp)}.");
+    }
+
+    private void UpdateBeacon(EntityUid robot, RobotCompanionComponent comp, RobotState state)
+    {
+        if (state.BeaconTarget is not { } beacon)
+            return;
+
+        if (!TryComp<HTNComponent>(robot, out var htn))
+            return;
+
+        if (TerminatingOrDeleted(beacon) || !TryComp<NavMapBeaconComponent>(beacon, out _))
+        {
+            Say(robot, Loc.GetString("robot-companion-beacon-lost"));
+            ClearBeaconTarget(robot, state);
+            _npc.WakeNPC(robot, htn);
+            Replan(htn);
+            return;
+        }
+
+        var robotXform = Transform(robot);
+        var beaconXform = Transform(beacon);
+        if (beaconXform.GridUid is not { } grid || robotXform.GridUid != grid)
+        {
+            Say(robot, Loc.GetString("robot-companion-beacon-lost"));
+            ClearBeaconTarget(robot, state);
+            _npc.WakeNPC(robot, htn);
+            Replan(htn);
+            return;
+        }
+
+        if (!htn.Blackboard.ContainsKey(BeaconTargetKey))
+        {
+            _npc.SetBlackboard(robot, BeaconTargetKey, new EntityCoordinates(beacon, Vector2.Zero), htn);
+            _npc.SetBlackboard(robot, BeaconRangeKey, 0.8f, htn);
+            _npc.WakeNPC(robot, htn);
+            Replan(htn);
+        }
+    }
+
+    private bool TryHandleDirectOrder(EntityUid robot, EntityUid speaker, string heard, RobotCompanionComponent comp, RobotState state)
+    {
+        if (!comp.AllowFollowOrders)
+            return false;
+
+        var normalized = NormalizeSpeech(heard);
+        if (normalized.Length == 0)
+            return false;
+
+        if (StopOrderRegex.IsMatch(normalized))
+        {
+            if (state.Charging || state.ChargeTarget != null)
+                AbortCharging(robot, state);
+
+            StartStandStill(robot, state);
+            Say(robot, Loc.GetString("robot-companion-stopped"));
+            state.NextReply = _timing.CurTime + TimeSpan.FromSeconds(Math.Max(0f, GetReplyCooldown(comp)));
+            return true;
+        }
+
+        var hasBeaconWord = BeaconWordRegex.IsMatch(normalized);
+        var hasMoveWord = MoveWordRegex.IsMatch(normalized);
+        if (!hasBeaconWord && !hasMoveWord)
+            return false;
+
+        var addressed = IsAddressedTo(robot, comp, heard);
+        if (!addressed && !hasBeaconWord)
+            return false;
+
+        var query = ExtractBeaconQuery(normalized);
+        if (string.IsNullOrWhiteSpace(query))
+            query = normalized;
+
+        if (TryFindBeaconByName(robot, query, out var beacon, out var beaconName))
+        {
+            StartBeaconNavigation(robot, beacon, comp, state);
+            Say(robot, Loc.GetString("robot-companion-beacon-en-route", ("beacon", beaconName)));
+            state.NextReply = _timing.CurTime + TimeSpan.FromSeconds(Math.Max(0f, GetReplyCooldown(comp)));
+            return true;
+        }
+
+        if (hasBeaconWord)
+        {
+            Say(robot, Loc.GetString("robot-companion-beacon-not-found", ("beacon", query)));
+            state.NextReply = _timing.CurTime + TimeSpan.FromSeconds(Math.Max(0f, GetReplyCooldown(comp)));
+            return true;
+        }
+
+        return false;
+    }
+
+    private static string NormalizeSpeech(string value)
+    {
+        return value.ToLowerInvariant().Replace('ё', 'е').Trim();
+    }
+
+    private static string ExtractBeaconQuery(string normalized)
+    {
+        var match = BeaconQueryRegex.Match(normalized);
+        if (match.Success)
+            return CleanBeaconQuery(match.Groups[1].Value);
+
+        match = MoveBeaconQueryRegex.Match(normalized);
+        if (match.Success)
+            return CleanBeaconQuery(match.Groups[1].Value);
+
+        return string.Empty;
+    }
+
+    private static string CleanBeaconQuery(string value)
+    {
+        value = BeaconNoiseRegex.Replace(value, " ");
+        value = value.Trim(' ', '.', ',', '!', '?', ';', ':', '"', '\'', '«', '»', '-');
+        return WhitespaceRegex.Replace(value, " ");
+    }
+
+    private string GetBeaconName(EntityUid uid, NavMapBeaconComponent beacon)
+    {
+        var text = beacon.Text;
+        if (string.IsNullOrWhiteSpace(text) && beacon.DefaultText != null)
+            text = Loc.GetString(beacon.DefaultText);
+
+        if (string.IsNullOrWhiteSpace(text))
+            text = Name(uid);
+
+        return text.Trim();
+    }
+
+    private static string NormalizeBeaconName(string value)
+    {
+        var lower = value.ToLowerInvariant().Replace('ё', 'е');
+        var builder = new StringBuilder(lower.Length);
+        var lastSpace = false;
+        foreach (var c in lower)
+        {
+            if (char.IsLetterOrDigit(c))
+            {
+                builder.Append(c);
+                lastSpace = false;
+            }
+            else if (!lastSpace)
+            {
+                builder.Append(' ');
+                lastSpace = true;
+            }
+        }
+
+        return builder.ToString().Trim();
+    }
+
+    private static string TransliterateLatin(string value)
+    {
+        var builder = new StringBuilder(value.Length);
+        foreach (var c in value)
+        {
+            builder.Append(c switch
+            {
+                'a' => "а",
+                'b' => "б",
+                'c' => "к",
+                'd' => "д",
+                'e' => "е",
+                'f' => "ф",
+                'g' => "г",
+                'h' => "х",
+                'i' => "и",
+                'j' => "й",
+                'k' => "к",
+                'l' => "л",
+                'm' => "м",
+                'n' => "н",
+                'o' => "о",
+                'p' => "п",
+                'q' => "к",
+                'r' => "р",
+                's' => "с",
+                't' => "т",
+                'u' => "у",
+                'v' => "в",
+                'w' => "в",
+                'x' => "кс",
+                'y' => "й",
+                'z' => "з",
+                '0' => "0",
+                '1' => "1",
+                '2' => "2",
+                '3' => "3",
+                '4' => "4",
+                '5' => "5",
+                '6' => "6",
+                '7' => "7",
+                '8' => "8",
+                '9' => "9",
+                _ => c.ToString(),
+            });
+        }
+
+        return builder.ToString();
+    }
+
+    private HashSet<string> GetBeaconQueryVariants(string query)
+    {
+        var normalized = NormalizeBeaconName(query);
+        var variants = new HashSet<string>();
+        if (normalized.Length == 0)
+            return variants;
+
+        variants.Add(normalized);
+        variants.Add(TransliterateLatin(normalized));
+        if (normalized.Contains("guide", StringComparison.Ordinal) ||
+            normalized.Contains("gaid", StringComparison.Ordinal) ||
+            normalized.Contains("gid", StringComparison.Ordinal))
+        {
+            variants.Add("гид");
+            variants.Add("гайд");
+        }
+
+        return variants;
+    }
+
+    private bool TryFindBeaconByName(EntityUid robot, string query, out EntityUid beacon, out string beaconName)
+    {
+        beacon = default;
+        beaconName = string.Empty;
+
+        var queryVariants = GetBeaconQueryVariants(query);
+        if (queryVariants.Count == 0)
+            return false;
+
+        var robotXform = Transform(robot);
+        if (robotXform.GridUid is not { } robotGrid)
+            return false;
+
+        var robotPos = _xforms.GetWorldPosition(robotXform);
+        EntityUid? best = null;
+        var bestName = string.Empty;
+        var bestScore = int.MaxValue;
+        var bestDistance = float.MaxValue;
+
+        var beaconQuery = EntityQueryEnumerator<NavMapBeaconComponent, TransformComponent>();
+        while (beaconQuery.MoveNext(out var uid, out var beaconComp, out var xform))
+        {
+            if (xform.GridUid != robotGrid)
+                continue;
+
+            var name = GetBeaconName(uid, beaconComp);
+            var normalizedName = NormalizeBeaconName(name);
+            if (normalizedName.Length == 0)
+                continue;
+
+            var nameVariants = new HashSet<string> { normalizedName, TransliterateLatin(normalizedName) };
+            var score = int.MaxValue;
+            foreach (var q in queryVariants)
+            {
+                foreach (var n in nameVariants)
+                {
+                    if (q.Length == 0 || n.Length == 0)
+                        continue;
+
+                    if (q == n)
+                        score = Math.Min(score, 0);
+                    else if (q.Contains(n, StringComparison.Ordinal) || n.Contains(q, StringComparison.Ordinal))
+                        score = Math.Min(score, 10 + Math.Abs(n.Length - q.Length));
+                }
+            }
+
+            if (score == int.MaxValue)
+                continue;
+
+            var distance = (_xforms.GetWorldPosition(xform) - robotPos).Length();
+            if (score < bestScore || score == bestScore && distance < bestDistance)
+            {
+                bestScore = score;
+                bestDistance = distance;
+                best = uid;
+                bestName = name;
+            }
+        }
+
+        if (best is not { } found)
+            return false;
+
+        beacon = found;
+        beaconName = bestName;
+        return true;
+    }
+
+    private List<string> GetBeaconNamesOnGrid(EntityUid robot)
+    {
+        var result = new List<string>();
+        var robotXform = Transform(robot);
+        if (robotXform.GridUid is not { } grid)
+            return result;
+
+        var query = EntityQueryEnumerator<NavMapBeaconComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var beacon, out var xform))
+        {
+            if (xform.GridUid != grid)
+                continue;
+
+            var name = GetBeaconName(uid, beacon);
+            if (!string.IsNullOrWhiteSpace(name) && !result.Contains(name))
+                result.Add(name);
+        }
+
+        return result;
     }
 
     private void ReleaseStandStill(HTNComponent htn)
@@ -880,6 +1263,7 @@ public sealed partial class RobotCompanionSystem : EntitySystem
         }
 
         StopGive(robot, state, replan: false);
+        ClearBeaconTarget(robot, state);
         state.StepTarget = null;
         state.GiveTarget = speaker;
         state.LastGiveTargetPosition = null;
@@ -1178,6 +1562,7 @@ public sealed partial class RobotCompanionSystem : EntitySystem
         }
 
         StopGive(robot, state, replan: false);
+        ClearBeaconTarget(robot, state);
         state.ChargeTarget = charger;
         state.FollowTarget = null;
         state.StepTarget = null;
@@ -1426,7 +1811,7 @@ public sealed partial class RobotCompanionSystem : EntitySystem
 
             if (comp.AllowFollowOrders && HasComp<ActorComponent>(speaker))
             {
-                if (intent.Action != RobotAction.None || intent.Move != Vector2.Zero || intent.Turn != 0f)
+                if (intent.Action != RobotAction.None || intent.Move != Vector2.Zero || intent.Turn != 0f || !string.IsNullOrWhiteSpace(intent.BeaconName))
                     AbortCharging(robot, state);
 
                 switch (intent.Action)
@@ -1446,6 +1831,19 @@ public sealed partial class RobotCompanionSystem : EntitySystem
                     case RobotAction.Charge:
                         StartCharging(robot, comp, state);
                         break;
+                }
+
+                if (!string.IsNullOrWhiteSpace(intent.BeaconName))
+                {
+                    if (TryFindBeaconByName(robot, intent.BeaconName, out var beacon, out var beaconName))
+                    {
+                        StartBeaconNavigation(robot, beacon, comp, state);
+                        _sawmill.Info($"[ROBOT] {ToPrettyString(robot)}: направляется к маяку {beaconName}.");
+                    }
+                    else
+                    {
+                        Say(robot, Loc.GetString("robot-companion-beacon-not-found", ("beacon", intent.BeaconName)));
+                    }
                 }
 
                 if (intent.Move != Vector2.Zero)
@@ -1612,6 +2010,7 @@ public sealed partial class RobotCompanionSystem : EntitySystem
             actions.Add("[CHARGE] идти заряжаться");
             actions.Add("[MOVE вперёд вправо] шаг (тайлы от -5 до 5)");
             actions.Add("[TURN градусы] повернуться");
+            actions.Add("[BEACON название] идти к навигационному маяку на этой сетке (например, Бриг, Гид, Медотсек)");
         }
 
         if (comp.AllowDrinks || comp.AllowServeTea)
@@ -1657,6 +2056,10 @@ public sealed partial class RobotCompanionSystem : EntitySystem
             var seconds = (int) Math.Ceiling((state.NextSpawn - _timing.CurTime).TotalSeconds);
             parts.Add($"принтер еды и напитков будет готов через {seconds} с");
         }
+
+        var beacons = GetBeaconNamesOnGrid(robot);
+        if (beacons.Count > 0)
+            parts.Add("маяки на сетке: " + string.Join(", ", beacons.Take(12)));
 
         return "Состояние: " + string.Join("; ", parts) + ".";
     }
@@ -1767,6 +2170,13 @@ public sealed partial class RobotCompanionSystem : EntitySystem
 
         if (GiveMarker.IsMatch(text))
             intent.Give = true;
+
+        if (BeaconMarker.Matches(text) is { Count: > 0 } beaconMatches)
+        {
+            var value = beaconMatches[^1].Groups[1].Value.Trim();
+            if (value.Length > 0)
+                intent.BeaconName = value;
+        }
 
         if (MoveMarker.Matches(text) is { Count: > 0 } moves)
         {
@@ -1913,6 +2323,7 @@ public sealed partial class RobotCompanionSystem : EntitySystem
         public string Spoken = string.Empty;
         public string? DrinkKey;
         public string? FoodKey;
+        public string? BeaconName;
         public bool Give;
         public readonly List<string> Emotes = new();
     }
@@ -1923,6 +2334,7 @@ public sealed partial class RobotCompanionSystem : EntitySystem
         public bool Busy;
         public TimeSpan NextReply;
         public EntityUid? FollowTarget;
+        public EntityUid? BeaconTarget;
         public EntityUid? ChargeTarget;
         public bool Charging;
         public EntityCoordinates? StepTarget;

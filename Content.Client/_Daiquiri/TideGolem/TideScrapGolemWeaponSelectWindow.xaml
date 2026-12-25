@@ -1,0 +1,11 @@
+<DefaultWindow xmlns="https://spacestation14.io"
+               Title="Выбор оружия"
+               MinSize="280 220">
+    <BoxContainer Orientation="Vertical" SeparationOverride="6">
+        <Label Name="InfoLabel" StyleClasses="LabelSubText" />
+        <ScrollContainer VerticalExpand="True" MinHeight="160">
+            <BoxContainer Name="GunsContainer" Orientation="Vertical" SeparationOverride="4" />
+        </ScrollContainer>
+        <Button Name="ClearButton" Text="Сбросить выбор" />
+    </BoxContainer>
+</DefaultWindow>

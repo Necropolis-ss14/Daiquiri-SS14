@@ -2,6 +2,15 @@ ui-vote-type-restart = Restart round
 ui-vote-type-gamemode = Next gamemode
 ui-vote-type-map = Next map
 ui-vote-type-votekick = Votekick
+ui-vote-type-smes = SMES debug
+
+## SMES debug vote
+ui-vote-smes-title = Connect the station's SMES units to the bluespace power channel?
+ui-vote-smes-yes = Connect
+ui-vote-smes-no = Do not connect
+ui-vote-smes-abstain = Abstain
+ui-vote-smes-success = Центком подключил станционные СМЭСы к блюспейс каналу питания.
+ui-vote-smes-failed = The SMES connection vote failed (requires {$ratio} yes votes).
 
 # Votekick reasons
 ui-vote-votekick-type-raiding = Raiding

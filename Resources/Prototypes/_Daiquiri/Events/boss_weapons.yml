@@ -40,6 +40,10 @@
   id: SpearBossTazinide
   description: Кустарное копьё, наконечник которого обмазан токсином. При ударе вводит в жертву дозу тазинида. Не ломается и возвращается в руку владельца.
   components:
+  - type: Sprite
+    sprite: _Daiquiri/Objects/Weapons/boss_spear.rsi
+    layers:
+    - state: spear
   - type: InjectOnHit
     limit: 20
     reagents:

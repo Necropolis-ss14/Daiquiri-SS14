@@ -20,7 +20,7 @@ public sealed partial class KatanaStanceVisualsSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<KatanaStanceComponent, ComponentStartup>(OnStartup);
-        SubscribeLocalEvent<ItemToggleComponent, ItemToggledEvent>(OnToggled);
+        SubscribeLocalEvent<SpriteComponent, ItemToggledEvent>(OnToggled);
         SubscribeLocalEvent<KatanaStanceComponent, GetInhandVisualsEvent>(OnGetInhandVisuals, after: new[] { typeof(ItemSystem) });
         SubscribeLocalEvent<KatanaStanceComponent, GetEquipmentVisualsEvent>(OnGetEquipmentVisuals);
     }
@@ -30,7 +30,7 @@ public sealed partial class KatanaStanceVisualsSystem : EntitySystem
         UpdateSprite(ent);
     }
 
-    private void OnToggled(Entity<ItemToggleComponent> ent, ref ItemToggledEvent args)
+    private void OnToggled(Entity<SpriteComponent> ent, ref ItemToggledEvent args)
     {
         if (TryComp<KatanaStanceComponent>(ent.Owner, out var stance))
             UpdateSprite((ent.Owner, stance));

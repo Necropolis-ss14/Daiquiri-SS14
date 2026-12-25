@@ -29,7 +29,12 @@ public enum StandardVoteType : byte
     /// <summary>
     /// Vote to extend the pre-round lobby timer.
     /// </summary>
-    ExtendLobby
+    ExtendLobby,
+
+    /// <summary>
+    /// Vote to connect the station's SMES units to the bluespace power channel.
+    /// </summary>
+    Smes
     // Starlight-end
 }
 

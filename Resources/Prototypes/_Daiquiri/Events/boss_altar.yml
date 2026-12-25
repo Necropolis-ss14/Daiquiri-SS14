@@ -1,0 +1,129 @@
+- type: entity
+  id: EffectBossCommandMark
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+  - type: Sprite
+    sprite: _Daiquiri/Effects/command_mark.rsi
+    state: mark
+    offset: "0,0.65"
+    drawdepth: OverMobs
+    noRot: true
+
+- type: entity
+  id: StructureTideAltar
+  name: Алтарь Корпуса Смерти Тайда
+  description: Сваренный из ворованных тулбоксов и слепой ярости техтоннелей тотем. Кровавое око в центре жадно следит за каждым шагом... Кажется, оно только что моргнуло?
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _Daiquiri/Structures/tide_altar.rsi
+    state: altar
+    offset: "0,0.45"
+    drawdepth: Mobs
+    noRot: true
+  - type: PointLight
+    radius: 3.2
+    energy: 2.2
+    color: "#DC2626"
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 1000
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          EffectSparks:
+            min: 2
+            max: 3
+          PuddleBlood:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: BossTideAltar
+    gazeRadius: 8
+
+- type: entity
+  parent: StructureTideAltar
+  id: StructureTideAltarImpaled
+  name: Жертвенный Алтарь Тайда
+  description: Жуткое напоминание о том, что бывает со службой безопасности в тёмных коридорах. Пока этот монумент стоит, коллективное безумие тайда питает их вожака силой.
+  components:
+  - type: Sprite
+    sprite: _Daiquiri/Structures/tide_altar_2.rsi
+    state: altar2
+    offset: "0,0.45"
+    drawdepth: Mobs
+    noRot: true
+  - type: BossTideAltar
+    gazeRadius: 0
+    bossDamageRedirectRatio: 0.3
+
+- type: entity
+  parent: StructureTideAltar
+  id: StructureTideAltarCE
+  name: Инженерный Алтарь Тайда
+  description: Безумный гибрид заспиртованного мозга, топора и скрученной на синюю изоленту проводки. Монитор давно сгорел, но из банки доносится чьё-то тихое бормотание.
+  components:
+  - type: Sprite
+    sprite: _Daiquiri/Structures/tide_altar_ce.rsi
+    state: altar_ce
+    offset: "0,0.45"
+    drawdepth: Mobs
+    noRot: true
+  - type: BossTideAltar
+    gazeRadius: 0
+    wireChaosRadius: 8
+
+- type: entity
+  parent: StructureTideAltar
+  id: StructureTideAltarERT
+  name: Трофейный Алтарь ОБР
+  description: Осквернённая броня элитного отряда, насаженная на ржавую арматуру в назидание Центкому. От одного взгляда на это пугало у бойцов опускаются руки.
+  components:
+  - type: Sprite
+    sprite: _Daiquiri/Structures/tide_altar_ert.rsi
+    state: altar_ert
+    offset: "0,0.45"
+    drawdepth: Mobs
+    noRot: true
+  - type: BossTideAltar
+    gazeRadius: 0
+    minionBuffRadius: 8
+
+- type: entity
+  parent: StructureTideAltar
+  id: StructureTideAltarRadio
+  name: Радиотранслятор Веры Тайда
+  description: Кустарный ретранслятор, вещающий гимн Тайда на всех частотах подпространства. Штырь на верхушке гудит от нестабильной аномалии, искажающей реальность вокруг.
+  components:
+  - type: Sprite
+    sprite: _Daiquiri/Structures/tide_altar_radio.rsi
+    state: altar_radio
+    offset: "0,0.45"
+    drawdepth: Mobs
+    noRot: true
+  - type: BossTideAltar
+    gazeRadius: 0
+    radioIllusionRadius: 8

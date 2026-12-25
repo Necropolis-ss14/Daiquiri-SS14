@@ -11,6 +11,11 @@ robot-companion-thinking = задумывается
 
 robot-companion-no-charger = Рядом нет зарядной станции — подзарядиться негде.
 
+robot-companion-stopped = Стою.
+robot-companion-beacon-en-route = Иду к маяку «{$beacon}».
+robot-companion-beacon-not-found = Не нашёл маяк «{$beacon}» на этой сетке.
+robot-companion-beacon-lost = Маяк потерян.
+
 robot-companion-charged = Заряд полный, я снова готов к работе.
 
 robot-companion-ui-title = Настройка робота

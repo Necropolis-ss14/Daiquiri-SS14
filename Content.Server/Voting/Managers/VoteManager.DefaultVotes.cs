@@ -85,6 +85,9 @@ namespace Content.Server.Voting.Managers
                     timeoutVote = false;
                     CreateExtendLobbyVote(initiator);
                     break;
+                case StandardVoteType.Smes:
+                    CreateSmesVote(initiator);
+                    break;
                 // Starlight-end
                 default:
                     throw new ArgumentOutOfRangeException(nameof(voteType), voteType, null);

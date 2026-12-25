@@ -131,7 +131,7 @@ namespace Content.Shared.Movement.Systems
             entity.Comp.LastInputTick = GameTick.Zero;
             entity.Comp.LastInputSubTick = 0;
 
-            Vector2 vector2 = DirVecForButtons(entity.Comp.HeldMoveButtons);
+            Vector2 vector2 = DirVecForButtons(entity.Comp.HeldMoveButtons, entity.Owner);
             Vector2i vector2i = new Vector2i((int)vector2.X, (int)vector2.Y);
             Direction dir = (vector2i == Vector2i.Zero) ? Direction.Invalid : vector2i.AsDirection();
 
@@ -427,7 +427,7 @@ namespace Content.Shared.Movement.Systems
                 // Outside of simulation we'll be running client predicted movement per-frame.
                 // So return a full-length vector as if it's a full tick.
                 // Physics system will have the correct time step anyways.
-                var immediateDir = DirVecForButtons(mover.HeldMoveButtons);
+                var immediateDir = DirVecForButtons(mover.HeldMoveButtons, mover.Owner);
                 return mover.Sprinting ? (Vector2.Zero, immediateDir) : (immediateDir, Vector2.Zero);
             }
 
@@ -448,7 +448,7 @@ namespace Content.Shared.Movement.Systems
                 remainingFraction = (ushort.MaxValue - mover.LastInputSubTick) / (float) ushort.MaxValue;
             }
 
-            var curDir = DirVecForButtons(mover.HeldMoveButtons) * remainingFraction;
+            var curDir = DirVecForButtons(mover.HeldMoveButtons, mover.Owner) * remainingFraction;
 
             if (mover.Sprinting)
             {
@@ -495,7 +495,7 @@ namespace Content.Shared.Movement.Systems
 
                 ref var lastMoveAmount = ref entity.Comp.Sprinting ? ref entity.Comp.CurTickSprintMovement : ref entity.Comp.CurTickWalkMovement;
 
-                lastMoveAmount += DirVecForButtons(entity.Comp.HeldMoveButtons) * fraction;
+                lastMoveAmount += DirVecForButtons(entity.Comp.HeldMoveButtons, entity.Owner) * fraction;
 
                 entity.Comp.LastInputSubTick = subTick;
             }
@@ -534,7 +534,7 @@ namespace Content.Shared.Movement.Systems
         /// <summary>
         ///     Retrieves the normalized direction vector for a specified combination of movement keys.
         /// </summary>
-        private Vector2 DirVecForButtons(MoveButtons buttons)
+        private Vector2 DirVecForButtons(MoveButtons buttons, EntityUid? uid = null)
         {
             // key directions are in screen coordinates
             // _moveDir is in world coordinates
@@ -557,7 +557,7 @@ namespace Content.Shared.Movement.Systems
             if (vec.LengthSquared() > 1.0e-6)
             {
                 // Normalize so that diagonals aren't faster or something.
-                vec = vec.Normalized();
+                vec = vec.Normalized(); if (uid != null && HasComp<Content.Shared._Daiquiri.Boss.TideWireInvertComponent>(uid.Value)) vec = -vec;
             }
 
             return vec;

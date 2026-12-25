@@ -354,6 +354,10 @@ namespace Content.Server.Voting.Managers
             isAdmin = false;
             timeSpan = default;
 
+            // SMES debug vote is only available while up to 5 living players are on station.
+            if (voteType == StandardVoteType.Smes && !CanCallSmesVote())
+                return false;
+
             // Admins can always call votes.
             if (_adminMgr.HasAdminFlag(initiator, AdminFlags.Moderator))
             {
