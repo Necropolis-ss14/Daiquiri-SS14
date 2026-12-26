@@ -440,7 +440,7 @@ public sealed partial class RobotCompanionSystem : EntitySystem
         }
 
         comp.AddressName = ClampText(msg.AddressName, 48).Trim();
-        comp.CustomPrompt = ClampText(msg.CustomPrompt, 1500).Trim();
+        comp.CustomPrompt = ClampText(msg.CustomPrompt, 100).Trim();
         comp.Mode = NormalizeMode(msg.Mode);
         comp.RespondToSpeech = msg.RespondToSpeech;
         comp.AllowFollowOrders = msg.AllowFollowOrders;

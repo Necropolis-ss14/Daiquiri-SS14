@@ -61,8 +61,7 @@ public sealed partial class AIHelpSystem : SharedAIHelpSystem
 
     private HttpClient? _http;
     private readonly SemaphoreSlim _tokenLock = new(1, 1);
-    private string? _cachedAccessToken;
-    private DateTime _accessTokenExpires = DateTime.MinValue;
+    private readonly Dictionary<string, (string Token, DateTime Expires)> _accessTokens = new();
 
     public override void Initialize()
     {
@@ -118,22 +117,29 @@ public sealed partial class AIHelpSystem : SharedAIHelpSystem
         => _config.GetCVar(DaiquiriCCVars.AIHelpAuthType).Equals("gigachat", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
+    ///     gpt-oss models spend part of max_tokens on hidden reasoning. Low effort keeps enough
+    ///     budget for the visible reply, which matters for short robot responses.
+    /// </summary>
+    private static bool UsesLowReasoningEffort(string model)
+        => model.Contains("gpt-oss", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
     ///     GigaChat uses OAuth2: the authorization key is exchanged for a short-lived access token
     ///     (30 minutes by default), which is then used as a Bearer token.
     /// </summary>
     private async Task<string?> GetAccessTokenAsync(string authKey, CancellationToken cancel)
     {
-        if (_cachedAccessToken != null && DateTime.UtcNow < _accessTokenExpires)
+        if (_accessTokens.TryGetValue(authKey, out var cached) && DateTime.UtcNow < cached.Expires)
         {
-            _sawmill.Debug($"[AIHelp] OAuth: берём кэшированный токен ({Mask(_cachedAccessToken)}, действует до {_accessTokenExpires:HH:mm:ss} UTC).");
-            return _cachedAccessToken;
+            _sawmill.Debug($"[AIHelp] OAuth: берём кэшированный токен ({Mask(cached.Token)}, действует до {cached.Expires:HH:mm:ss} UTC).");
+            return cached.Token;
         }
 
         await _tokenLock.WaitAsync(cancel);
         try
         {
-            if (_cachedAccessToken != null && DateTime.UtcNow < _accessTokenExpires)
-                return _cachedAccessToken;
+            if (_accessTokens.TryGetValue(authKey, out cached) && DateTime.UtcNow < cached.Expires)
+                return cached.Token;
 
             var url = _config.GetCVar(DaiquiriCCVars.AIHelpOAuthUrl);
             var scope = _config.GetCVar(DaiquiriCCVars.AIHelpOAuthScope);
@@ -175,13 +181,13 @@ public sealed partial class AIHelpSystem : SharedAIHelpSystem
                 return null;
             }
 
-            _cachedAccessToken = parsed.AccessToken;
-            _accessTokenExpires = parsed.ExpiresAt > 0
+            var expires = parsed.ExpiresAt > 0
                 ? DateTimeOffset.FromUnixTimeMilliseconds(parsed.ExpiresAt).UtcDateTime - TimeSpan.FromSeconds(60)
                 : DateTime.UtcNow.AddMinutes(25);
+            _accessTokens[authKey] = (parsed.AccessToken, expires);
 
-            _sawmill.Info($"[AIHelp] OAuth: токен получен за {watch.ElapsedMilliseconds} мс ({Mask(parsed.AccessToken)}), запросы работают до {_accessTokenExpires:HH:mm:ss} UTC.");
-            return _cachedAccessToken;
+            _sawmill.Info($"[AIHelp] OAuth: токен получен за {watch.ElapsedMilliseconds} мс ({Mask(parsed.AccessToken)}), запросы работают до {expires:HH:mm:ss} UTC.");
+            return parsed.AccessToken;
         }
         finally
         {
@@ -206,20 +212,10 @@ public sealed partial class AIHelpSystem : SharedAIHelpSystem
             return;
         }
 
-        var apiKey = _config.GetCVar(DaiquiriCCVars.AIHelpApiKey);
-        if (string.IsNullOrWhiteSpace(apiKey))
+        if (BuildEndpoints().Count == 0)
         {
             SendError(session, "ai-help-not-configured");
-            _sawmill.Warning($"[AIHelp] {session.Name}: запрос при пустом aihelp.api_key — настрой сервер (server_config.toml).");
-            return;
-        }
-
-        // У API-cvar нет значений по умолчанию: адрес и модель должны быть заданы в конфиге сервера.
-        if (string.IsNullOrWhiteSpace(_config.GetCVar(DaiquiriCCVars.AIHelpApiUrl)) ||
-            string.IsNullOrWhiteSpace(_config.GetCVar(DaiquiriCCVars.AIHelpModel)))
-        {
-            SendError(session, "ai-help-not-configured");
-            _sawmill.Warning($"[AIHelp] {session.Name}: не заданы aihelp.api_url или aihelp.model — настрой сервер (server_config.toml).");
+            _sawmill.Warning($"[AIHelp] {session.Name}: не заданы основной или резервный API (aihelp.api_key/api_url/model) — настрой сервер (server_config.toml).");
             return;
         }
 
@@ -363,6 +359,37 @@ public sealed partial class AIHelpSystem : SharedAIHelpSystem
         }
     }
 
+    private sealed record AIHelpEndpoint(string Label, string Url, string Model, string ApiKey);
+
+    private List<AIHelpEndpoint> BuildEndpoints()
+    {
+        var primaryUrl = _config.GetCVar(DaiquiriCCVars.AIHelpApiUrl).Trim();
+        var primaryModel = _config.GetCVar(DaiquiriCCVars.AIHelpModel).Trim();
+        var primaryKey = _config.GetCVar(DaiquiriCCVars.AIHelpApiKey).Trim();
+
+        var endpoints = new List<AIHelpEndpoint>();
+        if (primaryKey.Length > 0 && primaryUrl.Length > 0 && primaryModel.Length > 0)
+            endpoints.Add(new AIHelpEndpoint("основной", primaryUrl, primaryModel, primaryKey));
+
+        var reserveKey = _config.GetCVar(DaiquiriCCVars.AIHelpReserveApiKey).Trim();
+        if (reserveKey.Length > 0)
+        {
+            var reserveUrl = _config.GetCVar(DaiquiriCCVars.AIHelpReserveApiUrl).Trim();
+            var reserveModel = _config.GetCVar(DaiquiriCCVars.AIHelpReserveModel).Trim();
+            if (reserveUrl.Length == 0)
+                reserveUrl = primaryUrl;
+            if (reserveModel.Length == 0)
+                reserveModel = primaryModel;
+
+            if (reserveUrl.Length > 0 && reserveModel.Length > 0)
+                endpoints.Add(new AIHelpEndpoint("резервный", reserveUrl, reserveModel, reserveKey));
+            else
+                _sawmill.Warning("[AIHelp] резервный API-ключ задан, но reserve_api_url/reserve_model не настроены — резерв пропущен.");
+        }
+
+        return endpoints;
+    }
+
     public async Task<AIHelpCompletion> CompleteAsync(
         IReadOnlyList<AIHelpChatMessage> history,
         string systemPrompt,
@@ -371,13 +398,8 @@ public sealed partial class AIHelpSystem : SharedAIHelpSystem
         int? maxTokens = null,
         float? temperature = null)
     {
-        var url = _config.GetCVar(DaiquiriCCVars.AIHelpApiUrl);
-        var model = _config.GetCVar(DaiquiriCCVars.AIHelpModel);
-        var apiKey = _config.GetCVar(DaiquiriCCVars.AIHelpApiKey);
-
-        if (string.IsNullOrWhiteSpace(apiKey) ||
-            string.IsNullOrWhiteSpace(url) ||
-            string.IsNullOrWhiteSpace(model))
+        var endpoints = BuildEndpoints();
+        if (endpoints.Count == 0)
         {
             _sawmill.Warning($"[AIHelp] {tag}: не заданы aihelp.api_key/api_url/model — запрос невозможен.");
             return AIHelpCompletion.Fail(AIHelpCompletionStatus.NotConfigured);
@@ -391,83 +413,125 @@ public sealed partial class AIHelpSystem : SharedAIHelpSystem
             messages.Add(new AIHelpChatMessage { Role = "system", Content = systemPrompt });
         messages.AddRange(history);
 
-        var payload = new AIHelpApiRequest
-        {
-            Model = model,
-            Messages = messages,
-            MaxTokens = usedMaxTokens,
-            Temperature = usedTemperature
-        };
-
-        _sawmill.Info($"[AIHelp] {tag}: POST {url} (model={model}, auth={(IsGigaChat() ? "gigachat" : "bearer")}, сообщений {messages.Count}, история {history.Count}, max_tokens={usedMaxTokens}, temperature={usedTemperature}).");
         if (!string.IsNullOrWhiteSpace(systemPrompt))
             _sawmill.Debug($"[AIHelp] {tag}: system ({systemPrompt.Length} симв.): {Short(systemPrompt, 300)}");
         foreach (var m in messages)
             _sawmill.Debug($"[AIHelp] {tag}: → {m.Role}: {Short(m.Content, 400)}");
 
         var watch = Stopwatch.StartNew();
-        try
+        var lastStatus = AIHelpCompletionStatus.ApiError;
+
+        for (var endpointIndex = 0; endpointIndex < endpoints.Count; endpointIndex++)
         {
-            var bearer = apiKey;
-            if (IsGigaChat())
+            var endpoint = endpoints[endpointIndex];
+
+            if (cancel.IsCancellationRequested)
             {
-                var token = await GetAccessTokenAsync(apiKey, cancel);
-                if (string.IsNullOrWhiteSpace(token))
+                lastStatus = AIHelpCompletionStatus.Timeout;
+                break;
+            }
+
+            var reasoningEffort = UsesLowReasoningEffort(endpoint.Model) ? "low" : null;
+            _sawmill.Info($"[AIHelp] {tag} [{endpoint.Label}]: POST {endpoint.Url} (model={endpoint.Model}, auth={(IsGigaChat() ? "gigachat" : "bearer")}, сообщений {messages.Count}, история {history.Count}, max_tokens={usedMaxTokens}, temperature={usedTemperature}{(reasoningEffort != null ? $", reasoning_effort={reasoningEffort}" : string.Empty)}).");
+
+            try
+            {
+                var bearer = endpoint.ApiKey;
+                if (IsGigaChat())
                 {
-                    _sawmill.Error($"[AIHelp] {tag}: не удалось получить токен GigaChat.");
-                    return AIHelpCompletion.Fail(AIHelpCompletionStatus.AuthError);
+                    var token = await GetAccessTokenAsync(endpoint.ApiKey, cancel);
+                    if (string.IsNullOrWhiteSpace(token))
+                    {
+                        _sawmill.Error($"[AIHelp] {tag} [{endpoint.Label}]: не удалось получить токен GigaChat.");
+                        lastStatus = AIHelpCompletionStatus.AuthError;
+                        continue;
+                    }
+
+                    bearer = token;
                 }
 
-                bearer = token;
+                var requestMaxTokens = usedMaxTokens;
+                const int maxRetryMaxTokens = 2048;
+                for (var attempt = 0; attempt < 2; attempt++)
+                {
+                    var payload = new AIHelpApiRequest
+                    {
+                        Model = endpoint.Model,
+                        Messages = messages,
+                        MaxTokens = requestMaxTokens,
+                        Temperature = usedTemperature,
+                        ReasoningEffort = reasoningEffort
+                    };
+
+                    using var request = new HttpRequestMessage(HttpMethod.Post, endpoint.Url)
+                    {
+                        Content = JsonContent.Create(payload)
+                    };
+                    request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", bearer);
+                    request.Headers.UserAgent.ParseAdd("LightLine-AIHelp/1.0");
+                    request.Headers.Accept.ParseAdd("application/json");
+
+                    var httpWatch = Stopwatch.StartNew();
+                    using var response = await GetHttpClient().SendAsync(request, cancel);
+                    var body = await response.Content.ReadAsStringAsync(cancel);
+                    httpWatch.Stop();
+
+                    _sawmill.Info($"[AIHelp] {tag} [{endpoint.Label}]: HTTP {(int) response.StatusCode} {response.ReasonPhrase} за {httpWatch.ElapsedMilliseconds} мс, получено {body.Length} байт (max_tokens={requestMaxTokens}).");
+                    _sawmill.Debug($"[AIHelp] {tag} [{endpoint.Label}]: тело ответа: {Short(body, 4000)}");
+
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        _sawmill.Error($"[AIHelp] {tag} [{endpoint.Label}]: API вернул {(int) response.StatusCode} {response.ReasonPhrase}: {Short(body, 2000)}");
+                        lastStatus = AIHelpCompletionStatus.ApiError;
+                        break;
+                    }
+
+                    var parsed = JsonSerializer.Deserialize<AIHelpApiResponse>(body);
+                    var choice = parsed?.Choices is { Count: > 0 } choices ? choices[0] : null;
+                    var reply = choice?.Message?.Content?.Trim() ?? string.Empty;
+                    var finishReason = choice?.FinishReason;
+
+                    if (string.IsNullOrWhiteSpace(reply))
+                    {
+                        if (string.Equals(finishReason, "length", StringComparison.OrdinalIgnoreCase) &&
+                            attempt == 0 &&
+                            requestMaxTokens < maxRetryMaxTokens)
+                        {
+                            var retryMaxTokens = Math.Min(Math.Max(requestMaxTokens * 3, requestMaxTokens + 512), maxRetryMaxTokens);
+                            _sawmill.Warning($"[AIHelp] {tag} [{endpoint.Label}]: пустой ответ при finish_reason=length (max_tokens={requestMaxTokens}) — повтор с max_tokens={retryMaxTokens}.");
+                            requestMaxTokens = retryMaxTokens;
+                            continue;
+                        }
+
+                        _sawmill.Warning($"[AIHelp] {tag} [{endpoint.Label}]: API вернул пустой ответ (finish_reason={finishReason ?? "null"}), тело: {Short(body, 2000)}");
+                        lastStatus = AIHelpCompletionStatus.Empty;
+                        break;
+                    }
+
+                    var usedModel = parsed?.Model ?? endpoint.Model;
+                    _sawmill.Info($"[AIHelp] {tag} [{endpoint.Label}]: ответ модели {usedModel}{FormatUsage(parsed?.Usage)}, {reply.Length} симв.: {Short(reply, 500)}");
+                    return new AIHelpCompletion(AIHelpCompletionStatus.Ok, reply, parsed?.Usage?.TotalTokens ?? 0, usedModel);
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                _sawmill.Warning($"[AIHelp] {tag} [{endpoint.Label}]: запрос отменён или истёк таймаут через {watch.ElapsedMilliseconds} мс.");
+                lastStatus = AIHelpCompletionStatus.Timeout;
+                if (cancel.IsCancellationRequested)
+                    break;
+            }
+            catch (Exception e)
+            {
+                _sawmill.Error($"[AIHelp] {tag} [{endpoint.Label}]: ошибка через {watch.ElapsedMilliseconds} мс: {e}");
+                lastStatus = AIHelpCompletionStatus.ApiError;
             }
 
-            using var request = new HttpRequestMessage(HttpMethod.Post, url)
-            {
-                Content = JsonContent.Create(payload)
-            };
-            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", bearer);
-            request.Headers.UserAgent.ParseAdd("LightLine-AIHelp/1.0");
-            request.Headers.Accept.ParseAdd("application/json");
-
-            var httpWatch = Stopwatch.StartNew();
-            using var response = await GetHttpClient().SendAsync(request, cancel);
-            var body = await response.Content.ReadAsStringAsync(cancel);
-            httpWatch.Stop();
-
-            _sawmill.Info($"[AIHelp] {tag}: HTTP {(int) response.StatusCode} {response.ReasonPhrase} за {httpWatch.ElapsedMilliseconds} мс, получено {body.Length} байт.");
-            _sawmill.Debug($"[AIHelp] {tag}: тело ответа: {Short(body, 4000)}");
-
-            if (!response.IsSuccessStatusCode)
-            {
-                _sawmill.Error($"[AIHelp] {tag}: API вернул {(int) response.StatusCode} {response.ReasonPhrase}: {Short(body, 2000)}");
-                return AIHelpCompletion.Fail(AIHelpCompletionStatus.ApiError);
-            }
-
-            var parsed = JsonSerializer.Deserialize<AIHelpApiResponse>(body);
-            var reply = parsed?.Choices is { Count: > 0 } choices
-                ? choices[0].Message?.Content?.Trim() ?? string.Empty
-                : string.Empty;
-
-            if (string.IsNullOrWhiteSpace(reply))
-            {
-                _sawmill.Warning($"[AIHelp] {tag}: API вернул пустой ответ, тело: {Short(body, 2000)}");
-                return AIHelpCompletion.Fail(AIHelpCompletionStatus.Empty);
-            }
-
-            var usedModel = parsed?.Model ?? model;
-            _sawmill.Info($"[AIHelp] {tag}: ответ модели {usedModel}{FormatUsage(parsed?.Usage)}, {reply.Length} симв.: {Short(reply, 500)}");
-            return new AIHelpCompletion(AIHelpCompletionStatus.Ok, reply, parsed?.Usage?.TotalTokens ?? 0, usedModel);
+            if (endpointIndex + 1 < endpoints.Count)
+                _sawmill.Warning($"[AIHelp] {tag}: запрос через {endpoint.Label} API не удался ({lastStatus}) — пробую резервный API.");
         }
-        catch (OperationCanceledException)
-        {
-            _sawmill.Warning($"[AIHelp] {tag}: запрос отменён или истёк таймаут через {watch.ElapsedMilliseconds} мс.");
-            return AIHelpCompletion.Fail(AIHelpCompletionStatus.Timeout);
-        }
-        catch (Exception e)
-        {
-            _sawmill.Error($"[AIHelp] {tag}: ошибка через {watch.ElapsedMilliseconds} мс: {e}");
-            return AIHelpCompletion.Fail(AIHelpCompletionStatus.ApiError);
-        }
+
+        _sawmill.Warning($"[AIHelp] {tag}: все API-эндпоинты недоступны ({lastStatus}).");
+        return AIHelpCompletion.Fail(lastStatus);
     }
 
     private string LocalizeFailure(AIHelpCompletionStatus status)
@@ -654,6 +718,10 @@ public sealed partial class AIHelpSystem : SharedAIHelpSystem
         [JsonPropertyName("temperature")]
         public float Temperature { get; set; }
 
+        [JsonPropertyName("reasoning_effort")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? ReasoningEffort { get; set; }
+
         [JsonPropertyName("stream")]
         public bool Stream { get; set; }
     }
@@ -695,5 +763,8 @@ public sealed partial class AIHelpSystem : SharedAIHelpSystem
     {
         [JsonPropertyName("message")]
         public AIHelpChatMessage? Message { get; set; }
+
+        [JsonPropertyName("finish_reason")]
+        public string? FinishReason { get; set; }
     }
 }

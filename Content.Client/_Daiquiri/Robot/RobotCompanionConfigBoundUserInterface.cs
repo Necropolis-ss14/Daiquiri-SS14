@@ -238,6 +238,8 @@ public sealed class RobotHologramControl : Control
 
 public sealed class RobotCompanionConfigWindow : FancyWindow
 {
+    private const int CustomPromptMaxLength = 100;
+
     private static readonly Color Cyan = Color.FromHex("#1DE9FF");
     private static readonly Color Violet = Color.FromHex("#8A5CFF");
     private static readonly Color SoftText = Color.FromHex("#D7F7FF");
@@ -643,9 +645,19 @@ public sealed class RobotCompanionConfigWindow : FancyWindow
         _promptEdit.HorizontalExpand = true;
         _promptEdit.VerticalExpand = true;
         _promptEdit.Placeholder = new Rope.Leaf("Например: вежливый, любит порядок и чай...");
+        _promptEdit.OnTextChanged += args =>
+        {
+            var text = Rope.Collapse(args.TextRope);
+            if (text.Length <= CustomPromptMaxLength)
+                return;
+
+            var cursor = _promptEdit.CursorPosition;
+            _promptEdit.TextRope = new Rope.Leaf(text[..CustomPromptMaxLength]);
+            _promptEdit.CursorPosition = cursor;
+        };
         page.AddChild(_promptEdit);
 
-        page.AddChild(MakeText("До 1500 символов.", MutedText));
+        page.AddChild(MakeText($"До {CustomPromptMaxLength} символов.", MutedText));
 
         var resetButton = MakeButton("Сбросить", "#FF3CAC", "#24101E", Color.FromHex("#FFB3DE"));
         resetButton.OnPressed += _ => _promptEdit.TextRope = Rope.Leaf.Empty;
@@ -864,17 +876,6 @@ public sealed class RobotCompanionConfigWindow : FancyWindow
         }
     }
 
-    private string GetSelectedModeAddress()
-    {
-        if (_modes.Count > 0)
-        {
-            var idx = Math.Clamp(_modeOption.SelectedId, 0, _modes.Count - 1);
-            return _modes[idx].AddressName ?? string.Empty;
-        }
-
-        return string.Empty;
-    }
-
     private void ApplyModeAddress(int index)
     {
         if (index < 0 || index >= _modes.Count)
@@ -959,11 +960,15 @@ public sealed class RobotCompanionConfigWindow : FancyWindow
 
     private void ApplyPressed()
     {
+        var customPrompt = Rope.Collapse(_promptEdit.TextRope).Trim();
+        if (customPrompt.Length > CustomPromptMaxLength)
+            customPrompt = customPrompt[..CustomPromptMaxLength].TrimEnd();
+
         var message = new RobotCompanionConfigUpdateMessage
         {
             EntityName = _nameEdit.Text ?? string.Empty,
             AddressName = _addressEdit.Text ?? string.Empty,
-            CustomPrompt = Rope.Collapse(_promptEdit.TextRope).Trim(),
+            CustomPrompt = customPrompt,
             Mode = _modes.Count > 0
                 ? _modes[Math.Clamp(_modeOption.SelectedId, 0, _modes.Count - 1)].Id
                 : "companion",
@@ -1086,10 +1091,7 @@ public sealed class RobotCompanionConfigWindow : FancyWindow
             SelectMode(state.Mode ?? "companion");
 
         _nameEdit.SetText(state.EntityName ?? string.Empty);
-        var address = state.AddressName ?? string.Empty;
-        if (string.IsNullOrWhiteSpace(address))
-            address = GetSelectedModeAddress();
-        _addressEdit.SetText(address);
+        _addressEdit.SetText(state.AddressName ?? string.Empty);
         _promptEdit.TextRope = new Rope.Leaf(state.CustomPrompt ?? string.Empty);
 
         var sexIndex = Array.IndexOf(SexIds, (state.Sex ?? string.Empty).ToLowerInvariant());

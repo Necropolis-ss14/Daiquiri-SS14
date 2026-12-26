@@ -33,6 +33,20 @@ public sealed class DaiquiriCCVars
         CVarDef.Create("aihelp.api_key", "", CVar.SERVERONLY | CVar.CONFIDENTIAL);
 
     /// <summary>
+    ///     Optional reserve endpoint/key used when the primary API request fails (HTTP error,
+    ///     quota/rate limit, empty response or network error). Empty by default.
+    ///     If reserve_api_url/reserve_model are empty, the primary values are reused.
+    /// </summary>
+    public static readonly CVarDef<string> AIHelpReserveApiUrl =
+        CVarDef.Create("aihelp.reserve_api_url", "", CVar.SERVERONLY);
+
+    public static readonly CVarDef<string> AIHelpReserveApiKey =
+        CVarDef.Create("aihelp.reserve_api_key", "", CVar.SERVERONLY | CVar.CONFIDENTIAL);
+
+    public static readonly CVarDef<string> AIHelpReserveModel =
+        CVarDef.Create("aihelp.reserve_model", "", CVar.SERVERONLY);
+
+    /// <summary>
     ///     Authorization scheme used for the API.
     ///     "bearer"   — api_key is sent as a static Bearer token (Cloudflare Workers AI, Groq, OpenAI, Ollama, ...).
     ///     "gigachat" — api_key is the GigaChat authorization key (Basic), and an OAuth access token

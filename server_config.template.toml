@@ -49,8 +49,16 @@ auth_type = "bearer"
 api_url = "https://api.cloudflare.com/client/v4/accounts/ACCOUNT_ID/ai/v1/chat/completions"
 api_key = "CLOUDFLARE_API_TOKEN"
 model = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+# Необязательный резервный API: используется, если основной вернул ошибку,
+# пустой ответ или недоступен. Если reserve_api_url/reserve_model пустые,
+# берутся api_url/model.
+# reserve_api_url = "https://api.cloudflare.com/client/v4/accounts/RESERVE_ACCOUNT_ID/ai/v1/chat/completions"
+# reserve_api_key = "CLOUDFLARE_RESERVE_API_TOKEN"
+# reserve_model = "@cf/openai/gpt-oss-120b"
 allow_invalid_cert = false
 max_tokens = 1024
+# Лимит токенов для коротких ответов робота-компаньона (reasoning-моделям нужен запас).
+robot_max_tokens = 640
 temperature = 0.7
 history_length = 10
 timeout_seconds = 30
