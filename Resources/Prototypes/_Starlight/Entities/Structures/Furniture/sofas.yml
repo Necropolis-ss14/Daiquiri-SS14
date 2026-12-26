@@ -1,10 +1,10 @@
 #Diner Booth
 - type: entity
-  name: diner booth
+  name: лавка закусочной
   id: DinerBooth
   suffix: Metamorphic
   parent: ChairBase
-  description: It looks like cheap plastic, and smells like fries.
+  description: Выглядит как дешёвый пластик, пахнет как картошка фри.
   components:
   - type: Sprite
     sprite: _Starlight/Structures/Furniture/Sofas/diner.rsi
@@ -30,11 +30,11 @@
 
 #region Sofa Fancy
 - type: entity
-  name: fancy sofa
+  name: роскошный диван
   id: SofaFancy
   suffix: Metamorphic
   parent: ChairBase
-  description: It looks comfy.
+  description: Выглядит комфортно.
   components:
   - type: Sprite
     sprite: _Starlight/Structures/Furniture/Sofas/fancy.rsi

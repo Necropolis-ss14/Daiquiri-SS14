@@ -40,11 +40,11 @@
     price: 250
 
 - type: entity
-  name: wooden pew
+  name: деревянная церковная скамья
   id: Pew
   suffix: Metamorphic
   parent: PewBase
-  description: Put a few side by side and you get a proper pew row.
+  description: Поставьте несколько штук рядом и получится полноценный ряд церковных скамей.
   components:
   - type: Sprite
     sprite: _Starlight/Structures/Furniture/Benches/pew.rsi

@@ -1,8 +1,8 @@
 - type: entity
   id: DiagonalGirder
   parent: Girder
-  description: A large structural assembly made out of metal; It requires a layer of metal before it can be considered a diagonal wall.
-  name: diagonal girder
+  description: Крупная структурная сборка, выполненная из металла; необходимо покрыть листами металла, чтобы она считалась диагональной стеной.
+  name: диагональный каркас
   components:
   - type: Fixtures
     fixtures:
@@ -28,8 +28,8 @@
 - type: entity
   id: DiagonalReinforcedGirder
   parent: ReinforcedGirder
-  description: A large structural assembly made out of metal and plasteel; It requires a layer of plasteel before it can be considered a diagonal reinforced wall.
-  name: diagonal reinforced girder
+  description: Крупная структурная сборка, выполненная из металла и пластали; необходимо покрыть листами металла, чтобы она считалась диагональной укреплённой стеной.
+  name: диагональный укреплённый каркас
   components:
   - type: Fixtures
     fixtures:

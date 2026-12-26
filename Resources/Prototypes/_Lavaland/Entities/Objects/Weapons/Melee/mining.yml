@@ -1,8 +1,8 @@
 - type: entity
-  name: wooden pickaxe
+  name: деревянная кирка
   parent: Pickaxe
   id: PickaxeWood
-  description: A couple strong sticks stuck together. Decent at breaking rocks.
+  description: Пара крепких палок, скреплённых вместе. Неплохо подходят для того, чтобы разбивать камни.
   components:
   - type: Sprite
     sprite: _Lavaland/Objects/Weapons/Melee/wood_pickaxe.rsi
@@ -28,10 +28,10 @@
     node: pickaxe
 
 - type: entity
-  name: ashwooden pickaxe
+  name: кирка из пепельного дерева
   parent: Pickaxe
   id: PickaxeAshwood
-  description: A couple strong sticks stuck together. Decent at breaking rocks, and also people.
+  description: Пара крепких палок, скреплённых вместе. Неплохо подходят для того, чтобы разбивать камни, а заодно и людей.
   components:
   - type: Sprite
     sprite: _Lavaland/Objects/Weapons/Melee/ashwood_pickaxe.rsi

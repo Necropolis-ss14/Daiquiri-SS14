@@ -14,7 +14,7 @@
   parent: BaseItem
   id: PlumbingDuctBase
   name: жидкостная труба
-  description: A duct for transporting reagents through the plumbing network.
+  description: Труба для транспортировки реагентов по системе трубопровода.
   placement:
     mode: SnapgridCenter
   components:
